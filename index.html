@@ -1,1455 +1,1234 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APEX SHOP — Global Marketplace & Cargo</title>
-    <style>
-        :root {
-            --bg-dark: #090d16;
-            --card-bg: #111827;
-            --accent-cyan: #00d4ff;
-            --accent-emerald: #10b981;
-            --accent-indigo: #3b82f6;
-            --text-main: #f9fafb;
-            --text-muted: #9ca3af;
-            --border: #1f2937;
+    <title>VIP MUSIC — Musiqa va Meni Ritmim Platformasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        spBlack: '#000000',
+                        spBase: '#121212',
+                        spCard: '#181818',
+                        spHover: '#282828',
+                        spGreen: '#1db954',
+                        spGreenHover: '#1ed760',
+                        ymCrimson: '#ff1e42',
+                        ymCyan: '#00f5d4',
+                        ymGold: '#ffb703'
+                    }
+                }
+            }
         }
-
+    </script>
+    <style>
         * {
             box-sizing: border-box;
-            font-family: 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
         }
-
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
-            padding-bottom: 50px;
+            background-color: #000000;
+            color: #ffffff;
+            overflow: hidden;
+            user-select: none;
         }
 
-        .top-promo {
-            background: linear-gradient(90deg, #0b192c, #0f2942, #0b192c);
-            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
-            padding: 8px 16px;
-            text-align: center;
-            font-size: 12px;
-            letter-spacing: 0.6px;
-            color: #bae6fd;
+        /* Maxsus qulay scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 18px 20px 0;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-            background: rgba(17, 24, 39, 0.92);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-            padding: 16px 22px;
-            border-radius: 16px;
-            margin-bottom: 24px;
-            position: sticky;
-            top: 10px;
-            z-index: 500;
-        }
-
-        .brand-wrap {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-mark {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 20px;
-            color: #06101d;
-            box-shadow: 0 0 18px rgba(0, 212, 255, 0.45);
-        }
-
-        header h1 {
-            font-size: 22px;
-            letter-spacing: 2px;
-            font-weight: 900;
-        }
-
-        header h1 span {
-            color: var(--accent-cyan);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .acc-chip {
-            background: #0f172a;
-            border: 1px solid rgba(0, 212, 255, 0.35);
-            padding: 8px 13px;
-            border-radius: 10px;
-            font-size: 12px;
-            display: none;
-        }
-
-        .acc-chip b {
-            color: var(--accent-cyan);
-        }
-
-        .nav-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 10px 18px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            transition: 0.25s;
-        }
-
-        .tab-btn.active, .tab-btn:hover {
-            color: #fff;
-            border-color: var(--accent-cyan);
-            background: rgba(0, 212, 255, 0.12);
-        }
-
-        button {
-            cursor: pointer;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 10px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            font-size: 12px;
-            text-transform: uppercase;
-            transition: all 0.25s ease;
-        }
-
-.btn-primary {
-            background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
-            color: #06101d;
-            box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 22px rgba(0, 212, 255, 0.55);
-        }
-
-        .btn-ghost {
+        ::-webkit-scrollbar-track {
             background: transparent;
-            border: 1px solid var(--border);
-            color: #fff;
         }
-
-        .btn-ghost:hover {
-            border-color: var(--accent-cyan);
-            background: rgba(0, 212, 255, 0.1);
-        }
-
-        .btn-del {
-            background: transparent;
-            border: 1px solid rgba(148, 163, 184, 0.45);
-            color: #cbd5e1;
-            width: 100%;
-            margin-top: 8px;
-            padding: 7px;
-            font-size: 11px;
-        }
-
-        .btn-del:hover {
-            background: #334155;
-            color: #fff;
-        }
-
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 23, 0.85);
-            backdrop-filter: blur(6px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
-        }
-
-        .modal-box {
-            background: var(--card-bg);
-            border: 1.5px solid var(--accent-cyan);
-            box-shadow: 0 0 40px rgba(0, 212, 255, 0.25);
-            width: 100%;
-            max-width: 460px;
-            padding: 26px;
-            border-radius: 16px;
-            position: relative;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 18px;
-            font-size: 24px;
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-
-        .modal-close:hover {
-            color: var(--accent-cyan);
-        }
-
-        .modal-box h2 {
-            color: var(--accent-cyan);
-            font-size: 19px;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-        }
-
-        .modal-box p {
-            color: var(--text-muted);
-            font-size: 13px;
-            margin-bottom: 14px;
-        }
-
-        .auth-switch-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .auth-mode-btn {
-            background: #0b1120;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 9px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 800;
-            text-transform: uppercase;
-            cursor: pointer;
-        }
-
-        .auth-mode-btn.active {
-            border-color: var(--accent-cyan);
-            color: var(--accent-cyan);
-            background: rgba(0, 212, 255, 0.12);
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 11px 14px;
-            background: #0b1120;
-            border: 1px solid var(--border);
-            color: #fff;
-            border-radius: 10px;
-            font-size: 13px;
-            outline: none;
-            margin-bottom: 10px;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 10px rgba(0, 212, 255, 0.25);
-        }
-
-        .phone-wrap {
-            display: flex;
-            align-items: center;
-            background: #0b1120;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            margin-bottom: 10px;
-            overflow: hidden;
-        }
-
-        .phone-wrap:focus-within {
-            border-color: var(--accent-cyan);
-        }
-
-        .phone-code {
-            padding: 11px 13px;
-            background: #172033;
-            color: var(--accent-cyan);
-            font-weight: 800;
-            border-right: 1px solid var(--border);
-        }
-
-        .phone-wrap input {
-            border: none;
-            margin: 0;
-        }
-
-.error-box {
-            display: none;
-            background: rgba(59, 130, 246, 0.14);
-            border-left: 3px solid var(--accent-cyan);
-            color: #bae6fd;
-            padding: 9px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            margin-bottom: 12px;
-        }
-
-        .cargo-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin: 8px 0 14px;
-        }
-
-        .cargo-card {
-            background: #0b1120;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .cargo-card.active {
-            border-color: var(--accent-emerald);
-            background: rgba(16, 185, 129, 0.14);
-        }
-
-        .cargo-card strong {
-            display: block;
-            font-size: 13px;
-            color: #fff;
-        }
-
-        .cargo-card span {
-            display: block;
-            font-size: 11px;
-            color: var(--accent-emerald);
-            margin-top: 3px;
-            font-weight: 700;
-        }
-
-        .summary-panel {
-            background: #0b1120;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px;
-            font-size: 13px;
-            line-height: 1.7;
-            margin-bottom: 14px;
-        }
-
-        .summary-total {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            font-size: 16px;
-            font-weight: 900;
-            color: var(--accent-cyan);
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-            gap: 20px;
-        }
-
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: 0.25s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .product-card:hover {
-            border-color: var(--accent-cyan);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(0, 212, 255, 0.18);
-        }
-
-        .img-box {
-            position: relative;
-            height: 215px;
-            background: #0b1120;
-            overflow: hidden;
-        }
-
-        .img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .tag-pill {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(9, 13, 22, 0.82);
-            border: 1px solid rgba(0, 212, 255, 0.55);
-            color: #e0f2fe;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 4px 9px;
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.22);
             border-radius: 999px;
-            text-transform: uppercase;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.42);
         }
 
-        .admin-photo-badge {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            background: var(--accent-emerald);
-            color: #052e16;
-            font-size: 10px;
-            font-weight: 900;
-            padding: 3px 8px;
-            border-radius: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+        /* Shisha va qatlam effektlari */
+        .glass-overlay {
+            background: rgba(18, 18, 18, 0.72);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
         }
 
-        .card-content {
-            padding: 15px;
+        .sp-card {
+            background-color: rgba(24, 24, 24, 0.85);
+            transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .sp-card:hover {
+            background-color: rgba(40, 40, 40, 0.95);
+        }
+        .sp-card:hover .play-fab {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .card-title {
-            font-size: 16px;
-            font-weight: 800;
-            margin-bottom: 6px;
+        .play-fab {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+        }
+        .play-fab.active-fab {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .price-row {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            margin-bottom: 6px;
+        /* "Meni Ritmim" jonli tugmasi */
+        .ritm-orb-btn {
+            background: radial-gradient(circle at 30% 30%, #ff4d6d, #ff1e42 45%, #7209b7 85%, #00f5d4);
+            box-shadow: 0 0 40px rgba(255, 30, 66, 0.5), 0 0 80px rgba(114, 9, 183, 0.35);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .ritm-orb-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 55px rgba(255, 30, 66, 0.75), 0 0 95px rgba(0, 245, 212, 0.45);
         }
 
-        .price-main {
-            color: var(--accent-cyan);
-            font-size: 18px;
-            font-weight: 900;
-        }
-
-        .weight-meta {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-#orders-view {
-            display: none;
-        }
-
-        .order-track-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 18px;
-            margin-bottom: 14px;
-        }
-
-        .order-top {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .status-badge {
-            padding: 5px 11px;
+        /* Range slayderlar */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.18);
             border-radius: 999px;
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            background: rgba(0, 212, 255, 0.14);
-            color: var(--accent-cyan);
-            border: 1px solid rgba(0, 212, 255, 0.4);
+            height: 4px;
         }
-
-        .steps-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin: 12px 0;
-        }
-
-        .step-seg {
+        input[type="range"]:hover {
             height: 6px;
-            border-radius: 99px;
-            background: #1e293b;
         }
-
-        .step-seg.done {
-            background: var(--accent-emerald);
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
-        }
-
-        .admin-note-box {
-            background: #0b1120;
-            border-left: 3px solid var(--accent-cyan);
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            color: #e2e8f0;
-            margin-top: 10px;
-        }
-
-        #admin-panel {
-            display: none;
-            background: var(--card-bg);
-            border: 1.5px solid var(--accent-cyan);
-            box-shadow: 0 0 35px rgba(0, 212, 255, 0.18);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 28px;
-        }
-
-        .rates-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-            background: #0c192e;
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            padding: 14px;
-            border-radius: 12px;
-            margin-bottom: 18px;
-        }
-
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .stat-card {
-            background: #0b1120;
-            border-left: 3px solid var(--accent-cyan);
-            padding: 14px;
-            border-radius: 10px;
-        }
-
-        .stat-card span {
-            display: block;
-            font-size: 11px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-        }
-
-        .stat-card strong {
-            display: block;
-            font-size: 18px;
-            margin-top: 4px;
-            font-weight: 900;
-        }
-
-        .admin-form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 10px;
-        }
-
-        .file-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 11px;
-            border: 1px dashed var(--accent-cyan);
-            border-radius: 10px;
-            background: #0b1120;
-            color: var(--text-muted);
-            font-size: 12px;
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffffff;
             cursor: pointer;
-            margin-bottom: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.6);
+        }
+        input[type="range"]:hover::-webkit-slider-thumb {
+            background: #1db954;
+            transform: scale(1.15);
         }
 
-        .photo-preview-strip {
-            display: none;
-            align-items: center;
-            gap: 12px;
-            background: #0f172a;
-            border: 1px solid rgba(0, 212, 255, 0.35);
-            padding: 10px;
-            border-radius: 10px;
-            margin-bottom: 10px;
+        /* Jonli ekvalayzer animatsiyasi */
+        .eq-bar {
+            width: 3px;
+            background: #1db954;
+            border-radius: 2px;
+            animation: eqPulse 0.7s ease-in-out infinite alternate;
         }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.1s; }
 
-        .photo-preview-strip img {
-            width: 56px;
-            height: 56px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid var(--accent-cyan);
-        }
-
-        .admin-orders-list {
-            margin-top: 22px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border);
-        }
-
-.admin-order-item {
-            background: #0b1120;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 12px;
-        }
-
-        .client-acc-pill {
-            display: inline-block;
-            background: rgba(0, 212, 255, 0.12);
-            border: 1px solid rgba(0, 212, 255, 0.35);
-            color: #7dd3fc;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            margin: 4px 0 8px;
-        }
-
-        .admin-order-controls {
-            display: grid;
-            grid-template-columns: 1fr 2fr auto;
-            gap: 10px;
-            margin-top: 8px;
-            align-items: center;
-        }
-
-        .admin-order-controls input,
-        .admin-order-controls select {
-            margin-bottom: 0;
-        }
-
-        @media (max-width: 700px) {
-            .admin-order-controls {
-                grid-template-columns: 1fr;
-            }
+        @keyframes eqPulse {
+            0% { height: 4px; }
+            100% { height: 16px; }
         }
     </style>
 </head>
-<body>
-
-<div class="top-promo">
-    ⚡ <b>APEX SHOP</b> — Global Katalog &amp; iPost Kargo | Xitoydan Yer va Avia yetkazib berish tizimi
-</div>
-
-<div class="container">
-    <header>
-        <div class="brand-wrap">
-            <div class="logo-mark">A</div>
-            <div>
-                <h1>APEX <span>SHOP</span></h1>
-            </div>
-        </div>
-
-        <div class="header-actions">
-            <div id="user-acc-chip" class="acc-chip"></div>
-            <button class="btn-ghost" id="auth-btn" onclick="openAuthModal('register')">Ro'yxat / Kirish</button>
-            <button class="btn-primary" id="admin-toggle-btn" onclick="handleAdminClick()">Admin Panel</button>
-        </div>
-    </header>
-
-    <div class="nav-tabs">
-        <button class="tab-btn active" id="tab-catalog" onclick="switchView('catalog')">🛍️ Mahsulotlar Katalogi</button>
-        <button class="tab-btn" id="tab-orders" onclick="switchView('orders')">📦 Buyurtmalarim &amp; Kargo Holati (<span id="my-orders-count">0</span>)</button>
-    </div>
-
-    <!-- MIJOZ RO'YXATDAN O'TISH VA KIRISH OYNASI -->
-    <div class="modal-overlay" id="auth-modal">
-        <div class="modal-box">
-            <span class="modal-close" onclick="closeModals()">&times;</span>
-            <h2 id="auth-modal-title">Ro'yxatdan o'tish</h2>
-            <p id="auth-modal-desc">Yangi akkaunt ochish uchun ism, raqam va parol kiriting.</p>
-
-            <div class="auth-switch-tabs">
-                <button type="button" class="auth-mode-btn active" id="mode-reg-btn" onclick="setAuthMode('register')">Ro'yxatdan o'tish</button>
-                <button type="button" class="auth-mode-btn" id="mode-login-btn" onclick="setAuthMode('login')">Kirish</button>
-            </div>
-
-            <div id="reg-fields">
-                <input type="text" id="reg-name" placeholder="Ismingiz (masalan: Sardorbek)">
-                <div class="phone-wrap">
-                    <span class="phone-code">+998</span>
-                    <input type="tel" id="reg-phone" maxlength="9" placeholder="90 123 45 67" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-                </div>
-                <input type="password" id="reg-pass" placeholder="Parol yarating (kamida 4 belgi)">
-                <div class="error-box" id="reg-error"></div>
-                <button class="btn-primary" style="width: 100%; padding: 12px;" onclick="registerCustomer()">Ro'yxatdan o'tish</button>
-            </div>
-
-            <div id="login-fields" style="display: none;">
-                <div class="phone-wrap">
-                    <span class="phone-code">+998</span>
-                    <input type="tel" id="login-phone" maxlength="9" placeholder="90 123 45 67" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-
-</div>
-                <input type="password" id="login-pass" placeholder="Parolingizni kiriting">
-                <div class="error-box" id="login-error"></div>
-                <button class="btn-primary" style="width: 100%; padding: 12px;" onclick="loginCustomer()">Akkauntga Kirish</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ADMIN PAROL OYNASI -->
-    <div class="modal-overlay" id="admin-pass-modal">
-        <div class="modal-box">
-            <span class="modal-close" onclick="closeModals()">&times;</span>
-            <h2>Admin Kirish</h2>
-            <p>Boshqaruv paneli, kargo tariflari va mijozlar zakazlariga kirish uchun parolni tering.</p>
-            <input type="password" id="admin-pass-input" placeholder="Maxfiy parol...">
-            <div class="error-box" id="admin-pass-error"></div>
-            <button class="btn-primary" style="width: 100%; padding: 12px;" onclick="checkAdminPassword()">Kirish</button>
-        </div>
-    </div>
-
-    <!-- BUYURTMA OYNASI -->
-    <div class="modal-overlay" id="order-modal">
-        <div class="modal-box">
-            <span class="modal-close" onclick="closeModals()">&times;</span>
-            <h2>Buyurtma Rasmiylashtirish</h2>
-            <p id="order-item-title" style="color: #fff; font-weight: 700;"></p>
-
-            <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Miqdori (dona):</label>
-            <input type="number" id="order-qty" value="1" min="1" oninput="recalcOrderModal()">
-
-            <label style="font-size: 12px; color: var(--text-muted); display: block;">Yetkazib berish (iPost Kargo):</label>
-            <div class="cargo-grid">
-                <div class="cargo-card active" id="cargo-card-land" onclick="pickCargo('land')">
-                    <strong>🚛 Yer Kargo</strong>
-                    <span id="cargo-land-price">0 so'm / kg</span>
-                </div>
-                <div class="cargo-card" id="cargo-card-avia" onclick="pickCargo('avia')">
-                    <strong>✈️ Avia Kargo</strong>
-                    <span id="cargo-avia-price">0 so'm / kg</span>
-                </div>
-            </div>
-
-            <div class="summary-panel">
-                <div>Asl narxi (jami): <b id="sum-base">0 so'm</b></div>
-                <div>Umumiy vazn: <b id="sum-weight">0 kg</b></div>
-                <div>Tanlangan kargo narxi: <b id="sum-cargo">0 so'm</b></div>
-                <div class="summary-total">
-                    <span>Jami hisob:</span>
-                    <span id="sum-final">0 so'm</span>
-                </div>
-            </div>
-
-            <div class="error-box" id="order-error"></div>
-            <button class="btn-primary" style="width: 100%; padding: 13px;" onclick="placeOrder()">Buyurtma Berish</button>
-        </div>
-    </div>
-
-    <!-- ADMIN PANEL -->
-    <section id="admin-panel">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-            <h2 style="color: var(--accent-cyan); font-size: 18px; text-transform: uppercase;">⚡ APEX ADMIN — Tariflar, Tovarlar &amp; Zakazlar</h2>
-            <span style="font-size: 12px; color: var(--accent-emerald); font-weight: 700;">● ADMIN FAOL</span>
-        </div>
-
-        <div class="rates-row">
-            <div>
-                <label style="font-size: 11px; color: #bae6fd; display: block; margin-bottom: 5px;">1 Yuan (¥) kursi (so'm):</label>
-                <input type="number" id="rate-yuan" value="1800" oninput="onSettingsChange()" style="margin-bottom: 0;">
-            </div>
-            <div>
-                <label style="font-size: 11px; color: #bae6fd; display: block; margin-bottom: 5px;">1 kg YER KARGO (so'm):</label>
-                <input type="number" id="rate-land" value="35000" oninput="onSettingsChange()" style="margin-bottom: 0;">
-
-</div>
-            <div>
-                <label style="font-size: 11px; color: #bae6fd; display: block; margin-bottom: 5px;">1 kg AVIA KARGO (so'm):</label>
-                <input type="number" id="rate-avia" value="95000" oninput="onSettingsChange()" style="margin-bottom: 0;">
-            </div>
-        </div>
-
-        <div class="stats-row">
-            <div class="stat-card">
-                <span>Tovarlar / Soni</span>
-                <strong id="adm-stat-count">0 xil (0 dona)</strong>
-            </div>
-            <div class="stat-card">
-                <span>Asl narxlar jami</span>
-                <strong id="adm-stat-base">0 so'm</strong>
-            </div>
-            <div class="stat-card">
-                <span>Yer kargo jami</span>
-                <strong id="adm-stat-land">0 so'm</strong>
-            </div>
-            <div class="stat-card">
-                <span>Avia kargo jami</span>
-                <strong id="adm-stat-avia">0 so'm</strong>
-            </div>
-        </div>
-
-        <div style="background: #0b1120; border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
-            <h3 style="font-size: 14px; margin-bottom: 12px; text-transform: uppercase;">+ Yangi mahsulot qo'shish (Admin rasmi bilan)</h3>
-            <div class="admin-form-grid">
-                <input type="text" id="new-prod-name" placeholder="Mahsulot nomi">
-                <input type="number" step="0.01" id="new-prod-yuan" placeholder="Xitoy narxi (¥)" oninput="updateAdminPreview()">
-                <input type="number" step="0.01" id="new-prod-weight" placeholder="1 dona vazni (kg)" oninput="updateAdminPreview()">
-                <input type="number" id="new-prod-qty" placeholder="Soni (dona)" oninput="updateAdminPreview()">
-            </div>
-
-            <div style="background: #111827; border: 1px dashed rgba(0,212,255,0.45); border-radius: 10px; padding: 10px 14px; margin: 4px 0 10px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 16px;">
-                <div>Asl narxi (1 dona): <b id="prev-base-one" style="color: var(--accent-cyan);">0 so'm</b></div>
-                <div>Yer kargo: <b id="prev-land-all" style="color: var(--accent-emerald);">0 so'm</b></div>
-                <div>Avia kargo: <b id="prev-avia-all" style="color: var(--accent-cyan);">0 so'm</b></div>
-            </div>
-
-            <div class="admin-form-grid">
-                <input type="text" id="new-prod-url" placeholder="Rasm havolasi (URL, ixtiyoriy)" oninput="onUrlInputChange()">
-                <label class="file-btn" for="new-prod-file" id="new-file-label">📸 Admin rasmini yuklash (Galereya/Fayl)</label>
-                <input type="file" id="new-prod-file" accept="image/*" style="display: none;" onchange="readUploadedPhoto(this)">
-            </div>
-
-            <div class="photo-preview-strip" id="photo-preview-strip">
-                <img id="photo-preview-img" src="" alt="Admin rasm ko'rinishi">
-                <div style="font-size: 12px;">
-                    <b style="color: var(--accent-emerald);">ADMIN RASM TAYYOR</b><br>
-                    <span id="photo-preview-status" style="color: var(--text-muted);">Katalogda aniq ko'rinadi</span>
-                </div>
-            </div>
-
-            <button class="btn-primary" style="width: 100%; padding: 12px;" onclick="addNewProduct()">Admin Rasmi Bilan Qo'shish</button>
-        </div>
-
-        <div class="admin-orders-list">
-            <h3 style="font-size: 15px; margin-bottom: 12px; color: var(--accent-cyan); text-transform: uppercase;">
-                📋 Mijozlar Buyurtmalari, Akkauntlari va Izohlar (<span id="adm-orders-total">0</span>)
-            </h3>
-            <div id="admin-orders-container"></div>
-        </div>
-    </section>
-
-    <section id="catalog-view">
-        <div class="products-grid" id="products-grid"></div>
-    </section>
-
-    <section id="orders-view">
-        <div id="client-orders-container"></div>
-    </section>
-</div>
-
-<script>
-    const _sec = "YW1pcjIwMTEwMQ==";
-    const opCodes = ['90', '91', '93', '94', '95', '97', '98', '99', '88', '77', '50', '33', '20'];
-    const orderStages = [
-        "Xitoy omborida rasmiylashtirildi",
-        "Kargo yo'lida (Xitoy -> O'zbekiston)",
-        "Bojxona / Saralash markazida",
-        "Yetkazib berildi / Tayyor"
-    ];
-
-    let isAdminLogged = false;
-    let uploadedPhotoData = "";
-    let activeOrderIdx = null;
-    let chosenCargo = "land";
-
-    function makeAdminDefaultPhoto(labelText) {
-        const safeText = String(labelText || "APEX ADMIN").slice(0, 22).replace(/[<>&"]/g, "");
-        const svg = <svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280">
-            <defs>
-                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#0b1120"/>
-                    <stop offset="55%" stop-color="#0f233b"/>
-                    <stop offset="100%" stop-color="#083344"/>
-                </linearGradient>
-            </defs>
-            <rect width="420" height="280" fill="url(#bg)"/>
-            <rect x="14" y="14" width="392" height="252" rx="16" fill="none" stroke="#00d4ff" stroke-width="2.5"/>
-            <rect x="28" y="26" width="118" height="24" rx="6" fill="#10b981"/>
-            <text x="87" y="42" text-anchor="middle" fill="#052e16" font-family="Arial,sans-serif" font-size="11" font-weight="bold" letter-spacing="1">ADMIN RASM</text>
-            <text x="210" y="128" text-anchor="middle" fill="#00d4ff" font-family="Arial,sans-serif" font-size="14" font-weight="bold" letter-spacing="3">APEX SHOP</text>
-            <text x="210" y="162" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="22" font-weight="bold">${safeText}</text>
-        </svg>;
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    function compressImageToDataUrl(imgElement, maxWidth = 700, quality = 0.78) {
-        const canvas = document.createElement("canvas");
-        let w = imgElement.naturalWidth  imgElement.width  600;
-        let h = imgElement.naturalHeight  imgElement.height  400;
-        if (w > maxWidth) {
-            h = Math.round((h * maxWidth) / w);
-            w = maxWidth;
-        }
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(imgElement, 0, 0, w, h);
-        return canvas.toDataURL("image/jpeg", quality);
-    }
-
-    let rates = JSON.parse(localStorage.getItem("apex_v6_rates")) || {
-        yuan: 1800,
-        land: 35000,
-        avia: 95000
-    };
-
-    document.getElementById("rate-yuan").value = rates.yuan;
-    document.getElementById("rate-land").value = rates.land;
-    document.getElementById("rate-avia").value = rates.avia;
-
-    let products = JSON.parse(localStorage.getItem("apex_v6_products")) || [
-        { name: "APEX Pro Sport Kostyum", yuan: 85, weight: 0.7, qty: 8, img: makeAdminDefaultPhoto("APEX SPORT SUIT") },
-        { name: "APEX Ocean Parfyum", yuan: 42, weight: 0.3, qty: 15, img: makeAdminDefaultPhoto("APEX PARFYUM") },
-        { name: "APEX Smart Watch Ultra", yuan: 110, weight: 0.25, qty: 6, img: makeAdminDefaultPhoto("APEX WATCH") }
-    ];
-
-    let customerAccounts = JSON.parse(localStorage.getItem("apex_v6_accounts")) || [];
-    let currentCustomer = JSON.parse(localStorage.getItem("apex_v6_session")) || null;
-
-    let orders = JSON.parse(localStorage.getItem("apex_v6_orders")) || [
-        {
-            id: "ORD-1042",
-            accountId: "APX-8841",
-            customerName: "Jasurbek",
-            customerPhone: "+998 90 555 44 33",
-            productName: "APEX Pro Sport Kostyum",
-            qty: 2,
-            cargoType: "AVIA KARGO",
-            stageIndex: 1,
-            adminNote: "Tovar Xitoydan uchishga tayyorlandi, reys raqami biriktirildi.",
-            totalSum: 439000
-        }
-    ];
-
-    function fmtMoney(n) {
-        return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-    }
-
-function switchView(viewName) {
-        document.getElementById("catalog-view").style.display = viewName === "catalog" ? "block" : "none";
-        document.getElementById("orders-view").style.display = viewName === "orders" ? "block" : "none";
-        document.getElementById("tab-catalog").classList.toggle("active", viewName === "catalog");
-        document.getElementById("tab-orders").classList.toggle("active", viewName === "orders");
-        if (viewName === "orders") {
-            renderClientOrders();
-        }
-    }
-
-    function refreshCustomerUI() {
-        const chip = document.getElementById("user-acc-chip");
-        const authBtn = document.getElementById("auth-btn");
-        if (currentCustomer) {
-            chip.style.display = "block";
-            chip.innerHTML = ID: <b>${currentCustomer.accountId}</b> | <b>${currentCustomer.name}</b> (+998 ${currentCustomer.phone});
-            authBtn.textContent = "Chiqish";
-            authBtn.onclick = () => {
-                currentCustomer = null;
-                localStorage.removeItem("apex_v6_session");
-                refreshCustomerUI();
-                renderClientOrders();
-            };
-        } else {
-            chip.style.display = "none";
-            authBtn.textContent = "Ro'yxat / Kirish";
-            authBtn.onclick = () => openAuthModal("register");
-        }
-        updateMyOrdersBadge();
-    }
-
-    function setAuthMode(mode) {
-        const isReg = mode === "register";
-        document.getElementById("mode-reg-btn").classList.toggle("active", isReg);
-        document.getElementById("mode-login-btn").classList.toggle("active", !isReg);
-        document.getElementById("reg-fields").style.display = isReg ? "block" : "none";
-        document.getElementById("login-fields").style.display = isReg ? "none" : "block";
-        document.getElementById("reg-error").style.display = "none";
-        document.getElementById("login-error").style.display = "none";
-        document.getElementById("auth-modal-title").textContent = isReg ? "Ro'yxatdan o'tish" : "Akkauntga Kirish";
-        document.getElementById("auth-modal-desc").textContent = isReg
-            ? "Yangi akkaunt ochish uchun ism, raqam va parol kiriting."
-            : "Avval ro'yxatdan o'tgan raqam va parolingizni kiriting.";
-    }
-
-    function openAuthModal(mode = "register") {
-        setAuthMode(mode);
-        document.getElementById("auth-modal").style.display = "flex";
-    }
-
-    function closeModals() {
-        document.getElementById("auth-modal").style.display = "none";
-        document.getElementById("admin-pass-modal").style.display = "none";
-        document.getElementById("order-modal").style.display = "none";
-    }
-
-    function validatePhone9(phone) {
-        if (phone.length !== 9) return "Telefon raqam 9 ta raqamdan iborat bo'lishi kerak!";
-        if (!opCodes.includes(phone.slice(0, 2))) return "Haqiqiy O'zbekiston operator kodini kiriting (90, 91, 93, 94, 95, 97, 99, 88, 77, 50, 33, 20).";
-        if (/^(\d)\1+$/.test(phone.slice(2))) return "Haqiqiy ishlaydigan raqam kiriting!";
-        return "";
-    }
-
-    function registerCustomer() {
-        const name = document.getElementById("reg-name").value.trim();
-        const phone = document.getElementById("reg-phone").value.trim();
-        const pass = document.getElementById("reg-pass").value;
-        const err = document.getElementById("reg-error");
-
-        if (name.length < 2) {
-            err.textContent = "Ismingizni kiriting!";
-            err.style.display = "block";
-            return;
-        }
-        const phoneErr = validatePhone9(phone);
-        if (phoneErr) {
-            err.textContent = phoneErr;
-            err.style.display = "block";
-            return;
-        }
-        if (pass.length < 4) {
-            err.textContent = "Parol kamida 4 ta belgidan iborat bo'lsin!";
-            err.style.display = "block";
-            return;
-        }
-
-const existing = customerAccounts.find(u => u.phone === phone);
-        if (existing) {
-            err.textContent = "Bu telefon raqam allaqachon ro'yxatdan o'tgan. 'Kirish' bo'limidan kiring!";
-            err.style.display = "block";
-            return;
-        }
-
-        const newAcc = {
-            accountId: "APX-" + Math.floor(1000 + Math.random() * 9000),
-            name,
-            phone,
-            passHash: btoa(unescape(encodeURIComponent(pass)))
-        };
-
-        customerAccounts.push(newAcc);
-        localStorage.setItem("apex_v6_accounts", JSON.stringify(customerAccounts));
-
-        currentCustomer = { accountId: newAcc.accountId, name: newAcc.name, phone: newAcc.phone };
-        localStorage.setItem("apex_v6_session", JSON.stringify(currentCustomer));
-
-        closeModals();
-        refreshCustomerUI();
-        renderClientOrders();
-    }
-
-    function loginCustomer() {
-        const phone = document.getElementById("login-phone").value.trim();
-        const pass = document.getElementById("login-pass").value;
-        const err = document.getElementById("login-error");
-
-        const phoneErr = validatePhone9(phone);
-        if (phoneErr) {
-            err.textContent = phoneErr;
-            err.style.display = "block";
-            return;
-        }
-
-        const found = customerAccounts.find(u => u.phone === phone);
-        if (!found) {
-            err.textContent = "Bu raqam topilmadi. Avval 'Ro'yxatdan o'tish' bo'limidan o'ting!";
-            err.style.display = "block";
-            return;
-        }
-
-        if (found.passHash !== btoa(unescape(encodeURIComponent(pass)))) {
-            err.textContent = "Parol noto'g'ri!";
-            err.style.display = "block";
-            return;
-        }
-
-        currentCustomer = { accountId: found.accountId, name: found.name, phone: found.phone };
-        localStorage.setItem("apex_v6_session", JSON.stringify(currentCustomer));
-        closeModals();
-        refreshCustomerUI();
-        renderClientOrders();
-    }
-
-    function handleAdminClick() {
-        if (!isAdminLogged) {
-            document.getElementById("admin-pass-error").style.display = "none";
-            document.getElementById("admin-pass-input").value = "";
-            document.getElementById("admin-pass-modal").style.display = "flex";
-        } else {
-            isAdminLogged = false;
-            document.getElementById("admin-panel").style.display = "none";
-            document.getElementById("admin-toggle-btn").textContent = "Admin Panel";
-            renderCatalog();
-        }
-    }
-
-    function checkAdminPassword() {
-        const raw = document.getElementById("admin-pass-input").value.trim();
-        const err = document.getElementById("admin-pass-error");
-        try {
-            if (btoa(raw) === _sec) {
-                isAdminLogged = true;
-                closeModals();
-                document.getElementById("admin-panel").style.display = "block";
-                document.getElementById("admin-toggle-btn").textContent = "Admindan Chiqish";
-                onSettingsChange();
-                renderAdminOrders();
-            } else {
-                err.textContent = "Parol noto'g'ri! Qayta urinib ko'ring.";
-                err.style.display = "block";
-            }
-        } catch (e) {
-            err.textContent = "Parolni faqat lotin harflari va raqamlarda kiriting.";
-            err.style.display = "block";
-        }
-    }
-
-    function onSettingsChange() {
-        rates = {
-            yuan: parseFloat(document.getElementById("rate-yuan").value) || 0,
-            land: parseFloat(document.getElementById("rate-land").value) || 0,
-            avia: parseFloat(document.getElementById("rate-avia").value) || 0
-        };
-        localStorage.setItem("apex_v6_rates", JSON.stringify(rates));
-        updateAdminPreview();
-        renderCatalog();
-    }
-
-function updateAdminPreview() {
-        const y = parseFloat(document.getElementById("new-prod-yuan").value) || 0;
-        const w = parseFloat(document.getElementById("new-prod-weight").value) || 0;
-        const q = parseInt(document.getElementById("new-prod-qty").value) || 1;
-        const unitSom = y * rates.yuan;
-        const totW = w * q;
-        document.getElementById("prev-base-one").textContent = fmtMoney(unitSom) + " so'm";
-        document.getElementById("prev-land-all").textContent = fmtMoney(totW * rates.land) + " so'm";
-        document.getElementById("prev-avia-all").textContent = fmtMoney(totW * rates.avia) + " so'm";
-    }
-
-    function showPhotoPreview(src, statusText) {
-        const strip = document.getElementById("photo-preview-strip");
-        const img = document.getElementById("photo-preview-img");
-        const st = document.getElementById("photo-preview-status");
-        img.src = src;
-        st.textContent = statusText;
-        strip.style.display = "flex";
-    }
-
-    function onUrlInputChange() {
-        const u = document.getElementById("new-prod-url").value.trim();
-        if (!uploadedPhotoData && u) {
-            showPhotoPreview(u, "URL rasm biriktirildi");
-        } else if (!uploadedPhotoData && !u) {
-            document.getElementById("photo-preview-strip").style.display = "none";
-        }
-    }
-
-    function readUploadedPhoto(input) {
-        const f = input.files[0];
-        if (!f) return;
-        document.getElementById("new-file-label").textContent = "✅ " + f.name;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            const tempImg = new Image();
-            tempImg.onload = () => {
-                uploadedPhotoData = compressImageToDataUrl(tempImg, 720, 0.78);
-                showPhotoPreview(uploadedPhotoData, "Admin rasm siqildi va saqlashga tayyor");
-            };
-            tempImg.src = e.target.result;
-        };
-        reader.readAsDataURL(f);
-    }
-
-    function saveProductsSafe() {
-        try {
-            localStorage.setItem("apex_v6_products", JSON.stringify(products));
-        } catch (err) {
-            alert("Xotira to'ldi! Eski mahsulotlardan birini o'chiring.");
-        }
-    }
-
-    function addNewProduct() {
-        const name = document.getElementById("new-prod-name").value.trim();
-        const yuan = parseFloat(document.getElementById("new-prod-yuan").value);
-        const weight = parseFloat(document.getElementById("new-prod-weight").value) || 0;
-        const qty = parseInt(document.getElementById("new-prod-qty").value) || 1;
-        const url = document.getElementById("new-prod-url").value.trim();
-
-        if (!name  isNaN(yuan)  yuan <= 0) {
-            alert("Mahsulot nomi va Xitoy narxini (¥) kiriting!");
-            return;
-        }
-
-        const finalImg = uploadedPhotoData  url  makeAdminDefaultPhoto(name);
-        products.unshift({ name, yuan, weight, qty, img: finalImg });
-        saveProductsSafe();
-
-        document.getElementById("new-prod-name").value = "";
-        document.getElementById("new-prod-yuan").value = "";
-        document.getElementById("new-prod-weight").value = "";
-        document.getElementById("new-prod-qty").value = "";
-        document.getElementById("new-prod-url").value = "";
-        document.getElementById("new-prod-file").value = "";
-        document.getElementById("new-file-label").textContent = "📸 Admin rasmini yuklash (Galereya/Fayl)";
-        document.getElementById("photo-preview-strip").style.display = "none";
-        uploadedPhotoData = "";
-
-        updateAdminPreview();
-        renderCatalog();
-    }
-
-    function deleteProduct(idx) {
-        products.splice(idx, 1);
-        saveProductsSafe();
-        renderCatalog();
-    }
-
-    function openOrderModal(idx) {
-        activeOrderIdx = idx;
-
-chosenCargo = "land";
-        const p = products[idx];
-        document.getElementById("order-item-title").textContent = ${p.name} (1 dona vazni: ${p.weight} kg);
-        document.getElementById("order-qty").value = 1;
-        document.getElementById("order-error").style.display = "none";
-        document.getElementById("cargo-land-price").textContent = ${fmtMoney(rates.land)} so'm / kg;
-        document.getElementById("cargo-avia-price").textContent = ${fmtMoney(rates.avia)} so'm / kg;
-        document.getElementById("cargo-card-land").classList.add("active");
-        document.getElementById("cargo-card-avia").classList.remove("active");
-        recalcOrderModal();
-        document.getElementById("order-modal").style.display = "flex";
-    }
-
-    function pickCargo(type) {
-        chosenCargo = type;
-        document.getElementById("cargo-card-land").classList.toggle("active", type === "land");
-        document.getElementById("cargo-card-avia").classList.toggle("active", type === "avia");
-        recalcOrderModal();
-    }
-
-    function recalcOrderModal() {
-        if (activeOrderIdx === null) return;
-        const p = products[activeOrderIdx];
-        const q = Math.max(1, parseInt(document.getElementById("order-qty").value) || 1);
-        const baseSum = (p.yuan * rates.yuan) * q;
-        const totalW = p.weight * q;
-        const cargoRate = chosenCargo === "avia" ? rates.avia : rates.land;
-        const cargoSum = totalW * cargoRate;
-
-        document.getElementById("sum-base").textContent = fmtMoney(baseSum) + " so'm";
-        document.getElementById("sum-weight").textContent = totalW.toFixed(2) + " kg";
-        document.getElementById("sum-cargo").textContent = fmtMoney(cargoSum) + " so'm";
-        document.getElementById("sum-final").textContent = fmtMoney(baseSum + cargoSum) + " so'm";
-    }
-
-    function placeOrder() {
-        const err = document.getElementById("order-error");
-        if (!currentCustomer) {
-            err.textContent = "Zakaz berish uchun avval ro'yxatdan o'ting yoki akkauntingizga kiring!";
-            err.style.display = "block";
-            return;
-        }
-
-        const p = products[activeOrderIdx];
-        const q = Math.max(1, parseInt(document.getElementById("order-qty").value) || 1);
-        const baseSum = (p.yuan * rates.yuan) * q;
-        const totalW = p.weight * q;
-        const cargoRate = chosenCargo === "avia" ? rates.avia : rates.land;
-        const cargoSum = totalW * cargoRate;
-
-        const newOrder = {
-            id: "ORD-" + Math.floor(1000 + Math.random() * 9000),
-            accountId: currentCustomer.accountId,
-            customerName: currentCustomer.name,
-            customerPhone: "+998 " + currentCustomer.phone,
-            productName: p.name,
-            qty: q,
-            cargoType: chosenCargo === "avia" ? "AVIA KARGO" : "YER KARGO",
-            stageIndex: 0,
-            adminNote: "Buyurtma qabul qilindi, kargoga tayyorlanmoqda.",
-            totalSum: baseSum + cargoSum
-        };
-
-        orders.unshift(newOrder);
-        localStorage.setItem("apex_v6_orders", JSON.stringify(orders));
-        closeModals();
-        updateMyOrdersBadge();
-        renderAdminOrders();
-        switchView("orders");
-    }
-
-    function updateMyOrdersBadge() {
-        const myCount = currentCustomer
-            ? orders.filter(o => o.customerPhone === "+998 " + currentCustomer.phone).length
-            : orders.length;
-        document.getElementById("my-orders-count").textContent = myCount;
-    }
-
-    function renderClientOrders() {
-        const box = document.getElementById("client-orders-container");
-        const list = currentCustomer
-            ? orders.filter(o => o.customerPhone === "+998 " + currentCustomer.phone)
-            : orders;
-
-        if (!list.length) {
-            box.innerHTML = <div class="order-track-card"><p style="color: var(--text-muted);">Hali buyurtmalar mavjud emas.</p></div>;
-            return;
-        }
-
-box.innerHTML = list.map(o => {
-            const stageText = orderStages[o.stageIndex] || orderStages[0];
-            const bars = [0, 1, 2, 3].map(i => <div class="step-seg ${i <= o.stageIndex ? "done" : ""}"></div>).join("");
-            return 
-                <div class="order-track-card">
-                    <div class="order-top">
-                        <div>
-                            <b style="font-size: 16px;">${o.productName}</b> × ${o.qty} dona
-                            <div style="font-size: 12px; color: var(--text-muted); margin-top: 3px;">
-                                Kod: <b>${o.id}</b> | Akkaunt: <b>${o.accountId}</b> | Kargo: <b>${o.cargoType}</b>
-                            </div>
+<body class="h-screen flex flex-col bg-spBlack text-white">
+
+    <!-- ORQA FONDA DOIMIY ISHLOVCHI "MENI RITMIM" JONLI ANIMATSIYA CANVAS -->
+    <canvas id="bg-vibe-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75 transition-opacity duration-700"></canvas>
+
+    <!-- XABARNOMALAR (TOAST) KONTEYNERI -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[70] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ASOSIY VIP MUSIC LAYOUT (CHAP SIDEBAR + MARKAZIY OYNA) -->
+    <div class="relative z-10 flex-1 flex overflow-hidden p-2 gap-2 pb-0">
+
+        <!-- 1. CHAP SIDEBAR -->
+        <aside id="sidebar" class="w-64 lg:w-72 bg-spBase/90 backdrop-blur-xl rounded-xl flex flex-col justify-between border border-white/5 shrink-0 hidden md:flex">
+            <div class="p-4 space-y-5 overflow-y-auto">
+                <!-- VIP MUSIC Brendi -->
+                <div class="flex items-center justify-between px-2 pt-1">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-spGreen via-emerald-400 to-ymCyan flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-crown text-black text-sm"></i>
                         </div>
-                        <span class="status-badge">${stageText}</span>
+                        <span class="text-xl font-black tracking-tight text-white">VIP MUSIC</span>
                     </div>
-                    <div class="steps-bar">${bars}</div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
-                        <span>Bosqich ${o.stageIndex + 1} / 4</span>
-                        <b style="color: var(--accent-cyan); font-size: 14px;">${fmtMoney(o.totalSum)} so'm</b>
-                    </div>
-                    <div class="admin-note-box">
-                        <b>Admin izohi:</b> ${o.adminNote || "Izoh kiritilmagan"}
-                    </div>
+                    <span id="sidebar-plan-badge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-gray-300">
+                        BEPUL
+                    </span>
                 </div>
-            ;
-        }).join("");
-    }
 
-    function renderAdminOrders() {
-        const box = document.getElementById("admin-orders-container");
-        document.getElementById("adm-orders-total").textContent = orders.length;
+                <!-- Asosiy Navigatsiya -->
+                <nav class="space-y-1">
+                    <button onclick="switchView('home')" id="nav-home" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-bold bg-spHover text-white transition">
+                        <i class="fa-solid fa-house text-lg w-5 text-center"></i>
+                        <span>Bosh sahifa</span>
+                    </button>
+                    <button onclick="startMeniRitmim()" id="nav-vibe" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-300 hover:text-white hover:bg-spHover/60 transition">
+                        <i class="fa-solid fa-wave-square text-lg w-5 text-center text-ymCrimson"></i>
+                        <span>Meni ritmim</span>
+                        <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-ymCrimson/20 text-ymCrimson">JONLI</span>
+                    </button>
+                    <button onclick="switchView('saved')" id="nav-saved" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-300 hover:text-white hover:bg-spHover/60 transition">
+                        <i class="fa-solid fa-heart text-lg w-5 text-center text-spGreen"></i>
+                        <span>Saqlanganlar</span>
+                        <span id="sidebar-saved-count" class="ml-auto text-xs font-bold px-2 py-0.5 rounded-full bg-white/10 text-gray-300">0</span>
+                    </button>
+                    <button onclick="openPremiumModal()" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-ymGold hover:bg-ymGold/10 transition">
+                        <i class="fa-solid fa-gem text-lg w-5 text-center"></i>
+                        <span>VIP Tariflar</span>
+                        <span class="ml-auto text-[10px] font-black px-1.5 py-0.5 rounded bg-ymGold text-black">-50%</span>
+                    </button>
+                </nav>
 
-        if (!orders.length) {
-            box.innerHTML = <p style="color: var(--text-muted); font-size: 13px;">Hali buyurtma tushmagan.</p>;
-            return;
-        }
-
-        box.innerHTML = orders.map((o, idx) => 
-            <div class="admin-order-item">
-                <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                    <div>
-                        <b>${o.id}</b> — <b>${o.productName}</b> (${o.qty} dona) • <b>${o.cargoType}</b>
+                <!-- FAQAT ADMIN UCHUN QO'SHIQ QO'SHISH PANELI -->
+                <div id="admin-sidebar-box" class="hidden pt-3 border-t border-white/10 space-y-2">
+                    <div class="px-2 flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-ymCrimson">
+                            <i class="fa-solid fa-shield-halved mr-1"></i>Admin Boshqaruvi
+                        </span>
                     </div>
-                    <b style="color: var(--accent-cyan);">${fmtMoney(o.totalSum)} so'm</b>
+                    <button onclick="openAdminAddModal()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-ymCrimson to-rose-600 hover:opacity-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Yangi qo'shiq qo'shish</span>
+                    </button>
                 </div>
-                <div class="client-acc-pill">
-                    👤 Mijoz: ${o.customerName} | 📞 Raqam: ${o.customerPhone} | 🆔 Akkaunt: ${o.accountId}
-                </div>
-                <div class="admin-order-controls">
-                    <select id="stage-sel-${idx}">
-                        ${orderStages.map((st, sIdx) => <option value="${sIdx}" ${o.stageIndex === sIdx ? "selected" : ""}>${st}</option>).join("")}
-                    </select>
-                    <input type="text" id="note-inp-${idx}" value="${(o.adminNote || "").replace(/"/g, "&quot;")}" placeholder="Mijoz zakaziga izoh yozing...">
-                    <button class="btn-primary" onclick="saveOrderAdminUpdate(${idx})">Saqlash</button>
-                </div>
-            </div>
-        ).join("");
-    }
 
-    function saveOrderAdminUpdate(idx) {
-        const stVal = parseInt(document.getElementById(stage-sel-${idx}).value, 10) || 0;
-        const noteVal = document.getElementById(note-inp-${idx}).value.trim();
-        orders[idx].stageIndex = stVal;
-        orders[idx].adminNote = noteVal || "Holat yangilandi.";
-        localStorage.setItem("apex_v6_orders", JSON.stringify(orders));
-        renderClientOrders();
-        renderAdminOrders();
-        alert("✅ Buyurtma holati va izohi saqlandi!");
-    }
-
-    function renderCatalog() {
-        const grid = document.getElementById("products-grid");
-        let totQty = 0;
-        let totBase = 0;
-        let totLand = 0;
-        let totAvia = 0;
-
-grid.innerHTML = products.map((p, idx) => {
-            const unitBase = p.yuan * rates.yuan;
-            const rowBase = unitBase * p.qty;
-            const rowWeight = p.weight * p.qty;
-            const rowLand = rowWeight * rates.land;
-            const rowAvia = rowWeight * rates.avia;
-
-            totQty += p.qty;
-            totBase += rowBase;
-            totLand += rowLand;
-            totAvia += rowAvia;
-
-            const safeSrc = p.img || makeAdminDefaultPhoto(p.name);
-            const fallbackSrc = makeAdminDefaultPhoto(p.name).replace(/'/g, "");
-
-            return 
-                <article class="product-card">
-                    <div class="img-box">
-                        <span class="tag-pill">APEX • ${p.weight} kg</span>
-                        <span class="admin-photo-badge">ADMIN RASM</span>
-                        <img src="${safeSrc}" alt="${p.name}" onerror="this.onerror=null;this.src='${fallbackSrc}';">
-                    </div>
-                    <div class="card-content">
-                        <div class="card-title">${p.name}</div>
-                        <div class="price-row">
-                            <span class="price-main">${fmtMoney(unitBase)} so'm</span>
-                            <span class="weight-meta">Asl narx</span>
-                        </div>
-                        <button class="btn-primary" style="width: 100%; margin-top: 8px; padding: 10px;" onclick="openOrderModal(${idx})">
-                            Zakaz qilish (Kargo)
+                <!-- Tezkor Turkumlar -->
+                <div class="pt-3 border-t border-white/10 space-y-2">
+                    <p class="px-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">Turkumlar</p>
+                    <div class="space-y-1">
+                        <button onclick="filterByCategory('Barchasi')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition">🎵 Barcha musiqalar</button>
+                        <button onclick="filterByCategory('Phonk')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center justify-between">
+                            <span>🔥 Phonk & Drift</span>
+                            <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
                         </button>
-                        ${isAdminLogged ? 
-                            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); line-height: 1.55;">
-                                Xitoy: <b>${p.yuan} ¥</b> | Ombor: <b>${p.qty} dona</b><br>
-                                Yer: <b>${fmtMoney(rowLand)}</b> | Avia: <b>${fmtMoney(rowAvia)}</b>
-                            </div>
-                            <button class="btn-del" onclick="deleteProduct(${idx})">O'chirish</button>
-                         : ""}
+                        <button onclick="filterByCategory('O\'zbekcha')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center justify-between">
+                            <span>🇺🇿 O'zbekcha Xitlar</span>
+                            <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
+                        </button>
+                        <button onclick="filterByCategory('Hip-Hop')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center justify-between">
+                            <span>🎤 Hip-Hop & Rap</span>
+                            <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
+                        </button>
+                        <button onclick="filterByCategory('EDM')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center justify-between">
+                            <span>⚡ EDM & Club</span>
+                            <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
+                        </button>
                     </div>
-                </article>
-            ;
-        }).join("");
+                </div>
+            </div>
 
-        document.getElementById("adm-stat-count").textContent = ${products.length} xil (${totQty} dona);
-        document.getElementById("adm-stat-base").textContent = fmtMoney(totBase) + " so'm";
-        document.getElementById("adm-stat-land").textContent = fmtMoney(totLand) + " so'm";
-        document.getElementById("adm-stat-avia").textContent = fmtMoney(totAvia) + " so'm";
-    }
+            <!-- Pastki qism: Yuklash limiti va Foydalanuvchi profili -->
+            <div class="p-4 border-t border-white/10 space-y-3 bg-black/30 rounded-b-xl">
+                <div class="bg-spCard p-3 rounded-xl border border-white/5 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-gray-400">Yuklab olish limiti:</span>
+                        <span id="sidebar-dl-limit" class="font-bold text-spGreen">0 / 5</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                        <div id="sidebar-dl-bar" class="h-full bg-spGreen transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
 
-    refreshCustomerUI();
-    renderCatalog();
-    renderClientOrders();
-    renderAdminOrders();
-    updateAdminPreview();
-</script>
+                <!-- Kirish / Profil holati -->
+                <div id="sidebar-auth-area">
+                    <!-- JS orqali yangilanadi -->
+                </div>
+            </div>
+        </aside>
 
+        <!-- 2. MARKAZIY ASOSIY OYNA (SPOTIFY FEED + YANDEX RITM HERO) -->
+        <main id="main-scroll-area" class="flex-1 bg-spBase/80 backdrop-blur-md rounded-xl border border-white/5 overflow-y-auto relative">
+
+            <!-- Yuqori Sticky Header (Qidiruv, Mobil menyu, Kirish/Registratsiya, Admin) -->
+            <header class="sticky top-0 z-20 glass-overlay px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/5">
+                <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+                    <!-- Mobil uchun VIP MUSIC logosi -->
+                    <div class="flex md:hidden items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-spGreen flex items-center justify-center">
+                            <i class="fa-solid fa-crown text-black text-xs"></i>
+                        </div>
+                        <span class="font-black text-base">VIP MUSIC</span>
+                    </div>
+
+                    <!-- Qidiruv maydoni -->
+                    <div class="relative flex-1 max-w-md">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="text" id="search-input" oninput="renderTracks()" placeholder="Qo'shiq, ijrochi yoki ritm qidiring..." class="w-full pl-10 pr-4 py-2 rounded-full bg-spHover/90 border border-transparent focus:border-white/30 text-sm text-white placeholder-gray-400 focus:outline-none transition">
+                    </div>
+                </div>
+
+                <!-- O'ng taraf tugmalari -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Fullscreen Ritm Animatsiyasi tugmasi -->
+                    <button onclick="toggleImmersiveVibe()" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-2 transition border border-white/10" title="Orqa fon ritm animatsiyasini to'liq ekranda ko'rish">
+                        <i class="fa-solid fa-expand text-ymCyan"></i>
+                        <span class="hidden sm:inline">Ritm Ekrani</span>
+                    </button>
+
+                    <!-- Admin Qo'shiq Qo'shish Tugmasi (Faqat Admin kirganda ko'rinadi) -->
+                    <button id="header-admin-btn" onclick="openAdminAddModal()" class="hidden px-3.5 py-2 rounded-full bg-ymCrimson hover:bg-rose-500 text-white text-xs font-bold items-center gap-1.5 shadow-lg transition">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Qo'shiq qo'shish</span>
+                    </button>
+
+                    <!-- Premium tugmasi -->
+                    <button onclick="openPremiumModal()" class="px-4 py-2 rounded-full bg-white text-black hover:scale-105 text-xs font-extrabold transition shadow-md">
+                        Premium
+                    </button>
+
+                    <!-- Auth / Profil tugmasi -->
+                    <div id="header-auth-controls" class="flex items-center gap-2">
+                        <button onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-full text-xs font-bold text-gray-300 hover:text-white transition">
+                            Ro'yxatdan o'tish
+                        </button>
+                        <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-full bg-spGreen hover:bg-spGreenHover text-black text-xs font-extrabold transition">
+                            Kirish
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Mobil uchun tezkor bo'limlar -->
+            <div class="flex md:hidden items-center gap-2 px-4 pt-3 overflow-x-auto">
+                <button onclick="switchView('home')" class="px-3 py-1.5 rounded-full bg-spHover text-xs font-bold shrink-0">Bosh sahifa</button>
+                <button onclick="startMeniRitmim()" class="px-3 py-1.5 rounded-full bg-ymCrimson/20 text-ymCrimson text-xs font-bold shrink-0">Meni ritmim</button>
+                <button onclick="switchView('saved')" class="px-3 py-1.5 rounded-full bg-spCard text-xs font-bold shrink-0">Saqlanganlar</button>
+                <button onclick="openPremiumModal()" class="px-3 py-1.5 rounded-full bg-ymGold/20 text-ymGold text-xs font-bold shrink-0">VIP Tariflar</button>
+            </div>
+
+            <!-- KONTENT ICHKI QISMI -->
+            <div class="p-4 sm:p-6 space-y-8 pb-28">
+
+                <!-- 1. "MENI RITMIM" HERO BANNERI -->
+                <section class="relative rounded-3xl overflow-hidden border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-black/75 via-spCard/70 to-black/75 backdrop-blur-md">
+                    <div class="space-y-3 max-w-xl text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-ymCyan">
+                            <span class="w-2 h-2 rounded-full bg-ymCrimson animate-ping"></span>
+                            <span>VIP MUSIC • JONLI RITM TIZIMI</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+                            Meni ritmim
+                        </h1>
+                        <p id="vibe-subtitle" class="text-sm sm:text-base text-gray-300">
+                            Sizning kayfiyatingizga mos cheksiz musiqiy oqim va jonli orqa fon animatsiyasi. Tugmani bosing va ritmni his qiling!
+                        </p>
+                        <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                            <button onclick="startMeniRitmim()" class="ritm-orb-btn px-7 py-3.5 rounded-full text-white font-extrabold text-sm sm:text-base flex items-center gap-3">
+                                <i id="hero-ritm-icon" class="fa-solid fa-play"></i>
+                                <span id="hero-ritm-text">Meni ritmimni yoqish</span>
+                            </button>
+                            <button onclick="toggleImmersiveVibe()" class="px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/15 transition flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles text-ymCyan"></i>
+                                <span>Jonli fonni kattalashtirish</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- O'ng taraf: Jonli Ritm Holati Kartochkasi -->
+                    <div class="w-full md:w-72 bg-black/55 backdrop-blur-xl rounded-2xl p-4 border border-white/10 space-y-3 shrink-0">
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span>Hozirgi to'lqin:</span>
+                            <span id="vibe-bpm-badge" class="font-mono text-spGreen font-bold">128 BPM</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div id="vibe-mini-cover" class="w-14 h-14 rounded-xl bg-gradient-to-br from-ymCrimson to-purple-800 flex items-center justify-center shrink-0 shadow-lg">
+                                <i class="fa-solid fa-music text-white text-xl"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="vibe-track-title" class="text-sm font-bold text-white truncate">Tungi Toshkent Ritmi</h3>
+                                <p id="vibe-track-artist" class="text-xs text-gray-400 truncate">VIP Music Studio</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] text-gray-400">
+                            <span>Yuklash limiti: <strong id="hero-dl-stat" class="text-white">0/5</strong></span>
+                            <button onclick="openPremiumModal()" class="text-ymGold hover:underline font-bold">Limitni oshirish →</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. TURKUMLAR FILTRI (SPOTIFY PILLS) -->
+                <section class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button onclick="filterByCategory('Barchasi')" data-cat="Barchasi" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white text-black transition">
+                                Barchasi
+                            </button>
+                            <button onclick="filterByCategory('Phonk')" data-cat="Phonk" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-spHover text-white hover:bg-white/20 transition flex items-center gap-1.5">
+                                <span>Phonk</span>
+                                <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
+                            </button>
+                            <button onclick="filterByCategory('O\'zbekcha')" data-cat="O'zbekcha" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-spHover text-white hover:bg-white/20 transition flex items-center gap-1.5">
+                                <span>O'zbekcha</span>
+                                <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
+                            </button>
+                            <button onclick="filterByCategory('Hip-Hop')" data-cat="Hip-Hop" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-spHover text-white hover:bg-white/20 transition flex items-center gap-1.5">
+                                <span>Hip-Hop</span>
+                                <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
+                            </button>
+                            <button onclick="filterByCategory('EDM')" data-cat="EDM" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-spHover text-white hover:bg-white/20 transition flex items-center gap-1.5">
+                                <span>EDM</span>
+                                <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
+                            </button>
+                        </div>
+
+                        <div id="admin-role-indicator" class="text-xs text-gray-400">
+                            <i class="fa-solid fa-circle-info text-spGreen mr-1"></i>Qo'shiqlarni faqat <strong class="text-white">Admin</strong> yuklay oladi
+                        </div>
+                    </div>
+
+                    <!-- Bo'lim sarlavhasi -->
+                    <div class="flex items-center justify-between pt-2">
+                        <h2 id="section-heading" class="text-xl sm:text-2xl font-extrabold text-white">Mashhur qo'shiqlar va ritmlar</h2>
+                        <span id="tracks-count-label" class="text-xs text-gray-400 font-semibold">6 ta qo'shiq</span>
+                    </div>
+
+                    <!-- SPOTIFY KARTOCHKALAR GRIDI -->
+                    <div id="tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                        <!-- JavaScript orqali to'ldiriladi -->
+                    </div>
+
+                    <!-- Bo'sh holat -->
+                    <div id="empty-state" class="hidden rounded-2xl bg-spCard/80 p-10 text-center space-y-3 border border-white/5">
+                        <i class="fa-solid fa-compact-disc text-4xl text-gray-500"></i>
+                        <h3 class="text-lg font-bold text-white">Qo'shiqlar topilmadi</h3>
+                        <p class="text-sm text-gray-400">Qidiruv so'zini o'zgartiring yoki "Barchasi" turkumini tanlang.</p>
+                    </div>
+                </section>
+
+                <!-- 3. CHEGIRMADAGI 3 TA VIP TARIFLAR BO'LIMI -->
+                <section class="pt-4 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-ymGold">🔥 CHEGIRMADAGI TARIFLAR</span>
+                            <h2 class="text-2xl font-black text-white mt-0.5">VIP MUSIC Premium obunalari</h2>
+                        </div>
+                        <p class="text-xs text-gray-400">5 tadan ko'p qo'shiq yuklab olish va jonli to'lqin uchun tarif tanlang</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- 1. PRO -->
+                        <div class="rounded-2xl bg-spCard/90 border border-white/10 hover:border-spGreen/60 p-6 flex flex-col justify-between transition">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-spGreen/15 text-spGreen text-xs font-extrabold">1 • PRO</span>
+                                    <span class="text-xs line-through text-gray-500">20.000 so'm</span>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-black text-white">10.000 <span class="text-sm font-semibold text-gray-400">so'm / oy</span></div>
+                                    <p class="text-xs text-spGreen font-semibold mt-1">Chegirmadagi narx</p>
+                                </div>
+                                <ul class="space-y-2.5 text-sm text-gray-300 pt-3 border-t border-white/10">
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-spGreen"></i>Kuniga <strong>10 ta qo'shiq</strong> yuklab olish</li>
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-spGreen"></i><strong>Ritm:</strong> jonli to'lqin bilan eshitish</li>
+                                </ul>
+                            </div>
+                            <button onclick="activatePlan('pro')" id="card-btn-pro" class="mt-6 w-full py-3 rounded-full bg-spGreen hover:bg-spGreenHover text-black font-extrabold text-sm transition">
+                                PRO ni faollashtirish
+                            </button>
+                        </div>
+
+                        <!-- 2. PREMIUM+ -->
+                        <div class="rounded-2xl bg-spCard/95 border-2 border-ymCrimson p-6 flex flex-col justify-between relative shadow-2xl">
+                            <span class="absolute -top-3 right-5 bg-ymCrimson text-white text-[10px] font-black uppercase px-3 py-1 rounded-full">ENG OMMABOP</span>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-ymCrimson/20 text-ymCrimson text-xs font-extrabold">2 • PREMIUM+</span>
+                                    <span class="text-xs line-through text-gray-500">35.000 so'm</span>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-black text-white">17.000 <span class="text-sm font-semibold text-gray-400">so'm / oy</span></div>
+                                    <p class="text-xs text-ymCrimson font-semibold mt-1">Chegirmadagi narx</p>
+                                </div>
+                                <ul class="space-y-2.5 text-sm text-gray-300 pt-3 border-t border-white/10">
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCrimson"></i>Kuniga <strong>30 ta qo'shiq</strong> yuklab olish</li>
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCrimson"></i><strong>To'lqin</strong> bilan jonli eshitish</li>
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCrimson"></i><strong>Turkumlar va fayllar</strong> bilan</li>
+                                </ul>
+                            </div>
+                            <button onclick="activatePlan('premium_plus')" id="card-btn-premium_plus" class="mt-6 w-full py-3 rounded-full bg-ymCrimson hover:bg-rose-500 text-white font-extrabold text-sm transition">
+                                PREMIUM+ ni faollashtirish
+                            </button>
+                        </div>
+
+                        <!-- 3. SUPER MAX -->
+                        <div class="rounded-2xl bg-spCard/90 border border-ymCyan/40 hover:border-ymCyan p-6 flex flex-col justify-between relative transition">
+                            <span class="absolute -top-3 right-5 bg-ymCyan text-black text-[10px] font-black uppercase px-3 py-1 rounded-full">2 OYGA VIP</span>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-ymCyan/15 text-ymCyan text-xs font-extrabold">3 • SUPER MAX</span>
+                                    <span class="text-xs line-through text-gray-500">70.000 so'm</span>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-black text-white">33.000 <span class="text-sm font-semibold text-ymCyan">so'm / 2 oyga</span></div>
+                                    <p class="text-xs text-ymGold font-semibold mt-1">2 oylik cheksiz VIP obuna</p>
+                                </div>
+                                <ul class="space-y-2.5 text-sm text-gray-300 pt-3 border-t border-white/10">
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCyan"></i><strong>Cheksiz qo'shiq</strong> yuklab olish</li>
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCyan"></i><strong>2 oyga</strong> to'liq VIP imkoniyatlar</li>
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCyan"></i>Barcha turkumlar va jonli to'lqin</li>
+                                </ul>
+                            </div>
+                            <button onclick="activatePlan('super_max')" id="card-btn-super_max" class="mt-6 w-full py-3 rounded-full bg-ymCyan hover:bg-teal-300 text-black font-extrabold text-sm transition">
+                                SUPER MAX (2 oyga) yoqish
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- TO'LIQ EKRANLI "RITM REJIMI" OVERLAY -->
+    <div id="immersive-vibe-overlay" class="fixed inset-0 z-30 hidden flex-col justify-between p-6 sm:p-10 pointer-events-auto bg-black/35 backdrop-blur-[2px]">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 text-xs font-extrabold text-ymCyan flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-ymCrimson animate-ping"></span>
+                    VIP MUSIC • MENI RITMIM JONLI ANIMATSIYASI
+                </span>
+            </div>
+            <button onclick="toggleImmersiveVibe()" class="px-4 py-2 rounded-full bg-black/70 hover:bg-black text-white text-xs font-bold border border-white/20 flex items-center gap-2 transition">
+                <i class="fa-solid fa-compress"></i>
+                <span>Oddiy ko'rinish</span>
+            </button>
+        </div>
+
+        <div class="my-auto text-center space-y-4 max-w-lg mx-auto">
+            <div id="immersive-cover" class="w-40 h-40 sm:w-52 sm:h-52 mx-auto rounded-3xl bg-gradient-to-br from-ymCrimson via-purple-700 to-ymCyan flex items-center justify-center shadow-2xl border border-white/20">
+                <i class="fa-solid fa-wave-square text-5xl text-white"></i>
+            </div>
+            <div>
+                <span id="immersive-cat" class="text-xs font-bold uppercase tracking-widest text-ymCyan">PHONK</span>
+                <h2 id="immersive-title" class="text-2xl sm:text-4xl font-black text-white mt-1">Tungi Toshkent Ritmi</h2>
+                <p id="immersive-artist" class="text-sm sm:text-base text-gray-300 mt-1">VIP Music Studio</p>
+            </div>
+        </div>
+
+        <div class="h-20"></div>
+    </div>
+
+    <!-- 3. PASTKI DOIMIY PLEYER PANELI -->
+    <footer class="relative z-40 h-22 bg-spBlack/95 border-t border-white/10 px-4 py-3 flex items-center justify-between gap-4 shrink-0">
+        <!-- Chap: Hozirgi qo'shiq -->
+        <div class="flex items-center gap-3 w-1/3 min-w-0">
+            <div id="player-cover" class="w-13 h-13 w-12 h-12 rounded-lg bg-gradient-to-br from-ymCrimson to-purple-800 flex items-center justify-center shrink-0 shadow-md">
+                <i class="fa-solid fa-music text-white"></i>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <h4 id="player-title" class="text-sm font-bold text-white truncate">Tungi Toshkent Ritmi</h4>
+                    <div id="player-eq" class="hidden items-end gap-0.5 h-3.5 shrink-0">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </div>
+                </div>
+                <p id="player-artist" class="text-xs text-gray-400 truncate">VIP Music Studio</p>
+            </div>
+            <button onclick="toggleSaveCurrent()" id="player-like-btn" class="p-2 text-gray-400 hover:text-spGreen transition" title="Saqlanganlarga qo'shish">
+                <i class="fa-regular fa-heart text-base"></i>
+            </button>
+        </div>
+
+        <!-- O'rta: Boshqaruv va Seekbar -->
+        <div class="flex flex-col items-center w-1/3 max-w-xl gap-1.5">
+            <div class="flex items-center gap-5">
+                <button onclick="prevTrack()" class="text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-backward-step text-base"></i>
+                </button>
+                <button onclick="togglePlay()" class="w-9 h-9 rounded-full bg-white hover:scale-105 text-black flex items-center justify-center transition shadow">
+                    <i id="player-play-icon" class="fa-solid fa-play text-sm ml-0.5"></i>
+                </button>
+                <button onclick="nextTrack()" class="text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-forward-step text-base"></i>
+                </button>
+            </div>
+            <div class="w-full flex items-center gap-2 text-[11px] font-mono text-gray-400">
+                <span id="time-current">0:00</span>
+                <input type="range" id="seek-slider" min="0" max="100" value="0" oninput="seekTrack(this.value)" class="flex-1 cursor-pointer">
+                <span id="time-total">2:25</span>
+            </div>
+        </div>
+
+        <!-- O'ng: Yuklab olish, Ovoz va Ritm ekrani -->
+        <div class="flex items-center justify-end gap-3 w-1/3">
+            <button onclick="downloadCurrentTrack()" class="px-3 py-1.5 rounded-full bg-spCard hover:bg-spHover border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 transition" title="Qo'shiqni yuklab olish">
+                <i class="fa-solid fa-download text-spGreen"></i>
+                <span class="hidden lg:inline">Yuklab olish</span>
+            </button>
+
+            <div class="hidden sm:flex items-center gap-2">
+                <i class="fa-solid fa-volume-high text-gray-400 text-xs"></i>
+                <input type="range" id="volume-slider" min="0" max="100" value="80" oninput="changeVolume(this.value)" class="w-20 cursor-pointer">
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: KIRISH VA RO'YXATDAN O'TISH (ADMIN VA FOYDALANUVCHI) -->
+    <!-- ===================================================================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="bg-spCard rounded-3xl max-w-md w-full p-6 sm:p-7 border border-white/15 space-y-5 relative shadow-2xl">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-1">
+                <div class="w-12 h-12 rounded-full bg-spGreen mx-auto flex items-center justify-center text-black text-xl mb-2">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <h3 id="auth-modal-title" class="text-2xl font-black text-white">VIP MUSIC ga kirish</h3>
+                <p class="text-xs text-gray-400">Shaxsiy pleylist va tariflaringizni saqlash uchun hisobingizga kiring</p>
+            </div>
+
+            <!-- Kirish / Registratsiya Tablari -->
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/50 border border-white/10">
+                <button onclick="switchAuthTab('login')" id="auth-tab-login" class="py-2 rounded-lg text-xs font-extrabold bg-spHover text-white transition">
+                    Kirish (Login)
+                </button>
+                <button onclick="switchAuthTab('register')" id="auth-tab-register" class="py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">
+                    Ro'yxatdan o'tish
+                </button>
+            </div>
+
+            <!-- LOGIN FORMASI -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1">Login (Foydalanuvchi nomi)</label>
+                    <input type="text" id="login-username" required placeholder="Loginingizni kiriting" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1">Parol</label>
+                    <input type="password" id="login-password" required placeholder="Parolingizni kiriting" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-full bg-spGreen hover:bg-spGreenHover text-black font-extrabold text-sm transition shadow-lg">
+                    Tizimga kirish
+                </button>
+            </form>
+
+            <!-- REGISTRATSIYA FORMASI -->
+            <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1">Ismingiz</label>
+                    <input type="text" id="reg-name" required placeholder="Masalan: Sardor" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1">Yangi Login</label>
+                    <input type="text" id="reg-username" required placeholder="Masalan: sardor_vip" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1">Parol yarating</label>
+                    <input type="password" id="reg-password" required placeholder="Kamida 4 ta belgi" minlength="4" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-full bg-spGreen hover:bg-spGreenHover text-black font-extrabold text-sm transition shadow-lg">
+                    Ro'yxatdan o'tish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: FAQAT ADMIN UCHUN QO'SHIQ QO'SHISH PANELI -->
+    <!-- ===================================================================== -->
+    <div id="admin-add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="bg-spCard rounded-3xl max-w-md w-full p-6 border border-ymCrimson/40 space-y-5 relative shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-ymCrimson"></i>
+                    <span>Admin: Yangi qo'shiq yuklash</span>
+                </h3>
+                <button onclick="closeAdminAddModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleAdminAddSong(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1">Qo'shiq nomi *</label>
+                    <input type="text" id="admin-song-title" required placeholder="Masalan: Toshkent Kechalari" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-ymCrimson">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1">Ijrochi nomi *</label>
+                    <input type="text" id="admin-song-artist" required placeholder="Masalan: DJ Shoxrux" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-ymCrimson">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1">Turkum</label>
+                        <select id="admin-song-category" class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-ymCrimson">
+                            <option value="O'zbekcha">O'zbekcha</option>
+                            <option value="Phonk">Phonk</option>
+                            <option value="Hip-Hop">Hip-Hop</option>
+                            <option value="EDM">EDM</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1">Ritm tezligi (BPM)</label>
+                        <input type="number" id="admin-song-bpm" value="128" min="70" max="180" class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-ymCrimson">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1">MP3 / WAV fayl tanlang (ixtiyoriy)</label>
+                    <div class="border-2 border-dashed border-white/15 rounded-xl p-3.5 text-center hover:border-ymCrimson transition cursor-pointer relative">
+                        <input type="file" id="admin-song-file" accept="audio/*" onchange="updateAdminFileLabel(this)" class="absolute inset-0 opacity-0 cursor-pointer">
+                        <i class="fa-solid fa-file-audio text-xl text-ymCrimson mb-1"></i>
+                        <p id="admin-file-label" class="text-xs text-gray-300">Audio fayl yuklash uchun bosing</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-full bg-ymCrimson hover:bg-rose-500 text-white font-extrabold text-sm shadow-lg transition">
+                    <i class="fa-solid fa-plus mr-1.5"></i>Saytga qo'shiq qo'shish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: CHEGIRMADAGI VIP TARIFLAR OYNASI (5 TA LIMIT TUGAGANDA) -->
+    <!-- ===================================================================== -->
+    <div id="premium-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="bg-spCard rounded-3xl max-w-4xl w-full p-6 sm:p-8 border border-white/15 space-y-6 relative my-auto shadow-2xl">
+            <button onclick="closePremiumModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-2 max-w-xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-ymGold/20 text-ymGold text-xs font-extrabold uppercase">
+                    ⚡ VIP MUSIC • CHEGIRMADAGI TARIFLAR
+                </span>
+                <h3 id="premium-modal-title" class="text-2xl sm:text-3xl font-black text-white">5 ta bepul yuklab olish limiti tugadi!</h3>
+                <p id="premium-modal-desc" class="text-sm text-gray-300">Ko'proq qo'shiq yuklab olish, jonli to'lqin bilan eshitish va turkumlarni ochish uchun tarif tanlang:</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- PRO -->
+                <div class="rounded-2xl bg-black/50 border border-white/10 p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-black text-spGreen">1. PRO</span>
+                            <span class="text-xs line-through text-gray-500">20.000</span>
+                        </div>
+                        <div class="text-2xl font-black text-white mt-1">10.000 <span class="text-xs font-normal text-gray-400">so'm</span></div>
+                        <ul class="mt-3 space-y-2 text-xs text-gray-300">
+                            <li>✅ Kuniga <strong>10 ta qo'shiq</strong> yuklash</li>
+                            <li>✅ <strong>Ritm:</strong> to'lqin bilan eshitish</li>
+                        </ul>
+                    </div>
+                    <button onclick="activatePlan('pro', true)" class="w-full py-2.5 rounded-full bg-spGreen text-black font-extrabold text-xs hover:bg-spGreenHover transition">
+                        PRO ni yoqish
+                    </button>
+                </div>
+
+                <!-- PREMIUM+ -->
+                <div class="rounded-2xl bg-black/60 border-2 border-ymCrimson p-5 flex flex-col justify-between space-y-4 relative">
+                    <span class="absolute -top-2.5 right-3 bg-ymCrimson text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">TAVSIYA</span>
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-black text-ymCrimson">2. PREMIUM+</span>
+                            <span class="text-xs line-through text-gray-500">35.000</span>
+                        </div>
+                        <div class="text-2xl font-black text-white mt-1">17.000 <span class="text-xs font-normal text-gray-400">so'm</span></div>
+                        <ul class="mt-3 space-y-2 text-xs text-gray-300">
+                            <li>✅ Kuniga <strong>30 ta qo'shiq</strong> yuklash</li>
+                            <li>✅ <strong>To'lqin</strong> bilan eshitish</li>
+                            <li>✅ <strong>Turkumlar va fayllar</strong> bilan</li>
+                        </ul>
+                    </div>
+                    <button onclick="activatePlan('premium_plus', true)" class="w-full py-2.5 rounded-full bg-ymCrimson text-white font-extrabold text-xs hover:bg-rose-500 transition">
+                        PREMIUM+ ni yoqish
+                    </button>
+                </div>
+
+                <!-- SUPER MAX -->
+                <div class="rounded-2xl bg-black/50 border border-ymCyan/40 p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-black text-ymCyan">3. SUPER MAX</span>
+                            <span class="text-xs line-through text-gray-500">70.000</span>
+                        </div>
+                        <div class="text-2xl font-black text-white mt-1">33.000 <span class="text-xs font-normal text-ymCyan">so'm / 2 oy</span></div>
+                        <ul class="mt-3 space-y-2 text-xs text-gray-300">
+                            <li>✅ <strong>Cheksiz qo'shiq</strong> yuklash</li>
+                            <li>✅ <strong>2 oyga</strong> to'liq VIP obuna</li>
+                            <li>✅ Barcha turkumlar va jonli to'lqin</li>
+                        </ul>
+                    </div>
+                    <button onclick="activatePlan('super_max', true)" class="w-full py-2.5 rounded-full bg-ymCyan text-black font-extrabold text-xs hover:bg-teal-300 transition">
+                        SUPER MAX ni yoqish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * VIP MUSIC — Musiqa va "Meni Ritmim" Platformasi
+         * Boshqaruv, Auth (Admin/User), Web Audio Sintezator va Jonli Orqa Fon Animatsiyasi
+         */
+
+        const ADMIN_ACCOUNT = {
+            username: 'admin',
+            passwords: ['amirxon 201101', 'amirxon201101'],
+            name: 'VIP Admin',
+            role: 'admin'
+        };
+
+        const INITIAL_TRACKS = [
+            {
+                id: 'track-1',
+                title: 'Tungi Toshkent Ritmi',
+                artist: 'VIP Music Studio',
+                category: 'Phonk',
+                duration: 145,
+                bpm: 128,
+                baseFreq: 55,
+                gradient: 'from-ymCrimson via-rose-700 to-purple-900'
+            },
+            {
+                id: 'track-2',
+                title: 'Samarqand Nuri (Remix)',
+                artist: 'DJ Bekzod',
+                category: "O'zbekcha",
+                duration: 184,
+                bpm: 118,
+                baseFreq: 65.41,
+                gradient: 'from-spGreen via-emerald-700 to-teal-950'
+            },
+            {
+                id: 'track-3',
+                title: 'Neon Drift 2026',
+                artist: 'CyberUzbek',
+                category: 'Phonk',
+                duration: 162,
+                bpm: 140,
+                baseFreq: 49,
+                gradient: 'from-purple-600 via-indigo-800 to-slate-950'
+            },
+            {
+                id: 'track-4',
+                title: 'Ko\'cha Sadosi (Bass)',
+                artist: 'Shoxrux Beat',
+                category: 'Hip-Hop',
+                duration: 158,
+                bpm: 96,
+                baseFreq: 43.65,
+                gradient: 'from-amber-500 via-orange-700 to-red-950'
+            },
+            {
+                id: 'track-5',
+                title: 'Qalbim To\'lqini',
+                artist: 'Lola & Jasur',
+                category: "O'zbekcha",
+                duration: 196,
+                bpm: 112,
+                baseFreq: 73.42,
+                gradient: 'from-pink-500 via-rose-700 to-slate-900'
+            },
+            {
+                id: 'track-6',
+                title: 'Club Energy (VIP)',
+                artist: 'Shadow Ritm',
+                category: 'EDM',
+                duration: 150,
+                bpm: 132,
+                baseFreq: 41.20,
+                gradient: 'from-ymCyan via-cyan-800 to-blue-950'
+            }
+        ];
+
+        const PLANS = {
+            free: { name: 'BEPUL', limit: 5, hasCategories: false, badge: 'bg-white/10 text-gray-300' },
+            pro: { name: 'PRO', limit: 10, hasCategories: false, badge: 'bg-spGreen/20 text-spGreen' },
+            premium_plus: { name: 'PREMIUM+', limit: 30, hasCategories: true, badge: 'bg-ymCrimson/20 text-ymCrimson' },
+            super_max: { name: 'SUPER MAX (2 OY)', limit: Infinity, hasCategories: true, badge: 'bg-ymCyan/20 text-ymCyan' }
+        };
+
+        let appState = {
+            tracks: [],
+            users: [],
+            currentUser: null, // { username, name, role: 'admin' | 'user' }
+            savedIds: [],
+            downloadsCount: 0,
+            plan: 'free',
+            currentIndex: 0,
+            isPlaying: false,
+            currentTime: 0,
+            volume: 0.8,
+            currentView: 'home', // 'home' | 'saved'
+            selectedCategory: 'Barchasi',
+            immersiveMode: false
+        };
+
+        // Web Audio & Pleyer o'zgaruvchilari
+        let audioCtx = null;
+        let analyser = null;
+        let masterGain = null;
+        let synthTimer = null;
+        let progressTimer = null;
+        let htmlAudio = new Audio();
+        let isRealFilePlaying = false;
+        let beatStep = 0;
+
+        // =====================================================================
+        // MA'LUMOTLARNI SAQLASH VA YUKLASH (LOCALSTORAGE)
+        // =====================================================================
+        function loadAppState() {
+            try {
+                const raw = JSON.parse(localStorage.getItem('vip_music_spotify_v1'));
+                if (raw) {
+                    appState.tracks = raw.tracks && raw.tracks.length ? raw.tracks : [...INITIAL_TRACKS];
+                    appState.users = raw.users || [];
+                    appState.currentUser = raw.currentUser || null;
+                    appState.savedIds = raw.savedIds || [];
+                    appState.downloadsCount = raw.downloadsCount || 0;
+                    appState.plan = raw.plan || 'free';
+                } else {
+                    appState.tracks = [...INITIAL_TRACKS];
+                }
+            } catch (e) {
+                appState.tracks = [...INITIAL_TRACKS];
+            }
+        }
+
+        function saveAppState() {
+            try {
+                // Blob URL larni saqlamaslik uchun tozalaymiz
+                const serializableTracks = appState.tracks.map(t => {
+                    const copy = { ...t };
+                    if (copy.audioUrl && copy.audioUrl.startsWith('blob:')) {
+                        delete copy.audioUrl;
+                    }
+                    return copy;
+                });
+                localStorage.setItem('vip_music_spotify_v1', JSON.stringify({
+                    tracks: serializableTracks,
+                    users: appState.users,
+                    currentUser: appState.currentUser,
+                    savedIds: appState.savedIds,
+                    downloadsCount: appState.downloadsCount,
+                    plan: appState.plan
+                }));
+            } catch (e) {
+                console.warn('Saqlash xatosi:', e);
+            }
+        }
+
+        // =====================================================================
+        // XABARNOMA (TOAST)
+        // =====================================================================
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const borders = {
+                success: 'border-spGreen/60',
+                error: 'border-ymCrimson/70',
+                warning: 'border-ymGold/60',
+                info: 'border-ymCyan/50'
+            };
+            const icons = {
+                success: '<i class="fa-solid fa-circle-check text-spGreen text-base"></i>',
+                error: '<i class="fa-solid fa-circle-exclamation text-ymCrimson text-base"></i>',
+                warning: '<i class="fa-solid fa-crown text-ymGold text-base"></i>',
+                info: '<i class="fa-solid fa-wave-square text-ymCyan text-base"></i>'
+            };
+            el.className = `pointer-events-auto bg-spCard/95 backdrop-blur-xl border ${borders[type]} px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform transition-all duration-300 translate-x-full opacity-0`;
+            el.innerHTML = `${icons[type]}<span class="text-xs sm:text-sm font-semibold text-white">${msg}</span>`;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-x-full', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => el.remove(), 300);
+            }, 3400);
+        }
+
+        // =====================================================================
+        // AUTH: KIRISH, REGISTRATSIYA VA ADMIN NAZORATI
+        // =====================================================================
+        function openAuthModal(tab = 'login') {
+            switchAuthTab(tab);
+            const m = document.getElementById('auth-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            const m = document.getElementById('auth-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabReg = document.getElementById('auth-tab-register');
+            const title = document.getElementById('auth-modal-title');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                tabLogin.className = 'py-2 rounded-lg text-xs font-extrabold bg-spHover text-white transition';
+                tabReg.className = 'py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition';
+                title.textContent = 'VIP MUSIC ga kirish';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                tabReg.className = 'py-2 rounded-lg text-xs font-extrabold bg-spHover text-white transition';
+                tabLogin.className = 'py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition';
+                title.textContent = "Ro'yxatdan o'tish";
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+
+            // 1. Admin tekshiruvi
+            if (
+                username === ADMIN_ACCOUNT.username &&
+                ADMIN_ACCOUNT.passwords.includes(password)
+            ) {
+                appState.currentUser = {
+                    username: ADMIN_ACCOUNT.username,
+                    name: ADMIN_ACCOUNT.name,
+                    role: 'admin'
+                };
+                saveAppState();
+                updateAuthUI();
+                renderTracks();
+                closeAuthModal();
+                showToast("Xush kelibsiz, Admin! Endi qo'shiq qo'shish va boshqarish huquqingiz bor.", 'success');
+                return;
+            }
+
+            // 2. Oddiy foydalanuvchilar tekshiruvi
+            const found = appState.users.find(u => u.username === username && u.password === password);
+            if (found) {
+                appState.currentUser = {
+                    username: found.username,
+                    name: found.name,
+                    role: 'user'
+                };
+                saveAppState();
+                updateAuthUI();
+                renderTracks();
+                closeAuthModal();
+                showToast(`Xush kelibsiz, ${found.name}!`, 'success');
+            } else {
+                showToast("Login yoki parol noto'g'ri!", 'error');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+
+            if (username.toLowerCase() === 'admin' || appState.users.some(u => u.username === username)) {
+                showToast("Bu login band! Boshqa login tanlang.", 'error');
+                return;
+            }
+
+            const newUser = { name, username, password, role: 'user' };
+            appState.users.push(newUser);
+            appState.currentUser = { name, username, role: 'user' };
+            saveAppState();
+            updateAuthUI();
+            renderTracks();
+            closeAuthModal();
+            e.target.reset();
+            showToast(`Tabriklaymiz, ${name}! Ro'yxatdan muvaffaqiyatli o'tdingiz.`, 'success');
+        }
+
+        function logoutUser() {
+            appState.currentUser = null;
+            saveAppState();
+            updateAuthUI();
+            renderTracks();
+            showToast("Tizimdan chiqdingiz.", 'info');
+        }
+
+        function updateAuthUI() {
+            const isAdmin = appState.currentUser && appState.currentUser.role === 'admin';
+            const adminSidebarBox = document.getElementById('admin-sidebar-box');
+            const headerAdminBtn = document.getElementById('header-admin-btn');
+            const headerAuthControls = document.getElementById('header-auth-controls');
+            const sidebarAuthArea = document.getElementById('sidebar-auth-area');
+            const adminIndicator = document.getElementById('admin-role-indicator');
+
+            // Admin tugmalarini faqat Admin kirganda ko'rsatish
+            if (isAdmin) {
+                adminSidebarBox.classList.remove('hidden');
+                headerAdminBtn.classList.remove('hidden');
+                headerAdminBtn.classList.add('flex');
+                adminIndicator.innerHTML = `<span class="text-ymCrimson font-bold"><i class="fa-solid fa-shield-halved mr-1"></i>Admin rejimi faol (Qo'shiq qo'shish/o'chirish ochiq)</span>`;
+            } else {
+                adminSidebarBox.classList.add('hidden');
+                headerAdminBtn.classList.add('hidden');
+                headerAdminBtn.classList.remove('flex');
+                adminIndicator.innerHTML = `<i class="fa-solid fa-circle-info text-spGreen mr-1"></i>Qo'shiqlarni faqat <strong class="text-white">Admin</strong> yuklay oladi`;
+            }
+
+            if (appState.currentUser) {
+                const roleBadge = isAdmin
+                    ? `<span class="text-[10px] font-black px-2 py-0.5 rounded bg-ymCrimson text-white">ADMIN</span>`
+                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-spGreen/20 text-spGreen">USER</span>`;
+
+                headerAuthControls.innerHTML = `
+                    <div class="flex items-center gap-2 bg-spHover/90 pl-3 pr-1.5 py-1 rounded-full border border-white/10">
+                        <span class="text-xs font-bold text-white hidden sm:inline">${appState.currentUser.name}</span>
+                        ${roleBadge}
+                        <button onclick="logoutUser()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-ymCrimson text-white flex items-center justify-center transition" title="Chiqish">
+                            <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                        </button>
+                    </div>
+                `;
+
+                sidebarAuthArea.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-white truncate">${appState.currentUser.name}</p>
+                            <p class="text-[11px] text-gray-400 truncate">@${appState.currentUser.username}</p>
+                        </div>
+                        <button onclick="logoutUser()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-ymCrimson text-xs font-bold transition">
+                            Chiqish
+                        </button>
+                    </div>
+                `;
+            } else {
+                headerAuthControls.innerHTML = `
+                    <button onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-full text-xs font-bold text-gray-300 hover:text-white transition">
+                        Ro'yxatdan o'tish
+                    </button>
+                    <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-full bg-spGreen hover:bg-spGreenHover text-black text-xs font-extrabold transition">
+                        Kirish
+                    </button>
+                `;
+
+                sidebarAuthArea.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">
+                        <i class="fa-solid fa-user mr-1.5 text-spGreen"></i>Kirish / Registratsiya
+                    </button>
+                `;
+            }
+        }
+
+        // =====================================================================
+        // "MENI RITMIM" ORQA FON JONLI TO'LQIN ANIMATSIYASI
+        // =====================================================================
+        function initBackgroundVibeAnimation() {
+            const canvas = document.getElementById('bg-vibe-canvas');
+            const ctx = canvas.getContext('2d');
+            let t = 0;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            // Organik suzuvchi energiya sharlari
+            const orbs = [
+                { xRatio: 0.25, yRatio: 0.35, baseR: 220, color: 'rgba(255, 30, 66, 0.32)', speed: 0.012 },
+                { xRatio: 0.72, yRatio: 0.30, baseR: 250, color: 'rgba(29, 185, 84, 0.26)', speed: 0.015 },
+                { xRatio: 0.50, yRatio: 0.70, baseR: 270, color: 'rgba(0, 245, 212, 0.22)', speed: 0.010 },
+                { xRatio: 0.80, yRatio: 0.75, baseR: 200, color: 'rgba(138, 43, 226, 0.28)', speed: 0.018 }
+            ];
+
+            function renderLoop() {
+                requestAnimationFrame(renderLoop);
+                const w = canvas.width;
+                const h = canvas.height;
+
+                ctx.fillStyle = '#050508';
+                ctx.fillRect(0, 0, w, h);
+
+                // Audio chastota ma'lumotlarini olish
+                let bassEnergy = 0.15;
+                let midEnergy = 0.15;
+                let freqData = new Uint8Array(64);
+
+                if (analyser && appState.isPlaying) {
+                    analyser.getByteFrequencyData(freqData);
+                    let bassSum = 0;
+                    for (let i = 0; i < 10; i++) bassSum += freqData[i];
+                    bassEnergy = (bassSum / 10) / 255;
+
+                    let midSum = 0;
+                    for (let i = 10; i < 32; i++) midSum += freqData[i];
+                    midEnergy = (midSum / 22) / 255;
+                } else if (appState.isPlaying) {
+                    bassEnergy = 0.45 + Math.sin(t * 4) * 0.25;
+                    midEnergy = 0.35 + Math.cos(t * 3) * 0.2;
+                }
+
+                t += appState.isPlaying ? 0.025 + bassEnergy * 0.03 : 0.008;
+
+                // 1. Orqa fondagi yumshoq aurora sharlari
+                orbs.forEach((orb, idx) => {
+                    const pulse = 1 + bassEnergy * (appState.isPlaying ? 0.55 : 0.1);
+                    const cx = w * orb.xRatio + Math.sin(t + idx * 2) * (appState.isPlaying ? 90 : 30);
+                    const cy = h * orb.yRatio + Math.cos(t * 0.8 + idx) * (appState.isPlaying ? 70 : 25);
+                    const r = orb.baseR * pulse;
+
+                    const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, r);
+                    grad.addColorStop(0, orb.color);
+                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // 2. Markaziy Ritm to'lqin chiziqlari
+                const waveColors = ['rgba(255, 30, 66, 0.55)', 'rgba(29, 185, 84, 0.5)', 'rgba(0, 245, 212, 0.45)'];
+                for (let k = 0; k < 3; k++) {
+                    ctx.beginPath();
+                    ctx.lineWidth = appState.isPlaying ? 2.5 : 1.2;
+                    ctx.strokeStyle = waveColors[k];
+
+                    for (let x = 0; x <= w; x += 8) {
+                        const norm = x / w;
+                        const envelope = Math.sin(norm * Math.PI);
+                        const amp = (appState.isPlaying ? (65 + bassEnergy * 140) : 18) * envelope;
+                        const y = h * 0.52 + Math.sin(x * 0.008 + t * (1.5 + k * 0.4) + k * 1.4) * amp;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                }
+            }
+
+            renderLoop();
+        }
+
+        // Ilovani ishga tushirish
+        window.onload = function () {
+            loadAppState();
+            updateAuthUI();
+            updateCounters();
+            updatePlayerUI();
+            renderTracks();
+            initBackgroundVibeAnimation();
+        };
+    </script>
 </body>
-    </html>
+                                             </html>
