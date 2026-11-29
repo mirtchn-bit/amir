@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GREEN BITE — EVOS & Yandex Eats uslubidagi Fast Food yetkazib berish</title>
+    <title>GREEN BITE — EVOS & Yandex Eats uslubidagi Fast Food, Support & Admin</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -38,7 +38,6 @@
             background-color: #F5F5F7;
             color: #1A1A1A;
         }
-        /* Scrollbar styling */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -63,8 +62,8 @@
         /* Reveal animation on scroll */
         .reveal-card {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(16px);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal-card.is-visible {
             opacity: 1;
@@ -80,15 +79,13 @@
             box-shadow: 0 12px 28px rgba(0, 138, 62, 0.35);
             transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        /* Modal pop animation */
         @keyframes modalPop {
-            0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+            0% { opacity: 0; transform: scale(0.95) translateY(12px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
         .animate-modal {
             animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        /* Pulse ring for live courier */
         @keyframes pulseRing {
             0% { transform: scale(0.85); opacity: 0.8; }
             100% { transform: scale(1.8); opacity: 0; }
@@ -105,29 +102,29 @@
 </head>
 <body class="antialiased selection:bg-evos selection:text-white pb-24 lg:pb-10">
 
-    <!-- 1. STICKY HEADER (Yandex Eats & EVOS Style) -->
+    <!-- 1. STICKY HEADER -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow">
-        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-5">
             
             <!-- Left: Brand + Address Selector -->
-            <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
                 <a href="#" class="flex items-center gap-2.5 group">
                     <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-evos flex items-center justify-center text-white shadow-md shadow-evos/25 group-hover:scale-105 transition-transform">
                         <i data-lucide="leaf" class="w-6 h-6 fill-white/20"></i>
                     </div>
                     <div class="leading-none">
-                        <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">GREEN<span class="text-evos">BITE</span></span>
-                        <span class="hidden sm:block text-[11px] font-semibold text-evos mt-0.5">Tez & Halol Fast Food</span>
+                        <span class="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">GREEN<span class="text-evos">BITE</span></span>
+                        <span class="hidden sm:block text-[11px] font-semibold text-evos mt-0.5">+998 20 009 92 30</span>
                     </div>
                 </a>
 
                 <!-- Address Picker Button -->
-                <button onclick="openAddressModal()" class="hidden md:flex items-center gap-2.5 bg-surface hover:bg-slate-200/70 px-3.5 py-2.5 rounded-2xl transition-colors text-left max-w-[250px]">
+                <button onclick="openAddressModal()" class="hidden xl:flex items-center gap-2.5 bg-surface hover:bg-slate-200/70 px-3.5 py-2 rounded-2xl transition-colors text-left max-w-[230px]">
                     <div class="w-8 h-8 rounded-xl bg-evos-light text-evos flex items-center justify-center shrink-0">
                         <i data-lucide="map-pin" class="w-4 h-4"></i>
                     </div>
                     <div class="truncate">
-                        <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Yetkazib berish manzili</span>
+                        <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Manzil</span>
                         <span id="current-address-text" class="block text-xs font-bold text-slate-800 truncate">Samarqand, Registon ko'chasi</span>
                     </div>
                     <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0"></i>
@@ -135,46 +132,56 @@
             </div>
 
             <!-- Center: Live Search Bar -->
-            <div class="flex-1 max-w-xl relative">
+            <div class="flex-1 max-w-md relative">
                 <div class="relative flex items-center">
-                    <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute left-3.5 pointer-events-none"></i>
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
                     <input 
                         type="text" 
                         id="search-input"
                         oninput="handleSearch(this.value)"
-                        placeholder="Lavash, burger, pitsa yoki ichimlik izlash..." 
-                        class="w-full bg-surface hover:bg-slate-200/60 focus:bg-white text-sm font-medium text-slate-900 placeholder-slate-400 pl-10 sm:pl-11 pr-9 py-2.5 sm:py-3 rounded-2xl border border-transparent focus:border-evos focus:ring-4 focus:ring-evos/10 outline-none transition-all"
+                        placeholder="Lavash, burger, pitsa izlash..." 
+                        class="w-full bg-surface hover:bg-slate-200/60 focus:bg-white text-xs sm:text-sm font-medium text-slate-900 placeholder-slate-400 pl-9 sm:pl-10 pr-8 py-2.5 rounded-2xl border border-transparent focus:border-evos focus:ring-4 focus:ring-evos/10 outline-none transition-all"
                     >
-                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 text-slate-400 hover:text-slate-700 p-1">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 text-slate-400 hover:text-slate-700 p-1">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Right: Delivery Time Badge & Mobile/Header Cart Button -->
-            <div class="flex items-center gap-2.5 shrink-0">
-                <div class="hidden xl:flex items-center gap-2 bg-evos-light text-evos px-3.5 py-2.5 rounded-2xl text-xs font-bold">
-                    <i data-lucide="clock" class="w-4 h-4"></i>
-                    <span>25–35 daq</span>
-                </div>
+            <!-- Right: User Auth, Admin Panel & Cart Button -->
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <!-- User Profile / Auth Button -->
+                <button id="header-auth-btn" onclick="openAuthModal('register')" class="flex items-center gap-2 bg-surface hover:bg-evos-light text-slate-800 hover:text-evos font-bold px-3 sm:px-3.5 py-2.5 rounded-2xl transition-all text-xs sm:text-sm">
+                    <i data-lucide="user" class="w-4 h-4 text-evos"></i>
+                    <span id="header-user-label" class="hidden sm:inline max-w-[110px] truncate">Kirish</span>
+                </button>
 
-                <!-- Header Cart Button (opens mobile drawer or scrolls to cart) -->
-                <button id="header-cart-btn" onclick="openMobileCart()" class="flex items-center gap-2.5 bg-evos hover:bg-evos-dark text-white font-bold px-4 py-2.5 sm:py-3 rounded-2xl shadow-md shadow-evos/20 transition-all active:scale-95">
-                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                    <span id="header-cart-total" class="text-xs sm:text-sm font-extrabold">0 so'm</span>
+                <!-- Admin Panel Button -->
+                <button onclick="openAdminGate()" class="relative flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold px-3 sm:px-3.5 py-2.5 rounded-2xl transition-all text-xs sm:text-sm shadow-xs">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-evos-accent"></i>
+                    <span class="hidden md:inline">Admin</span>
+                    <span id="admin-header-badge" class="hidden bg-red-500 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full animate-bounce">0</span>
+                </button>
+
+                <!-- Header Cart Button -->
+                <button id="header-cart-btn" onclick="openMobileCart()" class="flex items-center gap-2 bg-evos hover:bg-evos-dark text-white font-bold px-3.5 sm:px-4 py-2.5 rounded-2xl shadow-md shadow-evos/20 transition-all active:scale-95">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span id="header-cart-total" class="hidden sm:inline text-xs sm:text-sm font-extrabold">0 so'm</span>
                     <span id="header-cart-count" class="bg-evos-accent text-slate-900 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Address Bar -->
-        <div class="md:hidden border-t border-slate-100 px-4 py-2 bg-white flex items-center justify-between">
-            <button onclick="openAddressModal()" class="flex items-center gap-2 text-xs font-bold text-slate-700 truncate">
+        <!-- Mobile Address & Phone Bar -->
+        <div class="xl:hidden border-t border-slate-100 px-4 py-2 bg-white flex items-center justify-between text-xs">
+            <button onclick="openAddressModal()" class="flex items-center gap-1.5 font-bold text-slate-700 truncate">
                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-evos shrink-0"></i>
                 <span id="mobile-address-text" class="truncate">Samarqand, Registon ko'chasi</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
             </button>
-            <span class="text-[11px] font-bold text-evos bg-evos-light px-2 py-0.5 rounded-lg shrink-0">25–35 daq</span>
+            <a href="tel:+998200099230" class="font-bold text-evos bg-evos-light px-2.5 py-0.5 rounded-lg shrink-0 flex items-center gap-1">
+                <i data-lucide="phone" class="w-3 h-3"></i> +998 20 009 92 30
+            </a>
         </div>
 
         <!-- 2. STICKY HORIZONTAL CATEGORY TABS -->
@@ -187,14 +194,14 @@
         </div>
     </header>
 
-    <!-- MAIN CONTENT LAYOUT (Left: Catalog & Banners, Right: Sticky Cart on Desktop) -->
+    <!-- MAIN CONTENT LAYOUT -->
     <main class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-5 sm:pt-7">
         <div class="flex flex-col lg:flex-row items-start gap-7">
             
-            <!-- LEFT / MAIN FEED (72% width on desktop) -->
+            <!-- LEFT / MAIN FEED -->
             <div class="w-full lg:flex-1 min-w-0 space-y-8">
                 
-                <!-- 3. YANDEX EATS STORIES & PROMO BANNERS CAROUSEL -->
+                <!-- 3. PROMO BANNERS CAROUSEL -->
                 <section id="promo-section" class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
                         <!-- Promo Card 1 -->
@@ -248,7 +255,7 @@
                     <!-- Categories and Product Cards rendered here by JS -->
                 </div>
 
-                <!-- Minimalist Footer inside main column -->
+                <!-- Minimalist Footer -->
                 <footer class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/70 mt-12">
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-slate-100">
                         <div class="flex items-center gap-3">
@@ -260,13 +267,13 @@
                                 <p class="text-xs text-slate-500">Halol, mazali va 30 daqiqada eshigingizda</p>
                             </div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
-                            <span class="flex items-center gap-1.5 bg-surface px-3 py-2 rounded-xl">
-                                <i data-lucide="phone" class="w-3.5 h-3.5 text-evos"></i> +998 (71) 200-99-88
-                            </span>
-                            <span class="flex items-center gap-1.5 bg-surface px-3 py-2 rounded-xl">
-                                <i data-lucide="clock" class="w-3.5 h-3.5 text-evos"></i> Har kuni 09:00 – 02:00
-                            </span>
+                        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600">
+                            <a href="tel:+998200099230" class="flex items-center gap-1.5 bg-evos-light text-evos px-3.5 py-2 rounded-xl font-bold hover:bg-evos hover:text-white transition-colors">
+                                <i data-lucide="phone" class="w-3.5 h-3.5"></i> +998 20 009 92 30
+                            </a>
+                            <button onclick="toggleSupportWidget(true)" class="flex items-center gap-1.5 bg-surface hover:bg-slate-200 px-3.5 py-2 rounded-xl font-bold transition-colors">
+                                <i data-lucide="headphones" class="w-3.5 h-3.5 text-evos"></i> Support Chat
+                            </button>
                         </div>
                     </div>
                     <div class="pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
@@ -276,26 +283,22 @@
                 </footer>
             </div>
 
-            <!-- 5. DESKTOP STICKY CART SIDEBAR (Yandex Eats Style) -->
+            <!-- 5. DESKTOP STICKY CART SIDEBAR -->
             <aside class="hidden lg:flex flex-col w-[370px] xl:w-[390px] shrink-0 sticky top-[140px] bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden max-h-[calc(100vh-160px)]">
-                <!-- Sidebar Cart Content populated dynamically -->
                 <div id="desktop-cart-container" class="flex flex-col h-full max-h-[calc(100vh-160px)]"></div>
             </aside>
 
         </div>
     </main>
 
-    <!-- MOBILE BOTTOM FLOATING CART BAR (Yandex Eats Mobile Style) -->
-    <div id="mobile-floating-bar" class="lg:hidden fixed bottom-4 left-4 right-4 z-30 hidden">
-        <button onclick="openMobileCart()" class="w-full bg-evos hover:bg-evos-dark text-white px-5 py-3.5 rounded-2xl shadow-xl shadow-evos/30 flex items-center justify-between transition-transform active:scale-[0.99]">
-            <div class="flex items-center gap-2.5">
-                <span id="float-cart-count" class="bg-white/20 text-white text-xs font-extrabold px-2.5 py-1 rounded-xl">0</span>
-                <span class="text-sm font-bold">Savatchani ko'rish</span>
-            </div>
+    <!-- MOBILE BOTTOM FLOATING CART BAR -->
+    <div id="mobile-floating-bar" class="lg:hidden fixed bottom-4 left-4 right-20 z-30 hidden">
+        <button onclick="openMobileCart()" class="w-full bg-evos hover:bg-evos-dark text-white px-4 py-3.5 rounded-2xl shadow-xl shadow-evos/30 flex items-center justify-between transition-transform active:scale-[0.99]">
             <div class="flex items-center gap-2">
-                <span class="text-xs text-white/80">25–35 daq</span>
-                <span id="float-cart-total" class="text-base font-extrabold">0 so'm</span>
+                <span id="float-cart-count" class="bg-white/20 text-white text-xs font-extrabold px-2 py-0.5 rounded-xl">0</span>
+                <span class="text-xs sm:text-sm font-bold">Savatcha</span>
             </div>
+            <span id="float-cart-total" class="text-sm sm:text-base font-extrabold">0 so'm</span>
         </button>
     </div>
 
@@ -306,7 +309,7 @@
         <div id="mobile-cart-container" class="flex flex-col flex-1 overflow-hidden"></div>
     </div>
 
-    <!-- 6. PRODUCT CUSTOMIZATION MODAL (Yandex Eats Dish Details & Add-ons) -->
+    <!-- 6. PRODUCT CUSTOMIZATION MODAL -->
     <div id="product-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-modal flex flex-col max-h-[90vh]">
             <div class="relative h-56 sm:h-64 bg-surface shrink-0">
@@ -326,16 +329,12 @@
                     <p id="modal-dish-desc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
                 </div>
 
-                <!-- Add-ons Section -->
                 <div id="modal-addons-wrapper" class="space-y-2.5 pt-2 border-t border-slate-100">
                     <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Qo'shimcha masalliqlar</h4>
-                    <div id="modal-addons-list" class="space-y-2">
-                        <!-- Rendered via JS -->
-                    </div>
+                    <div id="modal-addons-list" class="space-y-2"></div>
                 </div>
             </div>
 
-            <!-- Modal Footer Action -->
             <div class="p-5 bg-surface border-t border-slate-200/70 flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center bg-white rounded-2xl border border-slate-200 p-1">
                     <button onclick="changeModalQty(-1)" class="w-10 h-10 rounded-xl hover:bg-surface flex items-center justify-center font-bold text-slate-700 text-lg">−</button>
@@ -351,7 +350,415 @@
         </div>
     </div>
 
-    <!-- 7. ADDRESS SELECTION MODAL -->
+    <!-- 7. STRICT REGISTRATION & LOGIN MODAL (With UZ Operator Validation) -->
+    <div id="auth-modal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl animate-modal relative overflow-hidden">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-evos-light text-evos flex items-center justify-center">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="auth-modal-title" class="font-display text-xl font-extrabold text-slate-900">Ro'yxatdan o'tish</h3>
+                        <p class="text-xs text-slate-500">Buyurtma berish va kuzatish uchun</p>
+                    </div>
+                </div>
+                <button onclick="closeAuthModal()" class="p-2 rounded-xl bg-surface hover:bg-slate-200 text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Logged In Profile View (Shown if user is already logged in) -->
+            <div id="auth-profile-view" class="hidden space-y-4">
+                <div class="bg-evos-light/70 border border-evos/20 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-evos uppercase">Faol profil</span>
+                        <span id="profile-operator-badge" class="bg-evos text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">OQ</span>
+                    </div>
+                    <h4 id="profile-name-display" class="font-display text-lg font-extrabold text-slate-900"></h4>
+                    <p id="profile-phone-display" class="text-sm font-bold text-slate-700"></p>
+                </div>
+                <button onclick="logoutUser()" class="w-full bg-red-50 hover:bg-red-100 text-red-600 font-bold py-3 rounded-2xl transition-colors flex items-center justify-center gap-2 text-sm">
+                    <i data-lucide="log-out" class="w-4 h-4"></i> Hisobdan chiqish
+                </button>
+            </div>
+
+            <!-- Auth Tabs & Forms -->
+            <div id="auth-forms-wrapper" class="space-y-4">
+                <div class="grid grid-cols-2 bg-surface p-1 rounded-2xl">
+                    <button id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-xs font-extrabold bg-white text-evos shadow-xs transition-all">Ro'yxatdan o'tish</button>
+                    <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-xs font-extrabold text-slate-500 hover:text-slate-800 transition-all">Kirish</button>
+                </div>
+
+                <!-- Register Form -->
+                <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Ism va familiyangiz *</label>
+                        <input type="text" id="reg-name" required minlength="2" placeholder="Masalan: Amirxon Karimov" class="w-full px-4 py-3 rounded-2xl bg-surface border border-slate-200 focus:bg-white focus:border-evos outline-none text-sm font-semibold">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-xs font-bold text-slate-700">Telefon raqam (O'zbekiston) *</label>
+                            <span id="reg-operator-badge" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-lg"></span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-3.5 text-sm font-extrabold text-slate-700 select-none">+998</span>
+                            <input 
+                                type="tel" 
+                                id="reg-phone" 
+                                oninput="handlePhoneInput(this, 'reg')"
+                                placeholder="20 009 92 30" 
+                                maxlength="12"
+                                required
+                                class="w-full pl-14 pr-10 py-3 rounded-2xl bg-surface border-2 border-slate-200 focus:bg-white outline-none text-sm font-extrabold tracking-wide transition-colors"
+                            >
+                            <span id="reg-phone-status-icon" class="absolute right-3.5"></span>
+                        </div>
+                        <p id="reg-phone-hint" class="text-[11px] text-slate-500 mt-1 leading-tight">
+                            Faqat haqiqiy operator kodlari: <strong>20</strong> (OQ), <strong>33</strong> (Humans), <strong>50/93/94</strong> (Ucell), <strong>55/77/88/97</strong> (Mobiuz), <strong>90/91</strong> (Beeline), <strong>95/99</strong> (Uzmobile).
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Parol yarating *</label>
+                        <input type="password" id="reg-password" required minlength="4" placeholder="Kamida 4 ta belgi" class="w-full px-4 py-3 rounded-2xl bg-surface border border-slate-200 focus:bg-white focus:border-evos outline-none text-sm font-semibold">
+                    </div>
+
+                    <button id="reg-submit-btn" type="submit" disabled class="w-full bg-slate-300 text-slate-500 cursor-not-allowed font-extrabold py-3.5 rounded-2xl transition-all text-sm">
+                        Ro'yxatdan o'tish
+                    </button>
+                </form>
+
+                <!-- Login Form -->
+                <form id="login-form" onsubmit="handleLoginSubmit(event)" class="hidden space-y-3.5">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-xs font-bold text-slate-700">Telefon raqam *</label>
+                            <span id="login-operator-badge" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-lg"></span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-3.5 text-sm font-extrabold text-slate-700 select-none">+998</span>
+                            <input 
+                                type="tel" 
+                                id="login-phone" 
+                                oninput="handlePhoneInput(this, 'login')"
+                                placeholder="20 009 92 30" 
+                                maxlength="12"
+                                required
+                                class="w-full pl-14 pr-10 py-3 rounded-2xl bg-surface border-2 border-slate-200 focus:bg-white outline-none text-sm font-extrabold tracking-wide transition-colors"
+                            >
+                            <span id="login-phone-status-icon" class="absolute right-3.5"></span>
+                        </div>
+                        <p id="login-phone-hint" class="text-[11px] text-slate-500 mt-1">Ro'yxatdan o'tgan raqamingizni kiriting.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Parol *</label>
+                        <input type="password" id="login-password" required placeholder="Parolingizni kiriting" class="w-full px-4 py-3 rounded-2xl bg-surface border border-slate-200 focus:bg-white focus:border-evos outline-none text-sm font-semibold">
+                    </div>
+
+                    <div id="login-error-box" class="hidden bg-red-50 text-red-600 text-xs font-bold p-3 rounded-xl"></div>
+
+                    <button id="login-submit-btn" type="submit" disabled class="w-full bg-slate-300 text-slate-500 cursor-not-allowed font-extrabold py-3.5 rounded-2xl transition-all text-sm">
+                        Tizimga kirish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. CARD PAYMENT MODAL (Uzcard / Humo 16-digit Payment Panel) -->
+    <div id="payment-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl animate-modal max-h-[94vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-evos">Xavfsiz Onlayn To'lov</span>
+                    <h3 class="font-display text-xl font-extrabold text-slate-900">Karta orqali to'lash</h3>
+                </div>
+                <button onclick="closePaymentModal()" class="p-2 rounded-xl bg-surface hover:bg-slate-200 text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Interactive Virtual Bank Card Preview -->
+            <div id="virtual-card-preview" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#008A3E] via-[#006B30] to-slate-900 p-5 text-white shadow-lg space-y-5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider uppercase opacity-80">GREEN BITE PAY</span>
+                    <span id="card-network-badge" class="bg-white/20 backdrop-blur-xs px-3 py-1 rounded-lg text-xs font-extrabold tracking-wider">UZCARD / HUMO</span>
+                </div>
+                <div id="card-number-display" class="font-display text-lg sm:text-xl font-extrabold tracking-widest">
+                    •••• •••• •••• ••••
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <div>
+                        <span class="block text-[10px] opacity-70 uppercase">Karta egasi</span>
+                        <span id="card-holder-display" class="font-bold uppercase tracking-wide">MIJOZ ISMI</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[10px] opacity-70 uppercase">Muddati</span>
+                        <span id="card-expiry-display" class="font-bold">MM/YY</span>
+                    </div>
+                </div>
+            </div>
+
+            <form onsubmit="processCardPayment(event)" class="space-y-3.5">
+                <!-- 16-digit Card Number -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-xs font-bold text-slate-700">Karta raqami (16 raqam) *</label>
+                        <span id="card-type-hint" class="text-[11px] font-extrabold text-evos">Uzcard (8600/5614) yoki Humo (9860)</span>
+                    </div>
+                    <div class="relative flex items-center">
+                        <i data-lucide="credit-card" class="w-4 h-4 text-slate-400 absolute left-3.5"></i>
+                        <input 
+                            type="text" 
+                            id="pay-card-number" 
+                            oninput="handleCardNumberInput(this)"
+                            placeholder="8600 0000 0000 0000" 
+                            maxlength="19"
+                            required
+                            class="w-full pl-10 pr-4 py-3 rounded-2xl bg-surface border-2 border-slate-200 focus:bg-white focus:border-evos outline-none text-sm font-extrabold tracking-wider"
+                        >
+                    </div>
+                </div>
+
+                <!-- Expiry & Holder Name -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Amal qilish muddati *</label>
+                        <input 
+                            type="text" 
+                            id="pay-card-expiry" 
+                            oninput="handleCardExpiryInput(this)"
+                            placeholder="08/28" 
+                            maxlength="5"
+                            required
+                            class="w-full px-4 py-3 rounded-2xl bg-surface border-2 border-slate-200 focus:bg-white focus:border-evos outline-none text-sm font-extrabold text-center"
+                        >
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Karta egasi *</label>
+                        <input 
+                            type="text" 
+                            id="pay-card-holder" 
+                            oninput="document.getElementById('card-holder-display').textContent = this.value.toUpperCase() || 'MIJOZ ISMI'"
+                            placeholder="ISM FAMILIYA" 
+                            required
+                            class="w-full px-3.5 py-3 rounded-2xl bg-surface border-2 border-slate-200 focus:bg-white focus:border-evos outline-none text-xs font-extrabold uppercase"
+                        >
+                    </div>
+                </div>
+
+                <!-- Contact Phone for Courier -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-xs font-bold text-slate-700">Aloqa uchun telefon raqam *</label>
+                        <span id="pay-operator-badge" class="text-[11px] font-extrabold text-evos bg-evos-light px-2 py-0.5 rounded-md">OQ</span>
+                    </div>
+                    <div class="relative flex items-center">
+                        <span class="absolute left-3.5 text-sm font-extrabold text-slate-700">+998</span>
+                        <input 
+                            type="tel" 
+                            id="pay-contact-phone" 
+                            oninput="handlePhoneInput(this, 'pay')"
+                            value="20 009 92 30"
+                            maxlength="12"
+                            required
+                            class="w-full pl-14 pr-4 py-3 rounded-2xl bg-surface border-2 border-evos focus:bg-white outline-none text-sm font-extrabold"
+                        >
+                    </div>
+                </div>
+
+                <div id="payment-error-msg" class="hidden bg-red-50 text-red-600 text-xs font-bold p-3 rounded-xl"></div>
+
+                <!-- Total & Submit -->
+                <div class="pt-2">
+                    <button id="confirm-pay-btn" type="submit" class="w-full bg-evos hover:bg-evos-dark text-white font-extrabold py-4 px-5 rounded-2xl shadow-lg shadow-evos/25 flex items-center justify-between transition-all active:scale-95">
+                        <span class="flex items-center gap-2 text-sm">
+                            <i data-lucide="lock" class="w-4 h-4"></i> To'lovni tasdiqlash
+                        </span>
+                        <span id="pay-modal-amount" class="text-base">0 so'm</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. LIVE ORDER STATUS MODAL (After Payment) -->
+    <div id="order-status-modal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl animate-modal">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span id="receipt-order-id" class="text-xs font-extrabold uppercase tracking-wider text-evos">Buyurtma #GB-1001</span>
+                    <h3 class="font-display text-2xl font-extrabold text-slate-900 mt-0.5">To'lov qabul qilindi!</h3>
+                </div>
+                <div class="relative w-12 h-12 rounded-full bg-evos-light text-evos flex items-center justify-center pulse-ring">
+                    <i data-lucide="check-circle-2" class="w-6 h-6 relative z-10"></i>
+                </div>
+            </div>
+
+            <div class="bg-evos-light/60 border border-evos/20 p-3.5 rounded-2xl flex items-center gap-3 text-xs text-slate-700">
+                <i data-lucide="bell-ring" class="w-5 h-5 text-evos shrink-0"></i>
+                <span>Buyurtma va to'lov cheki <strong>Admin panelga</strong> yuborildi. Oshxona tayyorlashni boshladi!</span>
+            </div>
+
+            <div id="order-receipt-summary" class="text-xs text-slate-600 space-y-2 bg-surface p-4 rounded-2xl">
+                <!-- Populated on checkout -->
+            </div>
+
+            <button onclick="closeOrderStatusModal()" class="w-full bg-slate-900 hover:bg-evos text-white font-bold py-3.5 rounded-2xl transition-colors">
+                Ajoyib, rahmat!
+            </button>
+        </div>
+    </div>
+
+    <!-- 10. ADMIN LOGIN GATE MODAL (Login: amir, Parol: amirxon201101) -->
+    <div id="admin-gate-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-5 shadow-2xl animate-modal">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-slate-900 text-evos-accent flex items-center justify-center">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900">Admin Panelga Kirish</h3>
+                        <p class="text-[11px] text-slate-500">Faqat boshqaruvchilar uchun</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminGate()" class="p-2 rounded-xl bg-surface hover:bg-slate-200 text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Admin Login *</label>
+                    <input type="text" id="admin-login-input" required placeholder="Loginni kiriting" class="w-full px-4 py-3 rounded-2xl bg-surface border border-slate-200 focus:bg-white focus:border-evos outline-none text-sm font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Parol *</label>
+                    <input type="password" id="admin-pass-input" required placeholder="Parolni kiriting" class="w-full px-4 py-3 rounded-2xl bg-surface border border-slate-200 focus:bg-white focus:border-evos outline-none text-sm font-bold">
+                </div>
+                <div id="admin-login-error" class="hidden bg-red-50 text-red-600 text-xs font-bold p-3 rounded-xl">
+                    Login yoki parol noto'g'ri! Qaytadan urinib ko'ring.
+                </div>
+                <button type="submit" class="w-full bg-slate-900 hover:bg-evos text-white font-extrabold py-3.5 rounded-2xl transition-colors text-sm">
+                    Panelni ochish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 11. FULL ADMIN DASHBOARD MODAL -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-5">
+        <div class="bg-surface rounded-3xl max-w-6xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal border border-slate-200">
+            
+            <!-- Admin Top Bar -->
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-evos flex items-center justify-center text-white font-extrabold">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-display text-lg sm:text-xl font-extrabold">GREEN BITE — Admin Boshqaruv</h2>
+                            <span class="bg-evos text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">Admin: amir</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Jonli zakazlar, karta to'lovlar va Support chat markazi</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="bg-white/10 hover:bg-red-500/80 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors">
+                        Chiqish
+                    </button>
+                    <button onclick="closeAdminDashboard()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Stats Cards -->
+            <div id="admin-stats-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 sm:px-6 bg-white border-b border-slate-200 shrink-0">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="bg-white px-4 sm:px-6 border-b border-slate-200 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+                <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="py-3 px-4 text-xs sm:text-sm font-extrabold border-b-2 border-evos text-evos flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i> Zakazlar & To'lovlar
+                    <span id="admin-orders-badge" class="bg-evos text-white text-[10px] px-2 py-0.5 rounded-full">0</span>
+                </button>
+                <button onclick="switchAdminTab('support')" id="admin-tab-support" class="py-3 px-4 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="message-square" class="w-4 h-4"></i> Support Chat
+                    <span id="admin-support-badge" class="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full">0</span>
+                </button>
+                <button onclick="switchAdminTab('users')" id="admin-tab-users" class="py-3 px-4 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="users" class="w-4 h-4"></i> Foydalanuvchilar
+                </button>
+                <button onclick="switchAdminTab('menu')" id="admin-tab-menu" class="py-3 px-4 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Taom qo'shish
+                </button>
+            </div>
+
+            <!-- Admin Main Content Area -->
+            <div id="admin-content-area" class="flex-1 overflow-y-auto p-4 sm:p-6">
+                <!-- Populated dynamically based on active Admin tab -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. FLOATING LIVE SUPPORT CHAT WIDGET (User <-> Admin) -->
+    <div class="fixed bottom-4 right-4 z-40">
+        <!-- Support Chat Popup Window -->
+        <div id="support-chat-window" class="hidden mb-3 w-[330px] sm:w-[370px] bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex-col animate-modal">
+            <!-- Header -->
+            <div class="bg-evos text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center">
+                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-sm font-extrabold">GREEN BITE Support</h4>
+                        <span class="text-[11px] text-white/85 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-evos-accent inline-block"></span> Onlayn • +998 20 009 92 30
+                        </span>
+                    </div>
+                </div>
+                <button onclick="toggleSupportWidget(false)" class="p-1.5 rounded-xl hover:bg-white/20 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Messages Feed -->
+            <div id="user-support-messages" class="h-72 overflow-y-auto p-4 space-y-3 bg-surface/60 text-xs">
+                <!-- Messages rendered via JS -->
+            </div>
+
+            <!-- Input Box -->
+            <form onsubmit="sendUserSupportMessage(event)" class="p-3 bg-white border-t border-slate-100 flex items-center gap-2">
+                <input 
+                    type="text" 
+                    id="user-support-input" 
+                    placeholder="Adminga savol yoki xabar yozing..." 
+                    required
+                    class="flex-1 bg-surface px-3.5 py-2.5 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-evos/20"
+                >
+                <button type="submit" class="bg-evos hover:bg-evos-dark text-white p-2.5 rounded-xl transition-colors shrink-0">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Support Trigger Button -->
+        <button onclick="toggleSupportWidget()" class="ml-auto flex items-center gap-2 bg-slate-900 hover:bg-evos text-white font-extrabold px-4 py-3.5 rounded-full shadow-xl transition-all active:scale-95">
+            <i data-lucide="message-circle" class="w-5 h-5 text-evos-accent"></i>
+            <span class="hidden sm:inline text-xs">Support</span>
+            <span id="user-support-unread" class="hidden bg-red-500 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">1</span>
+        </button>
+    </div>
+
+    <!-- ADDRESS SELECTION MODAL -->
     <div id="address-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl animate-modal">
             <div class="flex items-center justify-between">
@@ -385,51 +792,6 @@
         </div>
     </div>
 
-    <!-- 8. LIVE ORDER STATUS MODAL (Yandex Eats Courier Tracker) -->
-    <div id="order-status-modal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-6 shadow-2xl animate-modal">
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-evos">Buyurtma #GB-4092</span>
-                    <h3 class="font-display text-2xl font-extrabold text-slate-900 mt-0.5">Taom tayyorlanmoqda!</h3>
-                </div>
-                <div class="relative w-12 h-12 rounded-full bg-evos-light text-evos flex items-center justify-center pulse-ring">
-                    <i data-lucide="bike" class="w-6 h-6 relative z-10"></i>
-                </div>
-            </div>
-
-            <!-- Stepper Progress -->
-            <div class="bg-surface p-4 rounded-2xl space-y-3">
-                <div class="flex items-center justify-between text-xs font-bold">
-                    <span class="text-evos">Taxminiy yetkazish vaqti</span>
-                    <span class="bg-evos text-white px-2.5 py-1 rounded-lg">25–30 daqiqa</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2 pt-1">
-                    <div class="space-y-1.5">
-                        <div class="h-1.5 rounded-full bg-evos"></div>
-                        <span class="block text-[11px] font-bold text-slate-800">Qabul qilindi</span>
-                    </div>
-                    <div class="space-y-1.5">
-                        <div class="h-1.5 rounded-full bg-evos animate-pulse"></div>
-                        <span class="block text-[11px] font-bold text-evos">Oshxonada</span>
-                    </div>
-                    <div class="space-y-1.5">
-                        <div class="h-1.5 rounded-full bg-slate-300"></div>
-                        <span class="block text-[11px] font-semibold text-slate-400">Yo'lda</span>
-                    </div>
-                </div>
-            </div>
-
-            <div id="order-receipt-summary" class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-4">
-                <!-- Populated on checkout -->
-            </div>
-
-            <button onclick="closeOrderStatusModal()" class="w-full bg-slate-900 hover:bg-evos text-white font-bold py-3.5 rounded-2xl transition-colors">
-                Tushunarli, rahmat!
-            </button>
-        </div>
-    </div>
-
     <!-- TOAST MESSAGE -->
     <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-4 pointer-events-none transition-all duration-300">
         <div class="bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold">
@@ -442,7 +804,109 @@
 
     <!-- APPLICATION JAVASCRIPT -->
     <script>
-        // Categories matching EVOS & Yandex Eats
+        // ==========================================
+        // 1. UZBEKISTAN MOBILE OPERATORS & VALIDATION
+        // ==========================================
+        const UZ_OPERATORS = {
+            "20": { name: "OQ", color: "bg-emerald-600 text-white" },
+            "33": { name: "Humans", color: "bg-amber-500 text-slate-900" },
+            "50": { name: "Ucell", color: "bg-purple-600 text-white" },
+            "55": { name: "Mobiuz", color: "bg-red-600 text-white" },
+            "77": { name: "Mobiuz", color: "bg-red-600 text-white" },
+            "88": { name: "Mobiuz", color: "bg-red-600 text-white" },
+            "90": { name: "Beeline", color: "bg-yellow-400 text-slate-900" },
+            "91": { name: "Beeline", color: "bg-yellow-400 text-slate-900" },
+            "93": { name: "Ucell", color: "bg-purple-600 text-white" },
+            "94": { name: "Ucell", color: "bg-purple-600 text-white" },
+            "95": { name: "Uzmobile", color: "bg-sky-600 text-white" },
+            "97": { name: "Mobiuz", color: "bg-red-600 text-white" },
+            "99": { name: "Uzmobile", color: "bg-sky-600 text-white" }
+        };
+
+        // Format 9 digits into "XX XXX XX XX"
+        function formatUZPhoneDigits(raw) {
+            const digits = raw.replace(/\D/g, "").slice(0, 9);
+            let res = "";
+            if (digits.length > 0) res += digits.slice(0, 2);
+            if (digits.length > 2) res += " " + digits.slice(2, 5);
+            if (digits.length > 5) res += " " + digits.slice(5, 7);
+            if (digits.length > 7) res += " " + digits.slice(7, 9);
+            return { formatted: res, digits };
+        }
+
+        // Strict Operator & Length Check
+        function validateUZPhone(digits) {
+            if (digits.length < 2) {
+                return { valid: false, operator: null, error: "Operator kodini kiriting (masalan: 20, 90, 93, 97, 99)" };
+            }
+            const prefix = digits.slice(0, 2);
+            const operator = UZ_OPERATORS[prefix];
+            if (!operator) {
+                return { valid: false, operator: null, error: `"${prefix}" — O'zbekistonda bunday mobil operator kodi mavjud emas!` };
+            }
+            if (digits.length < 9) {
+                return { valid: false, operator, error: `Raqam to'liq emas (${digits.length}/9 ta raqam kiritildi)` };
+            }
+            return { valid: true, operator, error: null };
+        }
+
+        function handlePhoneInput(inputEl, context) {
+            const { formatted, digits } = formatUZPhoneDigits(inputEl.value);
+            inputEl.value = formatted;
+            const check = validateUZPhone(digits);
+
+            const badgeEl = document.getElementById(`${context}-operator-badge`);
+            const iconEl = document.getElementById(`${context}-phone-status-icon`);
+            const hintEl = document.getElementById(`${context}-phone-hint`);
+            const submitBtn = document.getElementById(`${context}-submit-btn`);
+
+            if (badgeEl) {
+                if (check.operator) {
+                    badgeEl.textContent = check.operator.name;
+                    badgeEl.className = `text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg ${check.operator.color}`;
+                    badgeEl.classList.remove("hidden");
+                } else {
+                    badgeEl.classList.add("hidden");
+                }
+            }
+
+            if (digits.length === 0) {
+                inputEl.classList.remove("border-red-500", "border-evos");
+                inputEl.classList.add("border-slate-200");
+                if (iconEl) iconEl.innerHTML = "";
+            } else if (check.valid) {
+                inputEl.classList.remove("border-red-500", "border-slate-200");
+                inputEl.classList.add("border-evos");
+                if (iconEl) iconEl.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-evos"></i>`;
+                if (hintEl) {
+                    hintEl.textContent = `Tasdiqlandi: ${check.operator.name} (+998 ${formatted})`;
+                    hintEl.className = "text-[11px] font-bold text-evos mt-1";
+                }
+            } else {
+                inputEl.classList.remove("border-evos", "border-slate-200");
+                inputEl.classList.add("border-red-500");
+                if (iconEl) iconEl.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 text-red-500"></i>`;
+                if (hintEl) {
+                    hintEl.textContent = check.error;
+                    hintEl.className = "text-[11px] font-bold text-red-500 mt-1";
+                }
+            }
+
+            if (submitBtn) {
+                if (check.valid) {
+                    submitBtn.disabled = false;
+                    submitBtn.className = "w-full bg-evos hover:bg-evos-dark text-white cursor-pointer font-extrabold py-3.5 rounded-2xl shadow-lg shadow-evos/20 transition-all text-sm";
+                } else {
+                    submitBtn.disabled = true;
+                    submitBtn.className = "w-full bg-slate-300 text-slate-500 cursor-not-allowed font-extrabold py-3.5 rounded-2xl transition-all text-sm";
+                }
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 2. DATA & LOCALSTORAGE PERSISTENCE
+        // ==========================================
         const CATEGORIES = [
             { id: "Yangi", label: "🔥 Yangi" },
             { id: "Lavash", label: "🌯 Lavash" },
@@ -455,247 +919,858 @@
             { id: "Souslar", label: "🥫 Souslar" }
         ];
 
-        // Available Add-ons for Dishes
         const ADDONS = [
             { id: "cheese", name: "Chedder pishloq qo'shish", price: 5000 },
             { id: "jalapeno", name: "Achchiq Halapeno qalampiri", price: 3000 },
             { id: "green_sauce", name: "Maxsus Yashil sous", price: 3000 }
         ];
 
-        // Rich Food Catalog with Accurate Unsplash Photography
-        const DISHES = [
-            // YANGI
+        const DEFAULT_DISHES = [
             {
-                id: "y1",
-                category: "Yangi",
-                name: "Green Tandir Lavash",
-                weight: "360 g",
-                price: 34000,
-                badge: "Yangi",
-                customizable: true,
+                id: "y1", category: "Yangi", name: "Green Tandir Lavash", weight: "360 g", price: 34000, badge: "Yangi", customizable: true,
                 desc: "Tandirda qizartirilgan yupqa lavash, shirali mol go'shti, yangi ko'katlar va firma yashil sousi.",
                 img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"
             },
             {
-                id: "y2",
-                category: "Yangi",
-                name: "Avocado Smash Burger",
-                weight: "310 g",
-                price: 39000,
-                badge: "Xit",
-                customizable: true,
+                id: "y2", category: "Yangi", name: "Avocado Smash Burger", weight: "310 g", price: 39000, badge: "Xit", customizable: true,
                 desc: "Ikki qavat mol go'shti, pishgan avokado qaylasi, chedder pishlog'i va yumshoq bulochka.",
                 img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
             },
-            // LAVASH
             {
-                id: "l1",
-                category: "Lavash",
-                name: "Mol go'shtli Klassik Lavash",
-                weight: "340 g",
-                price: 31000,
-                badge: "Top",
-                customizable: true,
+                id: "l1", category: "Lavash", name: "Mol go'shtli Klassik Lavash", weight: "340 g", price: 31000, badge: "Top", customizable: true,
                 desc: "An'anaviy retsept bo'yicha tayyorlangan mol go'shtli lavash, qarsildoq chipslar va pomidor.",
                 img: "https://images.unsplash.com/photo-1644704170910-a0cdf183649b?auto=format&fit=crop&w=700&q=80"
             },
             {
-                id: "l2",
-                category: "Lavash",
-                name: "Pishloqli Tovuq Lavash",
-                weight: "350 g",
-                price: 29000,
-                badge: "",
-                customizable: true,
+                id: "l2", category: "Lavash", name: "Pishloqli Tovuq Lavash", weight: "350 g", price: 29000, badge: "", customizable: true,
                 desc: "Mayin tovuq filesi, eritilgan chedder pishlog'i, yangi bodring va sarimsoqli sous.",
                 img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80"
             },
-            // BURGER
             {
-                id: "b1",
-                category: "Burger",
-                name: "EVOS Green Double Burger",
-                weight: "330 g",
-                price: 38000,
-                badge: "Xit",
-                customizable: true,
+                id: "b1", category: "Burger", name: "EVOS Green Double Burger", weight: "330 g", price: 38000, badge: "Xit", customizable: true,
                 desc: "100% halol mol go'shtidan ikkita kotlet, ikki hissa pishloq, aysberg salati va maxsus sous.",
                 img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80"
             },
             {
-                id: "b2",
-                category: "Burger",
-                name: "Crispy Chicken Burger",
-                weight: "260 g",
-                price: 27000,
-                badge: "",
-                customizable: true,
+                id: "b2", category: "Burger", name: "Crispy Chicken Burger", weight: "260 g", price: 27000, badge: "", customizable: true,
                 desc: "Qarsildoq panirovkadagi tovuq ko'kragi, pomidor bo'lagi va mayin qaymoqli sous.",
                 img: "https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=700&q=80"
             },
-            // SHAURMA
             {
-                id: "s1",
-                category: "Shaurma",
-                name: "Qarsildoq Nonli Shaurma",
-                weight: "370 g",
-                price: 30000,
-                badge: "",
-                customizable: true,
+                id: "s1", category: "Shaurma", name: "Qarsildoq Nonli Shaurma", weight: "370 g", price: 30000, badge: "", customizable: true,
                 desc: "Issiq va yumshoq non ichida qovurilgan mol go'shti, tuzlangan bodring va maxsus tomat sousi.",
                 img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=80"
             },
             {
-                id: "s2",
-                category: "Shaurma",
-                name: "Donar Box (Tarelka)",
-                weight: "420 g",
-                price: 36000,
-                badge: "To'yimli",
-                customizable: true,
+                id: "s2", category: "Shaurma", name: "Donar Box (Tarelka)", weight: "420 g", price: 36000, badge: "To'yimli", customizable: true,
                 desc: "Mol go'shti bo'laklari, kartoshka fri, yangi sabzavotli salat va ikki xil sous.",
                 img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80"
             },
-            // PITSA
             {
-                id: "p1",
-                category: "Pitsa",
-                name: "Green Pesto & Tovuq Pitsa",
-                weight: "580 g • 32 sm",
-                price: 68000,
-                badge: "Yangi",
-                customizable: true,
+                id: "p1", category: "Pitsa", name: "Green Pesto & Tovuq Pitsa", weight: "580 g • 32 sm", price: 68000, badge: "Yangi", customizable: true,
                 desc: "Rayhonli yashil pesto sousi, cho'ziluvchan motsarella, dudlangan tovuq va cherri pomidorlari.",
                 img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
             },
             {
-                id: "p2",
-                category: "Pitsa",
-                name: "Pepperoni Klassik",
-                weight: "550 g • 32 sm",
-                price: 64000,
-                badge: "",
-                customizable: true,
+                id: "p2", category: "Pitsa", name: "Pepperoni Klassik", weight: "550 g • 32 sm", price: 64000, badge: "", customizable: true,
                 desc: "Halol mol go'shtli pepperoni kolbasasi, ko'p motsarella pishlog'i va italyan tomat sousi.",
                 img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80"
             },
-            // KOMBO
             {
-                id: "k1",
-                category: "Kombo",
-                name: "1+1 Do'stlar Kombosi",
-                weight: "850 g",
-                price: 69000,
-                badge: "-20%",
-                customizable: false,
+                id: "k1", category: "Kombo", name: "1+1 Do'stlar Kombosi", weight: "850 g", price: 69000, badge: "-20%", customizable: false,
                 desc: "2 ta Klassik Lavash, 2 ta o'rta Kartoshka fri va 2 ta salqin ichimlik birgalikda arzonroq!",
                 img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80"
             },
             {
-                id: "k2",
-                category: "Kombo",
-                name: "Burger & Fri Set",
-                weight: "520 g",
-                price: 46000,
-                badge: "Foydali",
-                customizable: false,
-                desc: "1 ta Double Burger, 1 ta qarsildoq Kartoshka fri va 0.5L Coca-Cola.",
-                img: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=700&q=80"
-            },
-            // SNEKLAR
-            {
-                id: "sn1",
-                category: "Sneklar",
-                name: "Kartoshka Fri (Katta)",
-                weight: "180 g",
-                price: 16000,
-                badge: "",
-                customizable: false,
+                id: "sn1", category: "Sneklar", name: "Kartoshka Fri (Katta)", weight: "180 g", price: 16000, badge: "", customizable: false,
                 desc: "Oltin rangda qovurilgan tabiiy kartoshka bo'laklari.",
                 img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"
             },
             {
-                id: "sn2",
-                category: "Sneklar",
-                name: "Tovuq Naggetslari (9 dona)",
-                weight: "210 g",
-                price: 22000,
-                badge: "",
-                customizable: false,
-                desc: "Yumshoq tovuq filesidan tayyorlangan qarsildoq naggetslar.",
-                img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80"
-            },
-            // ICHIMLIKLAR
-            {
-                id: "d1",
-                category: "Ichimliklar",
-                name: "Yashil Olma & Yalpiz Moxito",
-                weight: "400 ml",
-                price: 15000,
-                badge: "Salqin",
-                customizable: false,
+                id: "d1", category: "Ichimliklar", name: "Yashil Olma & Yalpiz Moxito", weight: "400 ml", price: 15000, badge: "Salqin", customizable: false,
                 desc: "Yangi yalpiz barglari, laym bo'laklari va yashil olma ta'mli tetiklantiruvchi ichimlik.",
                 img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80"
             },
             {
-                id: "d2",
-                category: "Ichimliklar",
-                name: "Coca-Cola (0.5 L)",
-                weight: "500 ml",
-                price: 10000,
-                badge: "",
-                customizable: false,
-                desc: "Muzdek gazlangan ichimlik.",
-                img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=700&q=80"
-            },
-            // SOUSLAR
-            {
-                id: "so1",
-                category: "Souslar",
-                name: "Maxsus Yashil Sous",
-                weight: "40 g",
-                price: 4000,
-                badge: "Firma",
-                customizable: false,
+                id: "so1", category: "Souslar", name: "Maxsus Yashil Sous", weight: "40 g", price: 4000, badge: "Firma", customizable: false,
                 desc: "Ko'katlar, sarimsoq va mayin qaymoq asosidagi mualliflik sousi.",
                 img: "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=700&q=80"
-            },
-            {
-                id: "so2",
-                category: "Souslar",
-                name: "Pishloqli Sous",
-                weight: "40 g",
-                price: 4000,
-                badge: "",
-                customizable: false,
-                desc: "Chedder pishlog'i ta'mli quyuq sous.",
-                img: "https://images.unsplash.com/photo-1585325701956-60dd9c8553bc?auto=format&fit=crop&w=700&q=80"
             }
         ];
 
-        // Application State
+        // Load or initialize persistent storage
+        function loadStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+        function saveStorage(key, data) {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+            } catch (e) {}
+        }
+
         let state = {
+            dishes: loadStorage("gb_dishes", DEFAULT_DISHES),
+            users: loadStorage("gb_users", [
+                { id: "u_default", name: "Amirxon", phone: "+998 20 009 92 30", digits: "200099230", operator: "OQ", password: "1234", createdAt: "2026-11-29 10:00" }
+            ]),
+            currentUser: loadStorage("gb_current_user", null),
+            orders: loadStorage("gb_orders", []),
+            supportMessages: loadStorage("gb_support_msgs", [
+                {
+                    id: "m1",
+                    sender: "admin",
+                    senderName: "GREEN BITE Support",
+                    phone: "+998 20 009 92 30",
+                    text: "Assalomu alaykum! GREEN BITE qo'llab-quvvatlash markaziga xush kelibsiz. Savollaringiz bo'lsa yozing!",
+                    time: "11:00"
+                }
+            ]),
+            isAdminLoggedIn: false,
+            adminActiveTab: "orders",
+            unreadAdminNotifications: 0,
             activeCategory: "Yangi",
             searchQuery: "",
             address: "Samarqand, Registon ko'chasi",
-            cart: [], // { uid, dishId, name, unitPrice, qty, img, addonsText }
+            cart: [],
             promoCode: "",
             promoDiscount: 0,
-            paymentMethod: "Payme",
             modalDish: null,
             modalQty: 1,
-            modalSelectedAddons: []
+            modalSelectedAddons: [],
+            pendingCheckoutTotal: 0
         };
 
         const FREE_DELIVERY_THRESHOLD = 80000;
         const DELIVERY_FEE = 12000;
 
-        // Format currency in UZS
         function formatUZS(amount) {
             return Math.max(0, amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
         }
 
-        // Render Category Tabs
+        function getCurrentTimeStr() {
+            const now = new Date();
+            return now.toTimeString().slice(0, 5);
+        }
+
+        // ==========================================
+        // 3. USER REGISTRATION & LOGIN LOGIC
+        // ==========================================
+        function openAuthModal(tab = "register") {
+            const modal = document.getElementById("auth-modal");
+            const profileView = document.getElementById("auth-profile-view");
+            const formsWrapper = document.getElementById("auth-forms-wrapper");
+
+            if (state.currentUser) {
+                document.getElementById("auth-modal-title").textContent = "Mening profilim";
+                document.getElementById("profile-name-display").textContent = state.currentUser.name;
+                document.getElementById("profile-phone-display").textContent = state.currentUser.phone;
+                document.getElementById("profile-operator-badge").textContent = state.currentUser.operator;
+                profileView.classList.remove("hidden");
+                formsWrapper.classList.add("hidden");
+            } else {
+                document.getElementById("auth-modal-title").textContent = tab === "register" ? "Ro'yxatdan o'tish" : "Tizimga kirish";
+                profileView.classList.add("hidden");
+                formsWrapper.classList.remove("hidden");
+                switchAuthTab(tab);
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById("auth-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function switchAuthTab(tab) {
+            const regForm = document.getElementById("register-form");
+            const loginForm = document.getElementById("login-form");
+            const tabReg = document.getElementById("tab-register");
+            const tabLogin = document.getElementById("tab-login");
+
+            if (tab === "register") {
+                document.getElementById("auth-modal-title").textContent = "Ro'yxatdan o'tish";
+                regForm.classList.remove("hidden");
+                loginForm.classList.add("hidden");
+                tabReg.className = "py-2 rounded-xl text-xs font-extrabold bg-white text-evos shadow-xs transition-all";
+                tabLogin.className = "py-2 rounded-xl text-xs font-extrabold text-slate-500 hover:text-slate-800 transition-all";
+            } else {
+                document.getElementById("auth-modal-title").textContent = "Tizimga kirish";
+                regForm.classList.add("hidden");
+                loginForm.classList.remove("hidden");
+                tabLogin.className = "py-2 rounded-xl text-xs font-extrabold bg-white text-evos shadow-xs transition-all";
+                tabReg.className = "py-2 rounded-xl text-xs font-extrabold text-slate-500 hover:text-slate-800 transition-all";
+            }
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("reg-name").value.trim();
+            const phoneInput = document.getElementById("reg-phone");
+            const password = document.getElementById("reg-password").value;
+            const { formatted, digits } = formatUZPhoneDigits(phoneInput.value);
+            const check = validateUZPhone(digits);
+
+            if (!check.valid || name.length < 2) {
+                showToast("Iltimos, ism va haqiqiy operator raqamini to'g'ri kiriting!");
+                return;
+            }
+
+            const fullPhone = `+998 ${formatted}`;
+            const existingIdx = state.users.findIndex(u => u.digits === digits);
+            const userObj = {
+                id: "u_" + Date.now(),
+                name,
+                phone: fullPhone,
+                digits,
+                operator: check.operator.name,
+                password,
+                createdAt: new Date().toLocaleString("uz-UZ")
+            };
+
+            if (existingIdx > -1) {
+                state.users[existingIdx] = userObj;
+            } else {
+                state.users.unshift(userObj);
+            }
+
+            state.currentUser = userObj;
+            saveStorage("gb_users", state.users);
+            saveStorage("gb_current_user", state.currentUser);
+
+            updateAuthHeaderUI();
+            closeAuthModal();
+            showToast(`Xush kelibsiz, ${name}! (${check.operator.name})`);
+
+            // If user clicked checkout before registering, open payment modal immediately
+            if (state.pendingCheckoutTotal > 0) {
+                openPaymentModal(state.pendingCheckoutTotal);
+            }
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const phoneInput = document.getElementById("login-phone");
+            const password = document.getElementById("login-password").value;
+            const errorBox = document.getElementById("login-error-box");
+            const { digits } = formatUZPhoneDigits(phoneInput.value);
+
+            const found = state.users.find(u => u.digits === digits && u.password === password);
+            if (!found) {
+                errorBox.textContent = "Telefon raqam yoki parol noto'g'ri! Ro'yxatdan o'tmagan bo'lsangiz, ro'yxatdan o'ting.";
+                errorBox.classList.remove("hidden");
+                return;
+            }
+
+            errorBox.classList.add("hidden");
+            state.currentUser = found;
+            saveStorage("gb_current_user", state.currentUser);
+
+            updateAuthHeaderUI();
+            closeAuthModal();
+            showToast(`Qaytganingiz bilan, ${found.name}!`);
+
+            if (state.pendingCheckoutTotal > 0) {
+                openPaymentModal(state.pendingCheckoutTotal);
+            }
+        }
+
+        function logoutUser() {
+            state.currentUser = null;
+            saveStorage("gb_current_user", null);
+            updateAuthHeaderUI();
+            closeAuthModal();
+            showToast("Hisobdan chiqdingiz");
+        }
+
+        function updateAuthHeaderUI() {
+            const label = document.getElementById("header-user-label");
+            if (state.currentUser) {
+                label.textContent = state.currentUser.name.split(" ")[0];
+            } else {
+                label.textContent = "Kirish";
+            }
+        }
+
+        // ==========================================
+        // 4. CARD PAYMENT MODAL (UZCARD / HUMO)
+        // ==========================================
+        function initiateCheckout(finalTotal) {
+            if (state.cart.length === 0) return;
+            state.pendingCheckoutTotal = finalTotal;
+
+            if (!state.currentUser) {
+                showToast("Buyurtma berish uchun avval ro'yxatdan o'ting!");
+                openAuthModal("register");
+                return;
+            }
+
+            openPaymentModal(finalTotal);
+        }
+
+        function openPaymentModal(totalAmount) {
+            state.pendingCheckoutTotal = totalAmount;
+            document.getElementById("pay-modal-amount").textContent = formatUZS(totalAmount);
+            document.getElementById("payment-error-msg").classList.add("hidden");
+
+            if (state.currentUser) {
+                document.getElementById("pay-card-holder").value = state.currentUser.name.toUpperCase();
+                document.getElementById("card-holder-display").textContent = state.currentUser.name.toUpperCase();
+                const userDigits = state.currentUser.digits || "200099230";
+                const payPhoneInput = document.getElementById("pay-contact-phone");
+                payPhoneInput.value = formatUZPhoneDigits(userDigits).formatted;
+                handlePhoneInput(payPhoneInput, "pay");
+            }
+
+            closeMobileCart();
+            const modal = document.getElementById("payment-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closePaymentModal() {
+            const modal = document.getElementById("payment-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function handleCardNumberInput(inputEl) {
+            const digits = inputEl.value.replace(/\D/g, "").slice(0, 16);
+            const groups = digits.match(/.{1,4}/g);
+            inputEl.value = groups ? groups.join(" ") : "";
+
+            const displayEl = document.getElementById("card-number-display");
+            const badgeEl = document.getElementById("card-network-badge");
+            const hintEl = document.getElementById("card-type-hint");
+            const cardBg = document.getElementById("virtual-card-preview");
+
+            displayEl.textContent = inputEl.value || "•••• •••• •••• ••••";
+
+            if (digits.startsWith("8600") || digits.startsWith("5614") || digits.startsWith("6262")) {
+                badgeEl.textContent = "UZCARD";
+                hintEl.textContent = "UZCARD kartasi aniqlandi ✓";
+                cardBg.className = "relative overflow-hidden rounded-2xl bg-gradient-to-br from-sky-700 via-blue-800 to-slate-900 p-5 text-white shadow-lg space-y-5";
+            } else if (digits.startsWith("9860")) {
+                badgeEl.textContent = "HUMO";
+                hintEl.textContent = "HUMO kartasi aniqlandi ✓";
+                cardBg.className = "relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#008A3E] via-[#006B30] to-emerald-950 p-5 text-white shadow-lg space-y-5";
+            } else {
+                badgeEl.textContent = "UZCARD / HUMO";
+                hintEl.textContent = "Uzcard (8600/5614) yoki Humo (9860)";
+                cardBg.className = "relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#008A3E] via-[#006B30] to-slate-900 p-5 text-white shadow-lg space-y-5";
+            }
+        }
+
+        function handleCardExpiryInput(inputEl) {
+            let digits = inputEl.value.replace(/\D/g, "").slice(0, 4);
+            if (digits.length >= 2) {
+                let month = parseInt(digits.slice(0, 2), 10);
+                if (month === 0) month = 1;
+                if (month > 12) month = 12;
+                const monthStr = month.toString().padStart(2, "0");
+                digits = monthStr + digits.slice(2);
+                inputEl.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+            } else {
+                inputEl.value = digits;
+            }
+            document.getElementById("card-expiry-display").textContent = inputEl.value || "MM/YY";
+        }
+
+        function processCardPayment(e) {
+            e.preventDefault();
+            const cardDigits = document.getElementById("pay-card-number").value.replace(/\D/g, "");
+            const expiry = document.getElementById("pay-card-expiry").value.trim();
+            const holder = document.getElementById("pay-card-holder").value.trim();
+            const phoneDigits = formatUZPhoneDigits(document.getElementById("pay-contact-phone").value).digits;
+            const phoneCheck = validateUZPhone(phoneDigits);
+            const errorEl = document.getElementById("payment-error-msg");
+
+            if (cardDigits.length !== 16) {
+                errorEl.textContent = "Karta raqami to'liq 16 ta raqamdan iborat bo'lishi shart!";
+                errorEl.classList.remove("hidden");
+                return;
+            }
+            if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+                errorEl.textContent = "Karta amal qilish muddatini MM/YY shaklida to'g'ri kiriting!";
+                errorEl.classList.remove("hidden");
+                return;
+            }
+            if (!phoneCheck.valid) {
+                errorEl.textContent = "Aloqa telefon raqami noto'g'ri kiritilgan!";
+                errorEl.classList.remove("hidden");
+                return;
+            }
+
+            errorEl.classList.add("hidden");
+
+            const cardNetwork = cardDigits.startsWith("9860") ? "HUMO" : (cardDigits.startsWith("8600") || cardDigits.startsWith("5614") ? "UZCARD" : "KARTA");
+            const maskedCard = `${cardNetwork} •••• ${cardDigits.slice(-4)}`;
+            const orderId = "GB-" + Math.floor(1000 + Math.random() * 9000);
+
+            const newOrder = {
+                id: orderId,
+                customerName: state.currentUser ? state.currentUser.name : holder,
+                customerPhone: `+998 ${formatUZPhoneDigits(phoneDigits).formatted}`,
+                operator: phoneCheck.operator.name,
+                address: state.address,
+                items: state.cart.map(i => `${i.name} (${i.qty}x)${i.addonsText ? ' [' + i.addonsText + ']' : ''}`),
+                total: state.pendingCheckoutTotal,
+                paymentCard: maskedCard,
+                status: "Yangi",
+                createdAt: new Date().toLocaleString("uz-UZ")
+            };
+
+            // Save order & notify Admin
+            state.orders.unshift(newOrder);
+            saveStorage("gb_orders", state.orders);
+            state.unreadAdminNotifications += 1;
+            updateAdminBadges();
+
+            // Show Receipt Modal
+            document.getElementById("receipt-order-id").textContent = `Buyurtma #${orderId}`;
+            document.getElementById("order-receipt-summary").innerHTML = `
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Buyurtmachi:</span>
+                    <span class="font-bold text-slate-800">${newOrder.customerName} (${newOrder.operator})</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Telefon:</span>
+                    <span class="font-bold text-slate-800">${newOrder.customerPhone}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Manzil:</span>
+                    <span class="font-bold text-slate-800 text-right">${newOrder.address}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">To'lov kartasi:</span>
+                    <span class="font-extrabold text-evos">${maskedCard}</span>
+                </div>
+                <div class="flex justify-between text-sm pt-2 border-t border-slate-200">
+                    <span class="font-bold text-slate-700">To'langan summa:</span>
+                    <span class="font-extrabold text-evos">${formatUZS(newOrder.total)}</span>
+                </div>
+            `;
+
+            state.pendingCheckoutTotal = 0;
+            clearCart();
+            closePaymentModal();
+
+            const statusModal = document.getElementById("order-status-modal");
+            statusModal.classList.remove("hidden");
+            statusModal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeOrderStatusModal() {
+            const statusModal = document.getElementById("order-status-modal");
+            statusModal.classList.add("hidden");
+            statusModal.classList.remove("flex");
+        }
+
+        // ==========================================
+        // 5. LIVE SUPPORT CHAT (USER <-> ADMIN)
+        // ==========================================
+        function toggleSupportWidget(forceState) {
+            const win = document.getElementById("support-chat-window");
+            const isHidden = win.classList.contains("hidden");
+            const shouldOpen = typeof forceState === "boolean" ? forceState : isHidden;
+
+            if (shouldOpen) {
+                win.classList.remove("hidden");
+                win.classList.add("flex");
+                document.getElementById("user-support-unread").classList.add("hidden");
+                renderUserSupportChat();
+            } else {
+                win.classList.add("hidden");
+                win.classList.remove("flex");
+            }
+            lucide.createIcons();
+        }
+
+        function renderUserSupportChat() {
+            const container = document.getElementById("user-support-messages");
+            if (!container) return;
+
+            container.innerHTML = state.supportMessages.map(msg => {
+                const isUser = msg.sender === "user";
+                return `
+                    <div class="flex flex-col ${isUser ? 'items-end' : 'items-start'}">
+                        <span class="text-[10px] font-bold text-slate-400 mb-0.5 px-1">
+                            ${isUser ? (msg.senderName || 'Siz') : 'Admin (GREEN BITE)'} • ${msg.time}
+                        </span>
+                        <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl leading-relaxed ${
+                            isUser 
+                            ? 'bg-evos text-white rounded-br-xs font-medium' 
+                            : 'bg-white border border-slate-200 text-slate-800 rounded-bl-xs font-medium shadow-2xs'
+                        }">
+                            ${msg.text}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendUserSupportMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById("user-support-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            const senderName = state.currentUser ? state.currentUser.name : "Mehmon mijoz";
+            const senderPhone = state.currentUser ? state.currentUser.phone : "+998 20 009 92 30";
+
+            state.supportMessages.push({
+                id: "m_" + Date.now(),
+                sender: "user",
+                senderName,
+                phone: senderPhone,
+                text,
+                time: getCurrentTimeStr()
+            });
+
+            saveStorage("gb_support_msgs", state.supportMessages);
+            input.value = "";
+            state.unreadAdminNotifications += 1;
+            updateAdminBadges();
+            renderUserSupportChat();
+
+            if (state.isAdminLoggedIn && state.adminActiveTab === "support") {
+                renderAdminContent();
+            }
+        }
+
+        // ==========================================
+        // 6. ADMIN PANEL (Login: amir, Parol: amirxon201101)
+        // ==========================================
+        function openAdminGate() {
+            if (state.isAdminLoggedIn) {
+                openAdminDashboard();
+                return;
+            }
+            document.getElementById("admin-login-error").classList.add("hidden");
+            document.getElementById("admin-login-input").value = "";
+            document.getElementById("admin-pass-input").value = "";
+            const modal = document.getElementById("admin-gate-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeAdminGate() {
+            const modal = document.getElementById("admin-gate-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const loginVal = document.getElementById("admin-login-input").value.trim();
+            const passVal = document.getElementById("admin-pass-input").value.trim();
+            const errEl = document.getElementById("admin-login-error");
+
+            if (loginVal === "amir" && passVal === "amirxon201101") {
+                state.isAdminLoggedIn = true;
+                state.unreadAdminNotifications = 0;
+                updateAdminBadges();
+                closeAdminGate();
+                openAdminDashboard();
+                showToast("Admin panelga xush kelibsiz, amir!");
+            } else {
+                errEl.classList.remove("hidden");
+            }
+        }
+
+        function openAdminDashboard() {
+            state.unreadAdminNotifications = 0;
+            updateAdminBadges();
+            const modal = document.getElementById("admin-dashboard-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            renderAdminDashboard();
+        }
+
+        function closeAdminDashboard() {
+            const modal = document.getElementById("admin-dashboard-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function logoutAdmin() {
+            state.isAdminLoggedIn = false;
+            closeAdminDashboard();
+            showToast("Admin paneldan chiqdingiz");
+        }
+
+        function updateAdminBadges() {
+            const headerBadge = document.getElementById("admin-header-badge");
+            if (state.unreadAdminNotifications > 0) {
+                headerBadge.textContent = state.unreadAdminNotifications;
+                headerBadge.classList.remove("hidden");
+            } else {
+                headerBadge.classList.add("hidden");
+            }
+        }
+
+        function switchAdminTab(tab) {
+            state.adminActiveTab = tab;
+            ["orders", "support", "users", "menu"].forEach(t => {
+                const btn = document.getElementById(`admin-tab-${t}`);
+                if (!btn) return;
+                if (t === tab) {
+                    btn.className = "py-3 px-4 text-xs sm:text-sm font-extrabold border-b-2 border-evos text-evos flex items-center gap-2 whitespace-nowrap";
+                } else {
+                    btn.className = "py-3 px-4 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2 whitespace-nowrap";
+                }
+            });
+            renderAdminContent();
+        }
+
+        function renderAdminDashboard() {
+            const totalRevenue = state.orders.reduce((s, o) => s + o.total, 0);
+            const userMsgsCount = state.supportMessages.filter(m => m.sender === "user").length;
+
+            document.getElementById("admin-stats-bar").innerHTML = `
+                <div class="bg-surface p-3.5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase">Jami Zakazlar</span>
+                    <p class="font-display text-xl font-extrabold text-slate-900 mt-0.5">${state.orders.length} ta</p>
+                </div>
+                <div class="bg-evos-light p-3.5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-evos uppercase">Karta Tushumlari</span>
+                    <p class="font-display text-lg sm:text-xl font-extrabold text-evos mt-0.5">${formatUZS(totalRevenue)}</p>
+                </div>
+                <div class="bg-surface p-3.5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase">Mijozlar</span>
+                    <p class="font-display text-xl font-extrabold text-slate-900 mt-0.5">${state.users.length} nafar</p>
+                </div>
+                <div class="bg-surface p-3.5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase">Support Xabarlar</span>
+                    <p class="font-display text-xl font-extrabold text-slate-900 mt-0.5">${userMsgsCount} ta</p>
+                </div>
+            `;
+
+            document.getElementById("admin-orders-badge").textContent = state.orders.length;
+            document.getElementById("admin-support-badge").textContent = userMsgsCount;
+
+            renderAdminContent();
+        }
+
+        function renderAdminContent() {
+            const area = document.getElementById("admin-content-area");
+            const tab = state.adminActiveTab;
+
+            if (tab === "orders") {
+                if (state.orders.length === 0) {
+                    area.innerHTML = `
+                        <div class="bg-white rounded-3xl p-12 text-center border border-slate-200/70">
+                            <div class="w-16 h-16 rounded-2xl bg-surface text-slate-400 mx-auto flex items-center justify-center mb-3">
+                                <i data-lucide="inbox" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-extrabold text-slate-800">Hozircha yangi zakazlar yo'q</h3>
+                            <p class="text-xs text-slate-500 mt-1">Mijozlar karta orqali to'lov qilganda zakazlar shu yerda paydo bo'ladi.</p>
+                        </div>
+                    `;
+                } else {
+                    area.innerHTML = `
+                        <div class="space-y-4">
+                            ${state.orders.map((order, idx) => `
+                                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                    <div class="space-y-1.5">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="font-display text-base font-extrabold text-slate-900">#${order.id}</span>
+                                            <span class="bg-evos-light text-evos text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">${order.paymentCard}</span>
+                                            <span class="text-xs text-slate-400">${order.createdAt}</span>
+                                        </div>
+                                        <p class="text-sm font-bold text-slate-800">
+                                            👤 ${order.customerName} • <span class="text-evos">${order.customerPhone}</span> (${order.operator})
+                                        </p>
+                                        <p class="text-xs text-slate-500">📍 Manzil: <strong>${order.address}</strong></p>
+                                        <div class="text-xs bg-surface p-2.5 rounded-xl text-slate-700 font-medium">
+                                            🍔 Tarkibi: ${order.items.join(", ")}
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-row md:flex-col items-center md:items-end justify-between gap-3 shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-slate-100">
+                                        <span class="font-display text-lg font-extrabold text-evos">${formatUZS(order.total)}</span>
+                                        <select onchange="updateOrderStatus(${idx}, this.value)" class="bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl outline-none cursor-pointer">
+                                            ${["Yangi", "Tayyorlanmoqda", "Kuryerda", "Yetkazildi"].map(st => `
+                                                <option value="${st}" ${order.status === st ? 'selected' : ''}>Holat: ${st}</option>
+                                            `).join("")}
+                                        </select>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    `;
+                }
+            } else if (tab === "support") {
+                area.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col h-[58vh]">
+                        <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+                            <span class="text-xs sm:text-sm font-extrabold">Foydalanuvchilar bilan Support Chat</span>
+                            <span class="text-[11px] text-evos-accent font-bold">Aloqa: +998 20 009 92 30</span>
+                        </div>
+                        <div id="admin-support-feed" class="flex-1 overflow-y-auto p-4 space-y-3 bg-surface/60 text-xs">
+                            ${state.supportMessages.map(msg => {
+                                const isAdmin = msg.sender === "admin";
+                                return `
+                                    <div class="flex flex-col ${isAdmin ? 'items-end' : 'items-start'}">
+                                        <span class="text-[10px] font-bold text-slate-400 mb-0.5 px-1">
+                                            ${isAdmin ? 'Siz (Admin)' : `${msg.senderName} (${msg.phone})`} • ${msg.time}
+                                        </span>
+                                        <div class="max-w-[80%] px-4 py-2.5 rounded-2xl ${
+                                            isAdmin 
+                                            ? 'bg-slate-900 text-white rounded-br-xs font-medium' 
+                                            : 'bg-white border border-slate-200 text-slate-800 rounded-bl-xs font-semibold shadow-2xs'
+                                        }">
+                                            ${msg.text}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                        <form onsubmit="sendAdminSupportReply(event)" class="p-3.5 bg-white border-t border-slate-200 flex items-center gap-2.5">
+                            <input type="text" id="admin-support-input" required placeholder="Foydalanuvchiga admin javobini yozing..." class="flex-1 bg-surface px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium outline-none focus:ring-2 focus:ring-evos/20">
+                            <button type="submit" class="bg-evos hover:bg-evos-dark text-white font-extrabold px-5 py-3 rounded-2xl text-xs sm:text-sm transition-colors flex items-center gap-1.5">
+                                <i data-lucide="send" class="w-4 h-4"></i> Javob yuborish
+                            </button>
+                        </form>
+                    </div>
+                `;
+                setTimeout(() => {
+                    const feed = document.getElementById("admin-support-feed");
+                    if (feed) feed.scrollTop = feed.scrollHeight;
+                }, 50);
+            } else if (tab === "users") {
+                area.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-surface text-slate-500 text-[11px] uppercase font-extrabold">
+                                    <tr>
+                                        <th class="px-5 py-3.5">Ism-familiya</th>
+                                        <th class="px-5 py-3.5">Telefon raqami</th>
+                                        <th class="px-5 py-3.5">Operator</th>
+                                        <th class="px-5 py-3.5">Ro'yxatdan o'tgan vaqt</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${state.users.map(u => `
+                                        <tr class="hover:bg-surface/50">
+                                            <td class="px-5 py-3.5 font-bold text-slate-900">${u.name}</td>
+                                            <td class="px-5 py-3.5 font-extrabold text-evos">${u.phone}</td>
+                                            <td class="px-5 py-3.5"><span class="bg-evos-light text-evos text-xs font-extrabold px-2.5 py-0.5 rounded-lg">${u.operator}</span></td>
+                                            <td class="px-5 py-3.5 text-slate-500 text-xs">${u.createdAt}</td>
+                                        </tr>
+                                    `).join("")}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else if (tab === "menu") {
+                area.innerHTML = `
+                    <div class="max-w-lg bg-white rounded-3xl p-6 border border-slate-200/80 space-y-4">
+                        <h3 class="font-display text-lg font-extrabold text-slate-900">Yangi taom qo'shish</h3>
+                        <form onsubmit="handleAdminAddDish(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Taom nomi *</label>
+                                <input type="text" id="new-dish-name" required placeholder="Masalan: Big Green Lavash" class="w-full px-4 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm font-semibold">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Kategoriya *</label>
+                                    <select id="new-dish-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm font-semibold">
+                                        ${CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join("")}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Narxi (so'm) *</label>
+                                    <input type="number" id="new-dish-price" required min="1000" step="1000" placeholder="35000" class="w-full px-4 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm font-semibold">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Ta'rif *</label>
+                                <input type="text" id="new-dish-desc" required placeholder="Qisqacha tarkibi..." class="w-full px-4 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm font-semibold">
+                            </div>
+                            <button type="submit" class="w-full bg-evos hover:bg-evos-dark text-white font-extrabold py-3 rounded-2xl text-sm transition-colors">
+                                Menyuga qo'shish
+                            </button>
+                        </form>
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+        }
+
+        function updateOrderStatus(orderIdx, newStatus) {
+            if (!state.orders[orderIdx]) return;
+            state.orders[orderIdx].status = newStatus;
+            saveStorage("gb_orders", state.orders);
+            showToast(`Zakaz #${state.orders[orderIdx].id} holati: "${newStatus}"`);
+        }
+
+        function sendAdminSupportReply(e) {
+            e.preventDefault();
+            const input = document.getElementById("admin-support-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            state.supportMessages.push({
+                id: "m_" + Date.now(),
+                sender: "admin",
+                senderName: "Admin (amir)",
+                phone: "+998 20 009 92 30",
+                text,
+                time: getCurrentTimeStr()
+            });
+
+            saveStorage("gb_support_msgs", state.supportMessages);
+            input.value = "";
+            document.getElementById("user-support-unread").classList.remove("hidden");
+            renderAdminDashboard();
+            renderUserSupportChat();
+        }
+
+        function handleAdminAddDish(e) {
+            e.preventDefault();
+            const name = document.getElementById("new-dish-name").value.trim();
+            const category = document.getElementById("new-dish-cat").value;
+            const price = parseInt(document.getElementById("new-dish-price").value, 10);
+            const desc = document.getElementById("new-dish-desc").value.trim();
+
+            state.dishes.unshift({
+                id: "d_" + Date.now(),
+                category,
+                name,
+                weight: "350 g",
+                price,
+                badge: "Yangi",
+                customizable: true,
+                desc,
+                img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80"
+            });
+
+            saveStorage("gb_dishes", state.dishes);
+            renderMenu();
+            showToast(`"${name}" menyuga qo'shildi!`);
+            e.target.reset();
+        }
+
+        // ==========================================
+        // 7. MENU, CART & UI INTERACTIONS
+        // ==========================================
         function renderCategoryTabs() {
             const nav = document.getElementById("category-nav");
             nav.innerHTML = CATEGORIES.map(cat => {
@@ -716,11 +1791,8 @@
             }).join("");
         }
 
-        // Smooth scroll to category section
         function scrollToCategory(catId) {
-            if (state.searchQuery) {
-                clearSearch();
-            }
+            if (state.searchQuery) clearSearch();
             state.activeCategory = catId;
             renderCategoryTabs();
 
@@ -733,7 +1805,6 @@
             }
         }
 
-        // Render Menu Sections & Dish Cards
         function renderMenu() {
             const container = document.getElementById("menu-sections-container");
             const emptyState = document.getElementById("empty-search-state");
@@ -742,7 +1813,7 @@
 
             if (query) {
                 promoSection.classList.add("hidden");
-                const matches = DISHES.filter(d => 
+                const matches = state.dishes.filter(d => 
                     d.name.toLowerCase().includes(query) || 
                     d.desc.toLowerCase().includes(query) ||
                     d.category.toLowerCase().includes(query)
@@ -771,7 +1842,7 @@
                 emptyState.classList.add("hidden");
 
                 container.innerHTML = CATEGORIES.map(cat => {
-                    const items = DISHES.filter(d => d.category === cat.id);
+                    const items = state.dishes.filter(d => d.category === cat.id);
                     if (items.length === 0) return "";
                     return `
                         <section id="section-${cat.id}" data-category-section="${cat.id}" class="space-y-4 scroll-mt-36">
@@ -791,9 +1862,7 @@
             observeCards();
         }
 
-        // Render Single Dish Card with Yandex Eats Counter Control
         function renderDishCardHTML(dish) {
-            // Total quantity of this dish in cart (across any customizations)
             const totalQtyInCart = state.cart
                 .filter(item => item.dishId === dish.id)
                 .reduce((sum, item) => sum + item.qty, 0);
@@ -830,12 +1899,9 @@
                     </div>
 
                     <div class="pt-4 px-1 flex items-center justify-between gap-2">
-                        <div>
-                            <span class="font-display text-base sm:text-lg font-extrabold text-slate-900">${formatUZS(dish.price)}</span>
-                        </div>
+                        <span class="font-display text-base sm:text-lg font-extrabold text-slate-900">${formatUZS(dish.price)}</span>
 
                         ${totalQtyInCart > 0 ? `
-                            <!-- Yandex Eats Style - 1 + Counter -->
                             <div class="flex items-center bg-evos text-white rounded-2xl p-1 shadow-sm">
                                 <button onclick="decrementDishFromCard('${dish.id}')" class="w-8 h-8 rounded-xl hover:bg-evos-dark flex items-center justify-center font-extrabold text-base transition-colors">−</button>
                                 <span class="w-7 text-center text-sm font-extrabold">${totalQtyInCart}</span>
@@ -855,10 +1921,8 @@
             `;
         }
 
-        // Fly-to-cart visual animation
         function triggerFlyAnimation(dishId) {
             const sourceImg = document.getElementById(`dish-img-${dishId}`);
-            // Choose visible cart target (desktop sidebar or header cart button)
             const targetBtn = window.innerWidth >= 1024 
                 ? document.getElementById("desktop-cart-container") 
                 : document.getElementById("header-cart-btn");
@@ -888,15 +1952,12 @@
                 clone.style.transform = "scale(0.4) rotate(15deg)";
             });
 
-            setTimeout(() => {
-                clone.remove();
-            }, 660);
+            setTimeout(() => clone.remove(), 660);
         }
 
-        // Quick Add Dish directly from Card
         function quickAddDish(dishId, event) {
             if (event) event.stopPropagation();
-            const dish = DISHES.find(d => d.id === dishId);
+            const dish = state.dishes.find(d => d.id === dishId);
             if (!dish) return;
 
             triggerFlyAnimation(dishId);
@@ -920,24 +1981,19 @@
             updateAllUI();
         }
 
-        // Decrement Dish directly from Card
         function decrementDishFromCard(dishId) {
-            // Find last added variant of this dish
             for (let i = state.cart.length - 1; i >= 0; i--) {
                 if (state.cart[i].dishId === dishId) {
                     state.cart[i].qty -= 1;
-                    if (state.cart[i].qty <= 0) {
-                        state.cart.splice(i, 1);
-                    }
+                    if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
                     break;
                 }
             }
             updateAllUI();
         }
 
-        // Product Customization Modal Logic
         function openProductModal(dishId) {
-            const dish = DISHES.find(d => d.id === dishId);
+            const dish = state.dishes.find(d => d.id === dishId);
             if (!dish) return;
 
             state.modalDish = dish;
@@ -989,11 +2045,8 @@
 
         function toggleAddon(addonId) {
             const idx = state.modalSelectedAddons.indexOf(addonId);
-            if (idx > -1) {
-                state.modalSelectedAddons.splice(idx, 1);
-            } else {
-                state.modalSelectedAddons.push(addonId);
-            }
+            if (idx > -1) state.modalSelectedAddons.splice(idx, 1);
+            else state.modalSelectedAddons.push(addonId);
             updateModalPrice();
         }
 
@@ -1044,15 +2097,12 @@
             showToast(`"${dish.name}" savatchaga qo'shildi`);
         }
 
-        // Cart Item Quantity Controls
         function updateCartItemQty(uid, delta) {
             const idx = state.cart.findIndex(item => item.uid === uid);
             if (idx === -1) return;
 
             state.cart[idx].qty += delta;
-            if (state.cart[idx].qty <= 0) {
-                state.cart.splice(idx, 1);
-            }
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
             updateAllUI();
         }
 
@@ -1063,12 +2113,10 @@
             updateAllUI();
         }
 
-        // Promo Code Logic
         function applyPromoInput(inputId) {
             const input = document.getElementById(inputId);
             if (!input) return;
-            const code = input.value.trim().toUpperCase();
-            applyQuickPromo(code);
+            applyQuickPromo(input.value.trim().toUpperCase());
         }
 
         function applyQuickPromo(code) {
@@ -1082,12 +2130,6 @@
             }
         }
 
-        function selectPayment(method) {
-            state.paymentMethod = method;
-            renderCartPanels();
-        }
-
-        // Render Shared Cart HTML (Used for Desktop Sticky Cart & Mobile Drawer)
         function buildCartHTML(isMobile) {
             const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
             const subtotal = state.cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
@@ -1119,12 +2161,11 @@
             const promoInputId = isMobile ? "mobile-promo-input" : "desktop-promo-input";
 
             return `
-                <!-- Cart Header -->
                 <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
                     <div>
                         <h3 class="font-display text-lg font-extrabold text-slate-900">Savatcha</h3>
                         <span class="text-[11px] font-semibold text-evos flex items-center gap-1">
-                            <i data-lucide="clock" class="w-3 h-3"></i> Yetkazish: 25–35 daqiqa
+                            <i data-lucide="credit-card" class="w-3 h-3"></i> Uzcard / Humo orqali tezkor to'lov
                         </span>
                     </div>
                     <div class="flex items-center gap-1.5">
@@ -1135,7 +2176,6 @@
                     </div>
                 </div>
 
-                <!-- Free Delivery Progress Bar -->
                 <div class="px-5 py-3 bg-evos-light/60 border-b border-evos/10 shrink-0">
                     <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                         ${isFreeDelivery 
@@ -1149,9 +2189,7 @@
                     </div>
                 </div>
 
-                <!-- Scrollable Cart Items + Checkout Options -->
                 <div class="flex-1 overflow-y-auto p-5 space-y-4">
-                    <!-- Items -->
                     <div class="space-y-3">
                         ${state.cart.map(item => `
                             <div class="flex items-center gap-3 bg-surface/70 p-2.5 rounded-2xl">
@@ -1170,7 +2208,6 @@
                         `).join("")}
                     </div>
 
-                    <!-- Promocode Input -->
                     <div class="pt-2 border-t border-slate-100">
                         <div class="flex gap-2">
                             <input 
@@ -1186,27 +2223,6 @@
                         </div>
                     </div>
 
-                    <!-- Payment Method Selector (Payme, Click, Naqd) -->
-                    <div class="space-y-2 pt-1">
-                        <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">To'lov turi</span>
-                        <div class="grid grid-cols-3 gap-2">
-                            ${["Payme", "Click", "Naqd"].map(method => `
-                                <button 
-                                    type="button"
-                                    onclick="selectPayment('${method}')"
-                                    class="py-2 px-2 rounded-xl text-xs font-extrabold border transition-all ${
-                                        state.paymentMethod === method 
-                                        ? 'border-evos bg-evos-light text-evos' 
-                                        : 'border-slate-200 bg-white text-slate-600 hover:bg-surface'
-                                    }"
-                                >
-                                    ${method}
-                                </button>
-                            `).join("")}
-                        </div>
-                    </div>
-
-                    <!-- Summary Breakdown -->
                     <div class="space-y-1.5 text-xs pt-2 border-t border-slate-100">
                         <div class="flex justify-between text-slate-500">
                             <span>Taomlar (${totalItems} ta)</span>
@@ -1227,10 +2243,9 @@
                     </div>
                 </div>
 
-                <!-- Sticky Checkout Button -->
                 <div class="p-4 bg-white border-t border-slate-100 shrink-0">
-                    <button onclick="checkoutOrder(${finalTotal})" class="w-full bg-evos hover:bg-evos-dark text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg shadow-evos/25 flex items-center justify-between transition-all active:scale-[0.98]">
-                        <span class="text-sm">Buyurtma berish</span>
+                    <button onclick="initiateCheckout(${finalTotal})" class="w-full bg-evos hover:bg-evos-dark text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg shadow-evos/25 flex items-center justify-between transition-all active:scale-[0.98]">
+                        <span class="text-sm flex items-center gap-2"><i data-lucide="credit-card" class="w-4 h-4"></i> Karta orqali to'lash</span>
                         <span class="text-base">${formatUZS(finalTotal)}</span>
                     </button>
                 </div>
@@ -1244,7 +2259,6 @@
             if (desktopContainer) desktopContainer.innerHTML = buildCartHTML(false);
             if (mobileContainer) mobileContainer.innerHTML = buildCartHTML(true);
 
-            // Update Header & Floating Bar Counters
             const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
             const subtotal = state.cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
             const deliveryCost = subtotal === 0 ? 0 : (subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE);
@@ -1271,15 +2285,11 @@
             renderCartPanels();
         }
 
-        // Search Handlers
         function handleSearch(val) {
             state.searchQuery = val;
             const clearBtn = document.getElementById("clear-search-btn");
-            if (val.trim().length > 0) {
-                clearBtn.classList.remove("hidden");
-            } else {
-                clearBtn.classList.add("hidden");
-            }
+            if (val.trim().length > 0) clearBtn.classList.remove("hidden");
+            else clearBtn.classList.add("hidden");
             renderMenu();
         }
 
@@ -1290,7 +2300,6 @@
             renderMenu();
         }
 
-        // Mobile Cart Drawer Controls
         function openMobileCart() {
             const overlay = document.getElementById("mobile-cart-overlay");
             const drawer = document.getElementById("mobile-cart-drawer");
@@ -1305,13 +2314,10 @@
             const overlay = document.getElementById("mobile-cart-overlay");
             const drawer = document.getElementById("mobile-cart-drawer");
             drawer.classList.add("translate-y-full", "sm:translate-x-full");
-            setTimeout(() => {
-                overlay.classList.add("hidden");
-            }, 280);
+            setTimeout(() => overlay.classList.add("hidden"), 280);
             document.body.style.overflow = "";
         }
 
-        // Address Modal Controls
         function openAddressModal() {
             document.getElementById("address-input").value = state.address;
             const modal = document.getElementById("address-modal");
@@ -1341,42 +2347,6 @@
             closeAddressModal();
         }
 
-        // Checkout & Live Courier Status Modal
-        function checkoutOrder(finalTotal) {
-            if (state.cart.length === 0) return;
-
-            const summaryEl = document.getElementById("order-receipt-summary");
-            summaryEl.innerHTML = `
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Manzil:</span>
-                    <span class="font-bold text-slate-800 text-right">${state.address}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">To'lov turi:</span>
-                    <span class="font-bold text-slate-800">${state.paymentMethod}</span>
-                </div>
-                <div class="flex justify-between text-sm pt-1">
-                    <span class="font-bold text-slate-700">To'langan summa:</span>
-                    <span class="font-extrabold text-evos">${formatUZS(finalTotal)}</span>
-                </div>
-            `;
-
-            closeMobileCart();
-            clearCart();
-
-            const statusModal = document.getElementById("order-status-modal");
-            statusModal.classList.remove("hidden");
-            statusModal.classList.add("flex");
-            lucide.createIcons();
-        }
-
-        function closeOrderStatusModal() {
-            const statusModal = document.getElementById("order-status-modal");
-            statusModal.classList.add("hidden");
-            statusModal.classList.remove("flex");
-        }
-
-        // Toast Helper
         let toastTimer;
         function showToast(msg) {
             const toast = document.getElementById("toast");
@@ -1385,10 +2355,9 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 toast.classList.add("opacity-0", "-translate-y-4");
-            }, 2500);
+            }, 2600);
         }
 
-        // IntersectionObserver for Card Reveal Animations & Active Category Highlight
         function observeCards() {
             const cards = document.querySelectorAll(".reveal-card");
             const observer = new IntersectionObserver((entries) => {
@@ -1405,7 +2374,6 @@
             cards.forEach(card => observer.observe(card));
         }
 
-        // Scroll Spy for Category Tabs
         window.addEventListener("scroll", () => {
             if (state.searchQuery) return;
             const sections = document.querySelectorAll("[data-category-section]");
@@ -1421,7 +2389,6 @@
             if (current !== state.activeCategory) {
                 state.activeCategory = current;
                 renderCategoryTabs();
-                // Auto-scroll active tab into horizontal view
                 const activeTabBtn = document.querySelector(`[data-cat-tab="${current}"]`);
                 if (activeTabBtn) {
                     activeTabBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
@@ -1429,13 +2396,14 @@
             }
         }, { passive: true });
 
-        // Initialize App
         window.addEventListener("DOMContentLoaded", () => {
+            updateAuthHeaderUI();
             renderCategoryTabs();
             renderMenu();
             renderCartPanels();
+            renderUserSupportChat();
             lucide.createIcons();
         });
     </script>
 </body>
-                                    </html>
+    </html>
