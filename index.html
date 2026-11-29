@@ -1,1398 +1,1441 @@
 <!DOCTYPE html>
-<html lang="uz" class="dark">
+<html lang="uz" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VIP MUSIC — Musiqa va Meni Ritmim Platformasi</title>
+    <title>GREEN BITE — EVOS & Yandex Eats uslubidagi Fast Food yetkazib berish</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
                     colors: {
-                        spBlack: '#000000',
-                        spBase: '#121212',
-                        spCard: '#181818',
-                        spHover: '#282828',
-                        spGreen: '#1db954',
-                        spGreenHover: '#1ed760',
-                        ymCrimson: '#ff1e42',
-                        ymCyan: '#00f5d4',
-                        ymGold: '#ffb703'
+                        evos: {
+                            DEFAULT: '#008A3E',
+                            dark: '#006B30',
+                            light: '#E6F4EC',
+                            accent: '#FCE000',
+                        },
+                        surface: '#F5F5F7',
                     }
                 }
             }
         }
     </script>
     <style>
-        * { box-sizing: border-box; }
-        body { background-color: #000000; color: #ffffff; overflow: hidden; user-select: none; }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.42); }
-        .glass-overlay { background: rgba(18, 18, 18, 0.72); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
-        .sp-card { background-color: rgba(24, 24, 24, 0.85); transition: background-color 0.25s ease, transform 0.25s ease; }
-        .sp-card:hover { background-color: rgba(40, 40, 40, 0.95); }
-        .sp-card:hover .play-fab { opacity: 1; transform: translateY(0); }
-        .play-fab { opacity: 0; transform: translateY(8px); transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55); }
-        .play-fab.active-fab { opacity: 1; transform: translateY(0); }
-        .ritm-orb-btn {
-            background: radial-gradient(circle at 30% 30%, #ff4d6d, #ff1e42 45%, #7209b7 85%, #00f5d4);
-            box-shadow: 0 0 40px rgba(255, 30, 66, 0.5), 0 0 80px rgba(114, 9, 183, 0.35);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        body {
+            background-color: #F5F5F7;
+            color: #1A1A1A;
         }
-        .ritm-orb-btn:hover { transform: scale(1.05); box-shadow: 0 0 55px rgba(255, 30, 66, 0.75), 0 0 95px rgba(0, 245, 212, 0.45); }
-        input[type="range"] { -webkit-appearance: none; background: rgba(255, 255, 255, 0.18); border-radius: 999px; height: 4px; }
-        input[type="range"]:hover { height: 6px; }
-        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #ffffff; cursor: pointer; }
-        input[type="range"]:hover::-webkit-slider-thumb { background: #1db954; transform: scale(1.15); }
-        .eq-bar { width: 3px; background: #1db954; border-radius: 2px; animation: eqPulse 0.7s ease-in-out infinite alternate; }
-        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes eqPulse { 0% { height: 4px; } 100% { height: 16px; } }
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #008A3E;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Reveal animation on scroll */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Flying item animation */
+        .flying-img {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 16px;
+            object-fit: cover;
+            box-shadow: 0 12px 28px rgba(0, 138, 62, 0.35);
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* Modal pop animation */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Pulse ring for live courier */
+        @keyframes pulseRing {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #008A3E;
+            animation: pulseRing 1.5s infinite ease-out;
+        }
     </style>
 </head>
-<body class="h-screen flex flex-col bg-spBlack text-white">
+<body class="antialiased selection:bg-evos selection:text-white pb-24 lg:pb-10">
 
-    <canvas id="bg-vibe-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75 transition-opacity duration-700"></canvas>
-    <div id="toast-container" class="fixed top-5 right-5 z-[70] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <div class="relative z-10 flex-1 flex overflow-hidden p-2 gap-2 pb-0">
-        <!-- CHAP SIDEBAR -->
-        <aside id="sidebar" class="w-64 lg:w-72 bg-spBase/90 backdrop-blur-xl rounded-xl flex flex-col justify-between border border-white/5 shrink-0 hidden md:flex">
-            <div class="p-4 space-y-5 overflow-y-auto">
-                <div class="flex items-center justify-between px-2 pt-1">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-spGreen via-emerald-400 to-ymCyan flex items-center justify-center shadow-lg">
-                            <i class="fa-solid fa-crown text-black text-sm"></i>
-                        </div>
-                        <span class="text-xl font-black tracking-tight text-white">VIP MUSIC</span>
+    <!-- 1. STICKY HEADER (Yandex Eats & EVOS Style) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
+            
+            <!-- Left: Brand + Address Selector -->
+            <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-evos flex items-center justify-center text-white shadow-md shadow-evos/25 group-hover:scale-105 transition-transform">
+                        <i data-lucide="leaf" class="w-6 h-6 fill-white/20"></i>
                     </div>
-                    <span id="sidebar-plan-badge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-gray-300">BEPUL</span>
+                    <div class="leading-none">
+                        <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">GREEN<span class="text-evos">BITE</span></span>
+                        <span class="hidden sm:block text-[11px] font-semibold text-evos mt-0.5">Tez & Halol Fast Food</span>
+                    </div>
+                </a>
+
+                <!-- Address Picker Button -->
+                <button onclick="openAddressModal()" class="hidden md:flex items-center gap-2.5 bg-surface hover:bg-slate-200/70 px-3.5 py-2.5 rounded-2xl transition-colors text-left max-w-[250px]">
+                    <div class="w-8 h-8 rounded-xl bg-evos-light text-evos flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    </div>
+                    <div class="truncate">
+                        <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Yetkazib berish manzili</span>
+                        <span id="current-address-text" class="block text-xs font-bold text-slate-800 truncate">Samarqand, Registon ko'chasi</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+            </div>
+
+            <!-- Center: Live Search Bar -->
+            <div class="flex-1 max-w-xl relative">
+                <div class="relative flex items-center">
+                    <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute left-3.5 pointer-events-none"></i>
+                    <input 
+                        type="text" 
+                        id="search-input"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Lavash, burger, pitsa yoki ichimlik izlash..." 
+                        class="w-full bg-surface hover:bg-slate-200/60 focus:bg-white text-sm font-medium text-slate-900 placeholder-slate-400 pl-10 sm:pl-11 pr-9 py-2.5 sm:py-3 rounded-2xl border border-transparent focus:border-evos focus:ring-4 focus:ring-evos/10 outline-none transition-all"
+                    >
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 text-slate-400 hover:text-slate-700 p-1">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Delivery Time Badge & Mobile/Header Cart Button -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="hidden xl:flex items-center gap-2 bg-evos-light text-evos px-3.5 py-2.5 rounded-2xl text-xs font-bold">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    <span>25–35 daq</span>
                 </div>
 
-                <nav class="space-y-1">
-                    <button onclick="switchView('home')" id="nav-home" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-bold bg-spHover text-white transition">
-                        <i class="fa-solid fa-house text-lg w-5 text-center"></i>
-                        <span>Bosh sahifa</span>
-                    </button>
-                    <button onclick="startMeniRitmim()" id="nav-vibe" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-300 hover:text-white hover:bg-spHover/60 transition">
-                        <i class="fa-solid fa-wave-square text-lg w-5 text-center text-ymCrimson"></i>
-                        <span>Meni ritmim</span>
-                        <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-ymCrimson/20 text-ymCrimson">JONLI</span>
-                    </button>
-                    <button onclick="switchView('saved')" id="nav-saved" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-300 hover:text-white hover:bg-spHover/60 transition">
-                        <i class="fa-solid fa-heart text-lg w-5 text-center text-spGreen"></i>
-                        <span>Saqlanganlar</span>
-                        <span id="sidebar-saved-count" class="ml-auto text-xs font-bold px-2 py-0.5 rounded-full bg-white/10 text-gray-300">0</span>
-                    </button>
-                    <button onclick="openPremiumModal()" class="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-ymGold hover:bg-ymGold/10 transition">
-                        <i class="fa-solid fa-gem text-lg w-5 text-center"></i>
-                        <span>VIP Tariflar</span>
-                        <span class="ml-auto text-[10px] font-black px-1.5 py-0.5 rounded bg-ymGold text-black">-50%</span>
-                    </button>
+                <!-- Header Cart Button (opens mobile drawer or scrolls to cart) -->
+                <button id="header-cart-btn" onclick="openMobileCart()" class="flex items-center gap-2.5 bg-evos hover:bg-evos-dark text-white font-bold px-4 py-2.5 sm:py-3 rounded-2xl shadow-md shadow-evos/20 transition-all active:scale-95">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="header-cart-total" class="text-xs sm:text-sm font-extrabold">0 so'm</span>
+                    <span id="header-cart-count" class="bg-evos-accent text-slate-900 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Address Bar -->
+        <div class="md:hidden border-t border-slate-100 px-4 py-2 bg-white flex items-center justify-between">
+            <button onclick="openAddressModal()" class="flex items-center gap-2 text-xs font-bold text-slate-700 truncate">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-evos shrink-0"></i>
+                <span id="mobile-address-text" class="truncate">Samarqand, Registon ko'chasi</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            </button>
+            <span class="text-[11px] font-bold text-evos bg-evos-light px-2 py-0.5 rounded-lg shrink-0">25–35 daq</span>
+        </div>
+
+        <!-- 2. STICKY HORIZONTAL CATEGORY TABS -->
+        <div class="bg-white border-t border-slate-100">
+            <div class="max-w-[1400px] mx-auto px-4 sm:px-6">
+                <nav id="category-nav" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2.5">
+                    <!-- Populated via JS -->
                 </nav>
-
-                <!-- ADMIN BOSHQARUVI -->
-                <div id="admin-sidebar-box" class="hidden pt-3 border-t border-white/10 space-y-2">
-                    <div class="px-2 flex items-center justify-between">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-ymCrimson">
-                            <i class="fa-solid fa-shield-halved mr-1"></i>Admin Boshqaruvi
-                        </span>
-                    </div>
-                    <button onclick="openAdminAddModal()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-ymCrimson to-rose-600 hover:opacity-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Yangi qo'shiq qo'shish</span>
-                    </button>
-                </div>
-
-                <!-- TURKUMLAR -->
-                <div class="pt-3 border-t border-white/10 space-y-2">
-                    <p class="px-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">Turkumlar</p>
-                    <div class="space-y-1">
-                        <button onclick="filterByCategory('Barchasi')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition">🎵 Barcha musiqalar</button>
-                        <button onclick="filterByCategory('Phonk')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center justify-between">
-                            <span>🔥 Phonk & Drift</span>
-                            <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
-                        </button>
-                        <button onclick="filterByCategory('O\'zbekcha')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center justify-between">
-                            <span>🇺🇿 O'zbekcha Xitlar</span>
-                            <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
-                        </button>
-                        <button onclick="filterByCategory('Hip-Hop')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center justify-between">
-                            <span>🎤 Hip-Hop & Rap</span>
-                            <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
-                        </button>
-                        <button onclick="filterByCategory('EDM')" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition flex items-center justify-between">
-                            <span>⚡ EDM & Club</span>
-                            <i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
-                        </button>
-                    </div>
-                </div>
             </div>
+        </div>
+    </header>
 
-            <div class="p-4 border-t border-white/10 space-y-3 bg-black/30 rounded-b-xl">
-                <div class="bg-spCard p-3 rounded-xl border border-white/5 space-y-1.5">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="text-gray-400">Yuklab olish limiti:</span>
-                        <span id="sidebar-dl-limit" class="font-bold text-spGreen">0 / 5</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div id="sidebar-dl-bar" class="h-full bg-spGreen transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                </div>
-                <div id="sidebar-auth-area"></div>
-            </div>
-        </aside>
-
-        <!-- MARKAZIY OYNA -->
-        <main id="main-scroll-area" class="flex-1 bg-spBase/80 backdrop-blur-md rounded-xl border border-white/5 overflow-y-auto relative">
-            <header class="sticky top-0 z-20 glass-overlay px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/5">
-                <div class="flex items-center gap-3 flex-1 min-w-[200px]">
-                    <div class="flex md:hidden items-center gap-2">
-                        <div class="w-8 h-8 rounded-full bg-spGreen flex items-center justify-center">
-                            <i class="fa-solid fa-crown text-black text-xs"></i>
+    <!-- MAIN CONTENT LAYOUT (Left: Catalog & Banners, Right: Sticky Cart on Desktop) -->
+    <main class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-5 sm:pt-7">
+        <div class="flex flex-col lg:flex-row items-start gap-7">
+            
+            <!-- LEFT / MAIN FEED (72% width on desktop) -->
+            <div class="w-full lg:flex-1 min-w-0 space-y-8">
+                
+                <!-- 3. YANDEX EATS STORIES & PROMO BANNERS CAROUSEL -->
+                <section id="promo-section" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+                        <!-- Promo Card 1 -->
+                        <div onclick="scrollToCategory('Kombo')" class="cursor-pointer relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#008A3E] to-[#005C29] p-5 text-white shadow-sm hover:shadow-lg transition-all group">
+                            <div class="relative z-10 max-w-[70%] space-y-1.5">
+                                <span class="inline-block bg-evos-accent text-slate-900 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">1+1 Aksiya</span>
+                                <h3 class="font-display text-lg sm:text-xl font-extrabold leading-tight">Ikki barobar mazali Kombo!</h3>
+                                <p class="text-xs text-white/85">Do'stlar bilan baham ko'ring va 20% tejang</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=300&q=80" alt="Kombo" onerror="this.style.display='none'" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-2xl absolute -right-3 -bottom-3 rotate-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shadow-lg">
                         </div>
-                        <span class="font-black text-base">VIP MUSIC</span>
-                    </div>
-                    <div class="relative flex-1 max-w-md">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                        <input type="text" id="search-input" oninput="renderTracks()" placeholder="Qo'shiq, ijrochi yoki ritm qidiring..." class="w-full pl-10 pr-4 py-2 rounded-full bg-spHover/90 border border-transparent focus:border-white/30 text-sm text-white placeholder-gray-400 focus:outline-none transition">
-                    </div>
-                </div>
 
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <button onclick="toggleImmersiveVibe()" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-2 transition border border-white/10">
-                        <i class="fa-solid fa-expand text-ymCyan"></i>
-                        <span class="hidden sm:inline">Ritm Ekrani</span>
+                        <!-- Promo Card 2 -->
+                        <div onclick="scrollToCategory('Lavash')" class="cursor-pointer relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-800 p-5 text-white shadow-sm hover:shadow-lg transition-all group">
+                            <div class="relative z-10 max-w-[70%] space-y-1.5">
+                                <span class="inline-block bg-white/20 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Yangi ta'm</span>
+                                <h3 class="font-display text-lg sm:text-xl font-extrabold leading-tight">Issiq Tandir Lavash</h3>
+                                <p class="text-xs text-white/85">Shirali mol go'shti va maxsus yashil sous</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=300&q=80" alt="Lavash" onerror="this.style.display='none'" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-2xl absolute -right-3 -bottom-3 -rotate-6 group-hover:scale-110 group-hover:rotate-0 transition-transform duration-300 shadow-lg">
+                        </div>
+
+                        <!-- Promo Card 3 -->
+                        <div onclick="applyQuickPromo('YASHIL')" class="cursor-pointer relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 p-5 text-white shadow-sm hover:shadow-lg transition-all group">
+                            <div class="relative z-10 max-w-[75%] space-y-1.5">
+                                <span class="inline-block bg-evos text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Promokod: YASHIL</span>
+                                <h3 class="font-display text-lg sm:text-xl font-extrabold leading-tight">15 000 so'm chegirma</h3>
+                                <p class="text-xs text-slate-300">Birinchi buyurtma uchun bosing va qo'llang</p>
+                            </div>
+                            <div class="w-20 h-20 rounded-full bg-evos/20 border border-evos/40 flex items-center justify-center absolute -right-2 -bottom-2 group-hover:scale-110 transition-transform">
+                                <i data-lucide="ticket" class="w-9 h-9 text-evos-accent"></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Search Empty State -->
+                <div id="empty-search-state" class="hidden bg-white rounded-3xl p-12 text-center border border-slate-200/70">
+                    <div class="w-16 h-16 rounded-2xl bg-surface text-slate-400 mx-auto flex items-center justify-center mb-4">
+                        <i data-lucide="search-x" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Hech narsa topilmadi</h3>
+                    <p class="text-sm text-slate-500 mt-1">Boshqa so'z bilan qidirib ko'ring yoki menyuni ko'zdan kechiring.</p>
+                    <button onclick="clearSearch()" class="mt-4 bg-evos text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-evos-dark transition-colors">
+                        Barcha taomlarni ko'rsatish
                     </button>
-
-                    <button id="header-admin-btn" onclick="openAdminAddModal()" class="hidden px-3.5 py-2 rounded-full bg-ymCrimson hover:bg-rose-500 text-white text-xs font-bold items-center gap-1.5 shadow-lg transition">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Qo'shiq qo'shish</span>
-                    </button>
-
-                    <button onclick="openPremiumModal()" class="px-4 py-2 rounded-full bg-white text-black hover:scale-105 text-xs font-extrabold transition shadow-md">
-                        Premium
-                    </button>
-
-                    <div id="header-auth-controls" class="flex items-center gap-2"></div>
                 </div>
-            </header>
 
-            <!-- Mobil tezkor menyu -->
-            <div class="flex md:hidden items-center gap-2 px-4 pt-3 overflow-x-auto">
-                <button onclick="switchView('home')" class="px-3 py-1.5 rounded-full bg-spHover text-xs font-bold shrink-0">Bosh sahifa</button>
-                <button onclick="startMeniRitmim()" class="px-3 py-1.5 rounded-full bg-ymCrimson/20 text-ymCrimson text-xs font-bold shrink-0">Meni ritmim</button>
-                <button onclick="switchView('saved')" class="px-3 py-1.5 rounded-full bg-spCard text-xs font-bold shrink-0">Saqlanganlar</button>
-                <button onclick="openPremiumModal()" class="px-3 py-1.5 rounded-full bg-ymGold/20 text-ymGold text-xs font-bold shrink-0">VIP Tariflar</button>
-            </div>
+                <!-- 4. MENU SECTIONS CONTAINER -->
+                <div id="menu-sections-container" class="space-y-10">
+                    <!-- Categories and Product Cards rendered here by JS -->
+                </div>
 
-            <div class="p-4 sm:p-6 space-y-8 pb-28">
-                <!-- MENI RITMIM HERO -->
-                <section class="relative rounded-3xl overflow-hidden border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-black/75 via-spCard/70 to-black/75 backdrop-blur-md">
-                    <div class="space-y-3 max-w-xl text-center md:text-left">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-ymCyan">
-                            <span class="w-2 h-2 rounded-full bg-ymCrimson animate-ping"></span>
-                            <span>VIP MUSIC • JONLI RITM TIZIMI</span>
-                        </div>
-                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">Meni ritmim</h1>
-                        <p class="text-sm sm:text-base text-gray-300">
-                            Sizning kayfiyatingizga mos cheksiz musiqiy oqim va jonli orqa fon animatsiyasi. Tugmani bosing va ritmni his qiling!
-                        </p>
-                        <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
-                            <button onclick="startMeniRitmim()" class="ritm-orb-btn px-7 py-3.5 rounded-full text-white font-extrabold text-sm sm:text-base flex items-center gap-3">
-                                <i id="hero-ritm-icon" class="fa-solid fa-play"></i>
-                                <span id="hero-ritm-text">Meni ritmimni yoqish</span>
-                            </button>
-                            <button onclick="toggleImmersiveVibe()" class="px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/15 transition flex items-center gap-2">
-                                <i class="fa-solid fa-wand-magic-sparkles text-ymCyan"></i>
-                                <span>Jonli fonni kattalashtirish</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="w-full md:w-72 bg-black/55 backdrop-blur-xl rounded-2xl p-4 border border-white/10 space-y-3 shrink-0">
-                        <div class="flex items-center justify-between text-xs text-gray-400">
-                            <span>Hozirgi to'lqin:</span>
-                            <span id="vibe-bpm-badge" class="font-mono text-spGreen font-bold">128 BPM</span>
-                        </div>
+                <!-- Minimalist Footer inside main column -->
+                <footer class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/70 mt-12">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-slate-100">
                         <div class="flex items-center gap-3">
-                            <div id="vibe-mini-cover" class="w-14 h-14 rounded-xl bg-gradient-to-br from-ymCrimson to-purple-800 flex items-center justify-center shrink-0 shadow-lg">
-                                <i class="fa-solid fa-music text-white text-xl"></i>
+                            <div class="w-10 h-10 rounded-2xl bg-evos flex items-center justify-center text-white">
+                                <i data-lucide="leaf" class="w-5 h-5"></i>
                             </div>
-                            <div class="min-w-0 flex-1">
-                                <h3 id="vibe-track-title" class="text-sm font-bold text-white truncate">Tungi Toshkent Ritmi</h3>
-                                <p id="vibe-track-artist" class="text-xs text-gray-400 truncate">VIP Music Studio</p>
+                            <div>
+                                <span class="font-display text-xl font-extrabold text-slate-900">GREEN<span class="text-evos">BITE</span></span>
+                                <p class="text-xs text-slate-500">Halol, mazali va 30 daqiqada eshigingizda</p>
                             </div>
                         </div>
-                        <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] text-gray-400">
-                            <span>Yuklash limiti: <strong id="hero-dl-stat" class="text-white">0/5</strong></span>
-                            <button onclick="openPremiumModal()" class="text-ymGold hover:underline font-bold">Limitni oshirish →</button>
+                        <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+                            <span class="flex items-center gap-1.5 bg-surface px-3 py-2 rounded-xl">
+                                <i data-lucide="phone" class="w-3.5 h-3.5 text-evos"></i> +998 (71) 200-99-88
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-surface px-3 py-2 rounded-xl">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-evos"></i> Har kuni 09:00 – 02:00
+                            </span>
                         </div>
                     </div>
-                </section>
-
-                <!-- TURKUMLAR FILTRI -->
-                <section class="space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <button onclick="filterByCategory('Barchasi')" data-cat="Barchasi" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white text-black transition">Barchasi</button>
-                            <button onclick="filterByCategory('Phonk')" data-cat="Phonk" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-spHover text-white hover:bg-white/20 transition flex items-center gap-1.5">
-                                <span>Phonk</span><i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
-                            </button>
-                            <button onclick="filterByCategory('O\'zbekcha')" data-cat="O'zbekcha" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-spHover text-white hover:bg-white/20 transition flex items-center gap-1.5">
-                                <span>O'zbekcha</span><i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
-                            </button>
-                            <button onclick="filterByCategory('Hip-Hop')" data-cat="Hip-Hop" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-spHover text-white hover:bg-white/20 transition flex items-center gap-1.5">
-                                <span>Hip-Hop</span><i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
-                            </button>
-                            <button onclick="filterByCategory('EDM')" data-cat="EDM" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-spHover text-white hover:bg-white/20 transition flex items-center gap-1.5">
-                                <span>EDM</span><i class="fa-solid fa-lock text-[10px] text-ymGold cat-lock-badge"></i>
-                            </button>
-                        </div>
-
-                        <div id="admin-role-indicator" class="text-xs text-gray-400"></div>
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+                        <p>© 2026 GREEN BITE. Barcha huquqlar himoyalangan.</p>
+                        <p>Samarqand sh., Registon ko'chasi, 14-uy</p>
                     </div>
-
-                    <div class="flex items-center justify-between pt-2">
-                        <h2 id="section-heading" class="text-xl sm:text-2xl font-extrabold text-white">Mashhur qo'shiqlar va ritmlar</h2>
-                        <span id="tracks-count-label" class="text-xs text-gray-400 font-semibold">0 ta qo'shiq</span>
-                    </div>
-
-                    <div id="tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-
-                    <div id="empty-state" class="hidden rounded-2xl bg-spCard/80 p-10 text-center space-y-3 border border-white/5">
-                        <i class="fa-solid fa-compact-disc text-4xl text-gray-500"></i>
-                        <h3 class="text-lg font-bold text-white">Qo'shiqlar topilmadi</h3>
-                        <p class="text-sm text-gray-400">Qidiruv so'zini o'zgartiring yoki "Barchasi" turkumini tanlang.</p>
-                    </div>
-                </section>
-
-                <!-- VIP TARIFLAR -->
-                <section class="pt-4 space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                        <div>
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-ymGold">🔥 CHEGIRMADAGI TARIFLAR</span>
-                            <h2 class="text-2xl font-black text-white mt-0.5">VIP MUSIC Premium obunalari</h2>
-                        </div>
-                        <p class="text-xs text-gray-400">5 tadan ko'p qo'shiq yuklab olish va jonli to'lqin uchun tarif tanlang</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        <div class="rounded-2xl bg-spCard/90 border border-white/10 hover:border-spGreen/60 p-6 flex flex-col justify-between transition">
-                            <div class="space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <span class="px-3 py-1 rounded-full bg-spGreen/15 text-spGreen text-xs font-extrabold">1 • PRO</span>
-                                    <span class="text-xs line-through text-gray-500">20.000 so'm</span>
-                                </div>
-                                <div>
-                                    <div class="text-3xl font-black text-white">10.000 <span class="text-sm font-semibold text-gray-400">so'm / oy</span></div>
-                                    <p class="text-xs text-spGreen font-semibold mt-1">Chegirmadagi narx</p>
-                                </div>
-                                <ul class="space-y-2.5 text-sm text-gray-300 pt-3 border-t border-white/10">
-                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-spGreen"></i>Kuniga <strong>10 ta qo'shiq</strong> yuklab olish</li>
-                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-spGreen"></i><strong>Ritm:</strong> jonli to'lqin bilan eshitish</li>
-                                </ul>
-                            </div>
-                            <button onclick="activatePlan('pro')" id="card-btn-pro" class="mt-6 w-full py-3 rounded-full bg-spGreen hover:bg-spGreenHover text-black font-extrabold text-sm transition">PRO ni faollashtirish</button>
-                        </div>
-
-                        <div class="rounded-2xl bg-spCard/95 border-2 border-ymCrimson p-6 flex flex-col justify-between relative shadow-2xl">
-                            <span class="absolute -top-3 right-5 bg-ymCrimson text-white text-[10px] font-black uppercase px-3 py-1 rounded-full">ENG OMMABOP</span>
-                            <div class="space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <span class="px-3 py-1 rounded-full bg-ymCrimson/20 text-ymCrimson text-xs font-extrabold">2 • PREMIUM+</span>
-                                    <span class="text-xs line-through text-gray-500">35.000 so'm</span>
-                                </div>
-                                <div>
-                                    <div class="text-3xl font-black text-white">17.000 <span class="text-sm font-semibold text-gray-400">so'm / oy</span></div>
-                                    <p class="text-xs text-ymCrimson font-semibold mt-1">Chegirmadagi narx</p>
-                                </div>
-                                <ul class="space-y-2.5 text-sm text-gray-300 pt-3 border-t border-white/10">
-                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCrimson"></i>Kuniga <strong>30 ta qo'shiq</strong> yuklab olish</li>
-                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCrimson"></i><strong>To'lqin</strong> bilan jonli eshitish</li>
-                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCrimson"></i><strong>Turkumlar va fayllar</strong> bilan</li>
-                                </ul>
-                            </div>
-                            <button onclick="activatePlan('premium_plus')" id="card-btn-premium_plus" class="mt-6 w-full py-3 rounded-full bg-ymCrimson hover:bg-rose-500 text-white font-extrabold text-sm transition">PREMIUM+ ni faollashtirish</button>
-                        </div>
-
-                        <div class="rounded-2xl bg-spCard/90 border border-ymCyan/40 hover:border-ymCyan p-6 flex flex-col justify-between relative transition">
-                            <span class="absolute -top-3 right-5 bg-ymCyan text-black text-[10px] font-black uppercase px-3 py-1 rounded-full">2 OYGA VIP</span>
-                            <div class="space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <span class="px-3 py-1 rounded-full bg-ymCyan/15 text-ymCyan text-xs font-extrabold">3 • SUPER MAX</span>
-                                    <span class="text-xs line-through text-gray-500">70.000 so'm</span>
-                                </div>
-                                <div>
-                                    <div class="text-3xl font-black text-white">33.000 <span class="text-sm font-semibold text-ymCyan">so'm / 2 oyga</span></div>
-                                    <p class="text-xs text-ymGold font-semibold mt-1">2 oylik cheksiz VIP obuna</p>
-                                </div>
-                                <ul class="space-y-2.5 text-sm text-gray-300 pt-3 border-t border-white/10">
-                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCyan"></i><strong>Cheksiz qo'shiq</strong> yuklab olish</li>
-                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCyan"></i><strong>2 oyga</strong> to'liq VIP imkoniyatlar</li>
-                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-ymCyan"></i>Barcha turkumlar va jonli to'lqin</li>
-                                </ul>
-                            </div>
-                            <button onclick="activatePlan('super_max')" id="card-btn-super_max" class="mt-6 w-full py-3 rounded-full bg-ymCyan hover:bg-teal-300 text-black font-extrabold text-sm transition">SUPER MAX (2 oyga) yoqish</button>
-                        </div>
-                    </div>
-                </section>
+                </footer>
             </div>
-        </main>
+
+            <!-- 5. DESKTOP STICKY CART SIDEBAR (Yandex Eats Style) -->
+            <aside class="hidden lg:flex flex-col w-[370px] xl:w-[390px] shrink-0 sticky top-[140px] bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden max-h-[calc(100vh-160px)]">
+                <!-- Sidebar Cart Content populated dynamically -->
+                <div id="desktop-cart-container" class="flex flex-col h-full max-h-[calc(100vh-160px)]"></div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- MOBILE BOTTOM FLOATING CART BAR (Yandex Eats Mobile Style) -->
+    <div id="mobile-floating-bar" class="lg:hidden fixed bottom-4 left-4 right-4 z-30 hidden">
+        <button onclick="openMobileCart()" class="w-full bg-evos hover:bg-evos-dark text-white px-5 py-3.5 rounded-2xl shadow-xl shadow-evos/30 flex items-center justify-between transition-transform active:scale-[0.99]">
+            <div class="flex items-center gap-2.5">
+                <span id="float-cart-count" class="bg-white/20 text-white text-xs font-extrabold px-2.5 py-1 rounded-xl">0</span>
+                <span class="text-sm font-bold">Savatchani ko'rish</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs text-white/80">25–35 daq</span>
+                <span id="float-cart-total" class="text-base font-extrabold">0 so'm</span>
+            </div>
+        </button>
     </div>
 
-    <!-- TO'LIQ EKRANLI RITM OVERLAY -->
-    <div id="immersive-vibe-overlay" class="fixed inset-0 z-30 hidden flex-col justify-between p-6 sm:p-10 pointer-events-auto bg-black/35 backdrop-blur-[2px]">
-        <div class="flex items-center justify-between">
-            <span class="px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 text-xs font-extrabold text-ymCyan flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-ymCrimson animate-ping"></span>
-                VIP MUSIC • MENI RITMIM JONLI ANIMATSIYASI
-            </span>
-            <button onclick="toggleImmersiveVibe()" class="px-4 py-2 rounded-full bg-black/70 hover:bg-black text-white text-xs font-bold border border-white/20 flex items-center gap-2 transition">
-                <i class="fa-solid fa-compress"></i>
-                <span>Oddiy ko'rinish</span>
-            </button>
-        </div>
-
-        <div class="my-auto text-center space-y-4 max-w-lg mx-auto">
-            <div id="immersive-cover" class="w-40 h-40 sm:w-52 sm:h-52 mx-auto rounded-3xl bg-gradient-to-br from-ymCrimson via-purple-700 to-ymCyan flex items-center justify-center shadow-2xl border border-white/20">
-                <i class="fa-solid fa-wave-square text-5xl text-white"></i>
-            </div>
-            <div>
-                <span id="immersive-cat" class="text-xs font-bold uppercase tracking-widest text-ymCyan">PHONK</span>
-                <h2 id="immersive-title" class="text-2xl sm:text-4xl font-black text-white mt-1">Tungi Toshkent Ritmi</h2>
-                <p id="immersive-artist" class="text-sm sm:text-base text-gray-300 mt-1">VIP Music Studio</p>
-            </div>
-        </div>
-        <div class="h-20"></div>
+    <!-- MOBILE / TABLET SLIDE-OVER CART DRAWER -->
+    <div id="mobile-cart-overlay" onclick="closeMobileCart()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <div id="mobile-cart-drawer" class="fixed inset-x-0 bottom-0 sm:inset-y-0 sm:right-0 sm:left-auto w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-none z-50 transform translate-y-full sm:translate-y-0 sm:translate-x-full transition-transform duration-300 flex flex-col max-h-[90vh] sm:max-h-full shadow-2xl">
+        <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto mt-3 sm:hidden"></div>
+        <div id="mobile-cart-container" class="flex flex-col flex-1 overflow-hidden"></div>
     </div>
 
-    <!-- PASTKI PLEYER -->
-    <footer class="relative z-40 bg-spBlack/95 border-t border-white/10 px-4 py-3 flex items-center justify-between gap-4 shrink-0">
-        <div class="flex items-center gap-3 w-1/3 min-w-0">
-            <div id="player-cover" class="w-12 h-12 rounded-lg bg-gradient-to-br from-ymCrimson to-purple-800 flex items-center justify-center shrink-0 shadow-md">
-                <i class="fa-solid fa-music text-white"></i>
-            </div>
-            <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                    <h4 id="player-title" class="text-sm font-bold text-white truncate">Tungi Toshkent Ritmi</h4>
-                    <div id="player-eq" class="hidden items-end gap-0.5 h-3.5 shrink-0">
-                        <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                    </div>
-                </div>
-                <p id="player-artist" class="text-xs text-gray-400 truncate">VIP Music Studio</p>
-            </div>
-            <button onclick="toggleSaveCurrent()" id="player-like-btn" class="p-2 text-gray-400 hover:text-spGreen transition">
-                <i class="fa-regular fa-heart text-base"></i>
-            </button>
-        </div>
-
-        <div class="flex flex-col items-center w-1/3 max-w-xl gap-1.5">
-            <div class="flex items-center gap-5">
-                <button onclick="prevTrack()" class="text-gray-400 hover:text-white transition"><i class="fa-solid fa-backward-step text-base"></i></button>
-                <button onclick="togglePlay()" class="w-9 h-9 rounded-full bg-white hover:scale-105 text-black flex items-center justify-center transition shadow">
-                    <i id="player-play-icon" class="fa-solid fa-play text-sm ml-0.5"></i>
+    <!-- 6. PRODUCT CUSTOMIZATION MODAL (Yandex Eats Dish Details & Add-ons) -->
+    <div id="product-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-modal flex flex-col max-h-[90vh]">
+            <div class="relative h-56 sm:h-64 bg-surface shrink-0">
+                <img id="modal-dish-img" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="closeProductModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md transition-transform hover:scale-105">
+                    <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
-                <button onclick="nextTrack()" class="text-gray-400 hover:text-white transition"><i class="fa-solid fa-forward-step text-base"></i></button>
+                <span id="modal-dish-badge" class="hidden absolute top-4 left-4 bg-evos text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-sm"></span>
             </div>
-            <div class="w-full flex items-center gap-2 text-[11px] font-mono text-gray-400">
-                <span id="time-current">0:00</span>
-                <input type="range" id="seek-slider" min="0" max="100" value="0" oninput="seekTrack(this.value)" class="flex-1 cursor-pointer">
-                <span id="time-total">2:25</span>
-            </div>
-        </div>
 
-        <div class="flex items-center justify-end gap-3 w-1/3">
-            <button onclick="downloadCurrentTrack()" class="px-3 py-1.5 rounded-full bg-spCard hover:bg-spHover border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-download text-spGreen"></i>
-                <span class="hidden lg:inline">Yuklab olish</span>
-            </button>
-            <div class="hidden sm:flex items-center gap-2">
-                <i class="fa-solid fa-volume-high text-gray-400 text-xs"></i>
-                <input type="range" id="volume-slider" min="0" max="100" value="80" oninput="changeVolume(this.value)" class="w-20 cursor-pointer">
-            </div>
-        </div>
-    </footer>
+            <div class="p-6 overflow-y-auto space-y-5">
+                <div>
+                    <div class="flex items-start justify-between gap-3">
+                        <h3 id="modal-dish-name" class="font-display text-2xl font-extrabold text-slate-900"></h3>
+                        <span id="modal-dish-weight" class="text-xs font-bold text-slate-500 bg-surface px-2.5 py-1 rounded-lg shrink-0"></span>
+                    </div>
+                    <p id="modal-dish-desc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+                </div>
 
-    <!-- MODAL 1: AUTH -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-        <div class="bg-spCard rounded-3xl max-w-md w-full p-6 sm:p-7 border border-white/15 space-y-5 relative shadow-2xl">
-            <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="text-center space-y-1">
-                <div class="w-12 h-12 rounded-full bg-spGreen mx-auto flex items-center justify-center text-black text-xl mb-2">
-                    <i class="fa-solid fa-crown"></i>
+                <!-- Add-ons Section -->
+                <div id="modal-addons-wrapper" class="space-y-2.5 pt-2 border-t border-slate-100">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Qo'shimcha masalliqlar</h4>
+                    <div id="modal-addons-list" class="space-y-2">
+                        <!-- Rendered via JS -->
+                    </div>
                 </div>
-                <h3 id="auth-modal-title" class="text-2xl font-black text-white">VIP MUSIC ga kirish</h3>
-                <p class="text-xs text-gray-400">Shaxsiy pleylist va tariflaringizni saqlash uchun hisobingizga kiring</p>
             </div>
-            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/50 border border-white/10">
-                <button onclick="switchAuthTab('login')" id="auth-tab-login" class="py-2 rounded-lg text-xs font-extrabold bg-spHover text-white transition">Kirish (Login)</button>
-                <button onclick="switchAuthTab('register')" id="auth-tab-register" class="py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition">Ro'yxatdan o'tish</button>
+
+            <!-- Modal Footer Action -->
+            <div class="p-5 bg-surface border-t border-slate-200/70 flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center bg-white rounded-2xl border border-slate-200 p-1">
+                    <button onclick="changeModalQty(-1)" class="w-10 h-10 rounded-xl hover:bg-surface flex items-center justify-center font-bold text-slate-700 text-lg">−</button>
+                    <span id="modal-qty" class="w-9 text-center font-extrabold text-base">1</span>
+                    <button onclick="changeModalQty(1)" class="w-10 h-10 rounded-xl hover:bg-surface flex items-center justify-center font-bold text-evos text-lg">+</button>
+                </div>
+
+                <button onclick="confirmModalAdd()" class="flex-1 bg-evos hover:bg-evos-dark text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg shadow-evos/20 flex items-center justify-between transition-all active:scale-95">
+                    <span>Qo'shish</span>
+                    <span id="modal-total-price">0 so'm</span>
+                </button>
             </div>
-            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-xs font-bold text-gray-300 mb-1">Login</label>
-                    <input type="text" id="login-username" required placeholder="Loginingizni kiriting" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-gray-300 mb-1">Parol</label>
-                    <input type="password" id="login-password" required placeholder="Parolingizni kiriting" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-full bg-spGreen hover:bg-spGreenHover text-black font-extrabold text-sm transition shadow-lg">Tizimga kirish</button>
-            </form>
-            <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
-                <div>
-                    <label class="block text-xs font-bold text-gray-300 mb-1">Ismingiz</label>
-                    <input type="text" id="reg-name" required placeholder="Masalan: Sardor" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-gray-300 mb-1">Yangi Login</label>
-                    <input type="text" id="reg-username" required placeholder="Masalan: sardor_vip" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-gray-300 mb-1">Parol yarating</label>
-                    <input type="password" id="reg-password" required placeholder="Kamida 4 ta belgi" minlength="4" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-spGreen">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-full bg-spGreen hover:bg-spGreenHover text-black font-extrabold text-sm transition shadow-lg">Ro'yxatdan o'tish</button>
-            </form>
         </div>
     </div>
 
-    <!-- MODAL 2: ADMIN QO'SHIQ QO'SHISH -->
-    <div id="admin-add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-        <div class="bg-spCard rounded-3xl max-w-md w-full p-6 border border-ymCrimson/40 space-y-5 relative shadow-2xl">
+    <!-- 7. ADDRESS SELECTION MODAL -->
+    <div id="address-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl animate-modal">
             <div class="flex items-center justify-between">
-                <h3 class="text-lg font-black text-white flex items-center gap-2">
-                    <i class="fa-solid fa-shield-halved text-ymCrimson"></i>
-                    <span>Admin: Yangi qo'shiq yuklash</span>
-                </h3>
-                <button onclick="closeAdminAddModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300">
-                    <i class="fa-solid fa-xmark"></i>
+                <h3 class="font-display text-xl font-extrabold text-slate-900">Yetkazib berish manzili</h3>
+                <button onclick="closeAddressModal()" class="p-2 rounded-xl bg-surface hover:bg-slate-200 text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <form onsubmit="handleAdminAddSong(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-gray-300 mb-1">Qo'shiq nomi *</label>
-                    <input type="text" id="admin-song-title" required placeholder="Masalan: Toshkent Kechalari" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-ymCrimson">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-gray-300 mb-1">Ijrochi nomi *</label>
-                    <input type="text" id="admin-song-artist" required placeholder="Masalan: DJ Shoxrux" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-ymCrimson">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 mb-1">Turkum</label>
-                        <select id="admin-song-category" class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-ymCrimson">
-                            <option value="O'zbekcha">O'zbekcha</option>
-                            <option value="Phonk">Phonk</option>
-                            <option value="Hip-Hop">Hip-Hop</option>
-                            <option value="EDM">EDM</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 mb-1">Ritm tezligi (BPM)</label>
-                        <input type="number" id="admin-song-bpm" value="128" min="70" max="180" class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-ymCrimson">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-gray-300 mb-1">MP3 / WAV fayl tanlang *</label>
-                    <div class="border-2 border-dashed border-white/15 rounded-xl p-3.5 text-center hover:border-ymCrimson transition cursor-pointer relative">
-                        <input type="file" id="admin-song-file" accept="audio/*" required onchange="updateAdminFileLabel(this)" class="absolute inset-0 opacity-0 cursor-pointer">
-                        <i class="fa-solid fa-file-audio text-xl text-ymCrimson mb-1"></i>
-                        <p id="admin-file-label" class="text-xs text-gray-300">Audio fayl yuklash uchun bosing</p>
-                    </div>
-                </div>
-                <button type="submit" id="admin-submit-btn" class="w-full py-3 rounded-full bg-ymCrimson hover:bg-rose-500 text-white font-extrabold text-sm shadow-lg transition">
-                    <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Saytga qo'shiq qo'shish
-                </button>
-            </form>
-        </div>
-    </div>
 
-    <!-- MODAL 3: PREMIUM TARIFLAR -->
-    <div id="premium-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
-        <div class="bg-spCard rounded-3xl max-w-4xl w-full p-6 sm:p-8 border border-white/15 space-y-6 relative my-auto shadow-2xl">
-            <button onclick="closePremiumModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300">
-                <i class="fa-solid fa-xmark"></i>
+            <div class="space-y-2">
+                <label class="text-xs font-bold text-slate-500">Shahar va ko'chani kiriting yoki tanlang:</label>
+                <input type="text" id="address-input" value="Samarqand, Registon ko'chasi" class="w-full px-4 py-3 rounded-2xl bg-surface border border-slate-200 focus:bg-white focus:border-evos outline-none text-sm font-semibold">
+            </div>
+
+            <div class="space-y-1.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tezkor manzillar</p>
+                <button onclick="selectPresetAddress('Samarqand, Registon ko\'chasi')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-evos-light text-sm font-semibold text-slate-700 hover:text-evos flex items-center gap-2.5 transition-colors">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-evos"></i> Samarqand, Registon ko'chasi
+                </button>
+                <button onclick="selectPresetAddress('Samarqand, Amir Temur ko\'chasi, 42')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-evos-light text-sm font-semibold text-slate-700 hover:text-evos flex items-center gap-2.5 transition-colors">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-evos"></i> Samarqand, Amir Temur ko'chasi, 42
+                </button>
+                <button onclick="selectPresetAddress('Samarqand, Universitet xiyoboni, 15')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-evos-light text-sm font-semibold text-slate-700 hover:text-evos flex items-center gap-2.5 transition-colors">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-evos"></i> Samarqand, Universitet xiyoboni, 15
+                </button>
+            </div>
+
+            <button onclick="saveAddress()" class="w-full bg-evos hover:bg-evos-dark text-white font-extrabold py-3.5 rounded-2xl shadow-md transition-colors">
+                Manzilni tasdiqlash
             </button>
-            <div class="text-center space-y-2 max-w-xl mx-auto">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-ymGold/20 text-ymGold text-xs font-extrabold uppercase">⚡ VIP MUSIC • CHEGIRMADAGI TARIFLAR</span>
-                <h3 class="text-2xl sm:text-3xl font-black text-white">VIP Tarifni tanlang</h3>
-                <p class="text-sm text-gray-300">Ko'proq qo'shiq yuklab olish, jonli to'lqin bilan eshitish va turkumlarni ochish uchun tarif tanlang:</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="rounded-2xl bg-black/50 border border-white/10 p-5 flex flex-col justify-between space-y-4">
-                    <div>
-                        <div class="flex justify-between items-center"><span class="text-xs font-black text-spGreen">1. PRO</span><span class="text-xs line-through text-gray-500">20.000</span></div>
-                        <div class="text-2xl font-black text-white mt-1">10.000 <span class="text-xs font-normal text-gray-400">so'm</span></div>
-                        <ul class="mt-3 space-y-2 text-xs text-gray-300">
-                            <li>✅ Kuniga <strong>10 ta qo'shiq</strong> yuklash</li>
-                            <li>✅ <strong>Ritm:</strong> to'lqin bilan eshitish</li>
-                        </ul>
-                    </div>
-                    <button onclick="activatePlan('pro', true)" class="w-full py-2.5 rounded-full bg-spGreen text-black font-extrabold text-xs hover:bg-spGreenHover transition">PRO ni yoqish</button>
-                </div>
-                <div class="rounded-2xl bg-black/60 border-2 border-ymCrimson p-5 flex flex-col justify-between space-y-4 relative">
-                    <span class="absolute -top-2.5 right-3 bg-ymCrimson text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">TAVSIYA</span>
-                    <div>
-                        <div class="flex justify-between items-center"><span class="text-xs font-black text-ymCrimson">2. PREMIUM+</span><span class="text-xs line-through text-gray-500">35.000</span></div>
-                        <div class="text-2xl font-black text-white mt-1">17.000 <span class="text-xs font-normal text-gray-400">so'm</span></div>
-                        <ul class="mt-3 space-y-2 text-xs text-gray-300">
-                            <li>✅ Kuniga <strong>30 ta qo'shiq</strong> yuklash</li>
-                            <li>✅ <strong>To'lqin</strong> bilan eshitish</li>
-                            <li>✅ <strong>Turkumlar va fayllar</strong> bilan</li>
-                        </ul>
-                    </div>
-                    <button onclick="activatePlan('premium_plus', true)" class="w-full py-2.5 rounded-full bg-ymCrimson text-white font-extrabold text-xs hover:bg-rose-500 transition">PREMIUM+ ni yoqish</button>
-                </div>
-                <div class="rounded-2xl bg-black/50 border border-ymCyan/40 p-5 flex flex-col justify-between space-y-4">
-                    <div>
-                        <div class="flex justify-between items-center"><span class="text-xs font-black text-ymCyan">3. SUPER MAX</span><span class="text-xs line-through text-gray-500">70.000</span></div>
-                        <div class="text-2xl font-black text-white mt-1">33.000 <span class="text-xs font-normal text-ymCyan">so'm / 2 oy</span></div>
-                        <ul class="mt-3 space-y-2 text-xs text-gray-300">
-                            <li>✅ <strong>Cheksiz qo'shiq</strong> yuklash</li>
-                            <li>✅ <strong>2 oyga</strong> to'liq VIP obuna</li>
-                            <li>✅ Barcha turkumlar va jonli to'lqin</li>
-                        </ul>
-                    </div>
-                    <button onclick="activatePlan('super_max', true)" class="w-full py-2.5 rounded-full bg-ymCyan text-black font-extrabold text-xs hover:bg-teal-300 transition">SUPER MAX ni yoqish</button>
-                </div>
-            </div>
         </div>
     </div>
 
+    <!-- 8. LIVE ORDER STATUS MODAL (Yandex Eats Courier Tracker) -->
+    <div id="order-status-modal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-6 shadow-2xl animate-modal">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-evos">Buyurtma #GB-4092</span>
+                    <h3 class="font-display text-2xl font-extrabold text-slate-900 mt-0.5">Taom tayyorlanmoqda!</h3>
+                </div>
+                <div class="relative w-12 h-12 rounded-full bg-evos-light text-evos flex items-center justify-center pulse-ring">
+                    <i data-lucide="bike" class="w-6 h-6 relative z-10"></i>
+                </div>
+            </div>
+
+            <!-- Stepper Progress -->
+            <div class="bg-surface p-4 rounded-2xl space-y-3">
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-evos">Taxminiy yetkazish vaqti</span>
+                    <span class="bg-evos text-white px-2.5 py-1 rounded-lg">25–30 daqiqa</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div class="space-y-1.5">
+                        <div class="h-1.5 rounded-full bg-evos"></div>
+                        <span class="block text-[11px] font-bold text-slate-800">Qabul qilindi</span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="h-1.5 rounded-full bg-evos animate-pulse"></div>
+                        <span class="block text-[11px] font-bold text-evos">Oshxonada</span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="h-1.5 rounded-full bg-slate-300"></div>
+                        <span class="block text-[11px] font-semibold text-slate-400">Yo'lda</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="order-receipt-summary" class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-4">
+                <!-- Populated on checkout -->
+            </div>
+
+            <button onclick="closeOrderStatusModal()" class="w-full bg-slate-900 hover:bg-evos text-white font-bold py-3.5 rounded-2xl transition-colors">
+                Tushunarli, rahmat!
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST MESSAGE -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-4 pointer-events-none transition-all duration-300">
+        <div class="bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+            <span class="w-5 h-5 rounded-full bg-evos text-white flex items-center justify-center">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            </span>
+            <span id="toast-text">Savatga qo'shildi</span>
+        </div>
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT -->
     <script>
-        // =====================================================================
-        // SUPABASE SOZLAMALARI (SHU 2 TA QATORGA O'Z KALITLARINGIZNI QO'YING)
-        // =====================================================================
-        const SUPABASE_URL = 'https://SIZNING_PROJECT_ID.supabase.co';
-        const SUPABASE_KEY = 'SIZNING_ANON_PUBLIC_KEY';
-        const isSupabaseConfigured = !SUPABASE_URL.includes('SIZNING_PROJECT_ID');
-        const db = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-
-        const ADMIN_ACCOUNT = {
-            username: 'admin',
-            passwords: ['amirxon 201101', 'amirxon201101'],
-            name: 'VIP Admin',
-            role: 'admin'
-        };
-
-        const GRADIENTS = [
-            'from-ymCrimson via-rose-700 to-purple-900',
-            'from-spGreen via-emerald-700 to-teal-950',
-            'from-purple-600 via-indigo-800 to-slate-950',
-            'from-amber-500 via-orange-700 to-red-950',
-            'from-ymCyan via-cyan-800 to-blue-950'
+        // Categories matching EVOS & Yandex Eats
+        const CATEGORIES = [
+            { id: "Yangi", label: "🔥 Yangi" },
+            { id: "Lavash", label: "🌯 Lavash" },
+            { id: "Burger", label: "🍔 Burger" },
+            { id: "Shaurma", label: "🥙 Shaurma" },
+            { id: "Pitsa", label: "🍕 Pitsa" },
+            { id: "Kombo", label: "🎁 Kombo" },
+            { id: "Sneklar", label: "🍟 Sneklar" },
+            { id: "Ichimliklar", label: "🥤 Ichimliklar" },
+            { id: "Souslar", label: "🥫 Souslar" }
         ];
 
-        const INITIAL_TRACKS = [
-            { id: 'track-1', title: 'Tungi Toshkent Ritmi', artist: 'VIP Music Studio', category: 'Phonk', duration: 145, bpm: 128, baseFreq: 55, gradient: GRADIENTS[0] },
-            { id: 'track-2', title: 'Samarqand Nuri (Remix)', artist: 'DJ Bekzod', category: "O'zbekcha", duration: 184, bpm: 118, baseFreq: 65.41, gradient: GRADIENTS[1] },
-            { id: 'track-3', title: 'Neon Drift 2026', artist: 'CyberUzbek', category: 'Phonk', duration: 162, bpm: 140, baseFreq: 49, gradient: GRADIENTS[2] },
-            { id: 'track-4', title: "Ko'cha Sadosi (Bass)", artist: 'Shoxrux Beat', category: 'Hip-Hop', duration: 158, bpm: 96, baseFreq: 43.65, gradient: GRADIENTS[3] },
-            { id: 'track-5', title: 'Club Energy (VIP)', artist: 'Shadow Ritm', category: 'EDM', duration: 150, bpm: 132, baseFreq: 41.20, gradient: GRADIENTS[4] }
+        // Available Add-ons for Dishes
+        const ADDONS = [
+            { id: "cheese", name: "Chedder pishloq qo'shish", price: 5000 },
+            { id: "jalapeno", name: "Achchiq Halapeno qalampiri", price: 3000 },
+            { id: "green_sauce", name: "Maxsus Yashil sous", price: 3000 }
         ];
 
-        const PLANS = {
-            free: { name: 'BEPUL', limit: 5, hasCategories: false, badge: 'bg-white/10 text-gray-300' },
-            pro: { name: 'PRO', limit: 10, hasCategories: false, badge: 'bg-spGreen/20 text-spGreen' },
-            premium_plus: { name: 'PREMIUM+', limit: 30, hasCategories: true, badge: 'bg-ymCrimson/20 text-ymCrimson' },
-            super_max: { name: 'SUPER MAX (2 OY)', limit: Infinity, hasCategories: true, badge: 'bg-ymCyan/20 text-ymCyan' }
+        // Rich Food Catalog with Accurate Unsplash Photography
+        const DISHES = [
+            // YANGI
+            {
+                id: "y1",
+                category: "Yangi",
+                name: "Green Tandir Lavash",
+                weight: "360 g",
+                price: 34000,
+                badge: "Yangi",
+                customizable: true,
+                desc: "Tandirda qizartirilgan yupqa lavash, shirali mol go'shti, yangi ko'katlar va firma yashil sousi.",
+                img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "y2",
+                category: "Yangi",
+                name: "Avocado Smash Burger",
+                weight: "310 g",
+                price: 39000,
+                badge: "Xit",
+                customizable: true,
+                desc: "Ikki qavat mol go'shti, pishgan avokado qaylasi, chedder pishlog'i va yumshoq bulochka.",
+                img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+            },
+            // LAVASH
+            {
+                id: "l1",
+                category: "Lavash",
+                name: "Mol go'shtli Klassik Lavash",
+                weight: "340 g",
+                price: 31000,
+                badge: "Top",
+                customizable: true,
+                desc: "An'anaviy retsept bo'yicha tayyorlangan mol go'shtli lavash, qarsildoq chipslar va pomidor.",
+                img: "https://images.unsplash.com/photo-1644704170910-a0cdf183649b?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "l2",
+                category: "Lavash",
+                name: "Pishloqli Tovuq Lavash",
+                weight: "350 g",
+                price: 29000,
+                badge: "",
+                customizable: true,
+                desc: "Mayin tovuq filesi, eritilgan chedder pishlog'i, yangi bodring va sarimsoqli sous.",
+                img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80"
+            },
+            // BURGER
+            {
+                id: "b1",
+                category: "Burger",
+                name: "EVOS Green Double Burger",
+                weight: "330 g",
+                price: 38000,
+                badge: "Xit",
+                customizable: true,
+                desc: "100% halol mol go'shtidan ikkita kotlet, ikki hissa pishloq, aysberg salati va maxsus sous.",
+                img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "b2",
+                category: "Burger",
+                name: "Crispy Chicken Burger",
+                weight: "260 g",
+                price: 27000,
+                badge: "",
+                customizable: true,
+                desc: "Qarsildoq panirovkadagi tovuq ko'kragi, pomidor bo'lagi va mayin qaymoqli sous.",
+                img: "https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=700&q=80"
+            },
+            // SHAURMA
+            {
+                id: "s1",
+                category: "Shaurma",
+                name: "Qarsildoq Nonli Shaurma",
+                weight: "370 g",
+                price: 30000,
+                badge: "",
+                customizable: true,
+                desc: "Issiq va yumshoq non ichida qovurilgan mol go'shti, tuzlangan bodring va maxsus tomat sousi.",
+                img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "s2",
+                category: "Shaurma",
+                name: "Donar Box (Tarelka)",
+                weight: "420 g",
+                price: 36000,
+                badge: "To'yimli",
+                customizable: true,
+                desc: "Mol go'shti bo'laklari, kartoshka fri, yangi sabzavotli salat va ikki xil sous.",
+                img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80"
+            },
+            // PITSA
+            {
+                id: "p1",
+                category: "Pitsa",
+                name: "Green Pesto & Tovuq Pitsa",
+                weight: "580 g • 32 sm",
+                price: 68000,
+                badge: "Yangi",
+                customizable: true,
+                desc: "Rayhonli yashil pesto sousi, cho'ziluvchan motsarella, dudlangan tovuq va cherri pomidorlari.",
+                img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "p2",
+                category: "Pitsa",
+                name: "Pepperoni Klassik",
+                weight: "550 g • 32 sm",
+                price: 64000,
+                badge: "",
+                customizable: true,
+                desc: "Halol mol go'shtli pepperoni kolbasasi, ko'p motsarella pishlog'i va italyan tomat sousi.",
+                img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80"
+            },
+            // KOMBO
+            {
+                id: "k1",
+                category: "Kombo",
+                name: "1+1 Do'stlar Kombosi",
+                weight: "850 g",
+                price: 69000,
+                badge: "-20%",
+                customizable: false,
+                desc: "2 ta Klassik Lavash, 2 ta o'rta Kartoshka fri va 2 ta salqin ichimlik birgalikda arzonroq!",
+                img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "k2",
+                category: "Kombo",
+                name: "Burger & Fri Set",
+                weight: "520 g",
+                price: 46000,
+                badge: "Foydali",
+                customizable: false,
+                desc: "1 ta Double Burger, 1 ta qarsildoq Kartoshka fri va 0.5L Coca-Cola.",
+                img: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=700&q=80"
+            },
+            // SNEKLAR
+            {
+                id: "sn1",
+                category: "Sneklar",
+                name: "Kartoshka Fri (Katta)",
+                weight: "180 g",
+                price: 16000,
+                badge: "",
+                customizable: false,
+                desc: "Oltin rangda qovurilgan tabiiy kartoshka bo'laklari.",
+                img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "sn2",
+                category: "Sneklar",
+                name: "Tovuq Naggetslari (9 dona)",
+                weight: "210 g",
+                price: 22000,
+                badge: "",
+                customizable: false,
+                desc: "Yumshoq tovuq filesidan tayyorlangan qarsildoq naggetslar.",
+                img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80"
+            },
+            // ICHIMLIKLAR
+            {
+                id: "d1",
+                category: "Ichimliklar",
+                name: "Yashil Olma & Yalpiz Moxito",
+                weight: "400 ml",
+                price: 15000,
+                badge: "Salqin",
+                customizable: false,
+                desc: "Yangi yalpiz barglari, laym bo'laklari va yashil olma ta'mli tetiklantiruvchi ichimlik.",
+                img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "d2",
+                category: "Ichimliklar",
+                name: "Coca-Cola (0.5 L)",
+                weight: "500 ml",
+                price: 10000,
+                badge: "",
+                customizable: false,
+                desc: "Muzdek gazlangan ichimlik.",
+                img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=700&q=80"
+            },
+            // SOUSLAR
+            {
+                id: "so1",
+                category: "Souslar",
+                name: "Maxsus Yashil Sous",
+                weight: "40 g",
+                price: 4000,
+                badge: "Firma",
+                customizable: false,
+                desc: "Ko'katlar, sarimsoq va mayin qaymoq asosidagi mualliflik sousi.",
+                img: "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "so2",
+                category: "Souslar",
+                name: "Pishloqli Sous",
+                weight: "40 g",
+                price: 4000,
+                badge: "",
+                customizable: false,
+                desc: "Chedder pishlog'i ta'mli quyuq sous.",
+                img: "https://images.unsplash.com/photo-1585325701956-60dd9c8553bc?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        // Application State
+        let state = {
+            activeCategory: "Yangi",
+            searchQuery: "",
+            address: "Samarqand, Registon ko'chasi",
+            cart: [], // { uid, dishId, name, unitPrice, qty, img, addonsText }
+            promoCode: "",
+            promoDiscount: 0,
+            paymentMethod: "Payme",
+            modalDish: null,
+            modalQty: 1,
+            modalSelectedAddons: []
         };
 
-        let appState = {
-            tracks: [...INITIAL_TRACKS],
-            users: [],
-            currentUser: null,
-            savedIds: [],
-            downloadsCount: 0,
-            plan: 'free',
-            currentIndex: 0,
-            isPlaying: false,
-            currentTime: 0,
-            volume: 0.8,
-            currentView: 'home',
-            selectedCategory: 'Barchasi',
-            immersiveMode: false
-        };
+        const FREE_DELIVERY_THRESHOLD = 80000;
+        const DELIVERY_FEE = 12000;
 
-        // Audio & Sintezator o'zgaruvchilari
-        let audioCtx = null, analyser = null, masterGain = null, synthTimer = null, progressTimer = null;
-        let htmlAudio = new Audio();
-        htmlAudio.crossOrigin = 'anonymous';
-        let beatStep = 0;
-
-        // =====================================================================
-        // MA'LUMOTLARNI YUKLASH (SUPABASE + LOCALSTORAGE)
-        // =====================================================================
-        function loadLocalUserState() {
-            try {
-                const raw = JSON.parse(localStorage.getItem('vip_music_user_v2'));
-                if (raw) {
-                    appState.users = raw.users || [];
-                    appState.currentUser = raw.currentUser || null;
-                    appState.savedIds = raw.savedIds || [];
-                    appState.downloadsCount = raw.downloadsCount || 0;
-                    appState.plan = raw.plan || 'free';
-                }
-            } catch (e) {}
+        // Format currency in UZS
+        function formatUZS(amount) {
+            return Math.max(0, amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
         }
 
-        function saveLocalUserState() {
-            localStorage.setItem('vip_music_user_v2', JSON.stringify({
-                users: appState.users,
-                currentUser: appState.currentUser,
-                savedIds: appState.savedIds,
-                downloadsCount: appState.downloadsCount,
-                plan: appState.plan
-            }));
+        // Render Category Tabs
+        function renderCategoryTabs() {
+            const nav = document.getElementById("category-nav");
+            nav.innerHTML = CATEGORIES.map(cat => {
+                const isActive = state.activeCategory === cat.id;
+                return `
+                    <button 
+                        onclick="scrollToCategory('${cat.id}')"
+                        data-cat-tab="${cat.id}"
+                        class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                            isActive 
+                            ? 'bg-evos text-white shadow-sm' 
+                            : 'bg-surface text-slate-700 hover:bg-slate-200/80'
+                        }"
+                    >
+                        ${cat.label}
+                    </button>
+                `;
+            }).join("");
         }
 
-        async function loadTracksFromDB() {
-            if (!db) {
-                appState.tracks = [...INITIAL_TRACKS];
-                renderTracks();
-                updatePlayerUI();
-                return;
+        // Smooth scroll to category section
+        function scrollToCategory(catId) {
+            if (state.searchQuery) {
+                clearSearch();
             }
-            const { data, error } = await db.from('tracks').select('*').order('created_at', { ascending: false });
-            if (!error && data && data.length > 0) {
-                appState.tracks = data.map((item, idx) => ({
-                    id: String(item.id),
-                    title: item.title,
-                    artist: item.artist,
-                    category: item.category || "O'zbekcha",
-                    duration: 180,
-                    bpm: item.bpm || 128,
-                    baseFreq: 55,
-                    audioUrl: item.audio_url || '',
-                    gradient: item.gradient || GRADIENTS[idx % GRADIENTS.length]
-                }));
-            } else {
-                appState.tracks = [...INITIAL_TRACKS];
-            }
-            renderTracks();
-            updatePlayerUI();
-        }
+            state.activeCategory = catId;
+            renderCategoryTabs();
 
-        // =====================================================================
-        // ADMIN: YANGI QO'SHIQ QO'SHISH VA O'CHIRISH (UMUMIY BAZAGA)
-        // =====================================================================
-        function openAdminAddModal() {
-            if (!appState.currentUser || appState.currentUser.role !== 'admin') {
-                showToast("Faqat Admin qo'shiq qo'sha oladi!", 'error');
-                return;
-            }
-            const m = document.getElementById('admin-add-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeAdminAddModal() {
-            const m = document.getElementById('admin-add-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function updateAdminFileLabel(input) {
-            const label = document.getElementById('admin-file-label');
-            label.textContent = input.files && input.files[0] ? `Tanlandi: ${input.files[0].name}` : 'Audio fayl yuklash uchun bosing';
-        }
-
-        async function handleAdminAddSong(e) {
-            e.preventDefault();
-            if (!db) {
-                showToast("Avval kodga Supabase URL va Key ni ulang!", 'error');
-                return;
-            }
-
-            const btn = document.getElementById('admin-submit-btn');
-            const title = document.getElementById('admin-song-title').value.trim();
-            const artist = document.getElementById('admin-song-artist').value.trim();
-            const category = document.getElementById('admin-song-category').value;
-            const bpm = Number(document.getElementById('admin-song-bpm').value) || 128;
-            const fileInput = document.getElementById('admin-song-file');
-            let audioUrl = '';
-
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Yuklanmoqda...`;
-
-            try {
-                if (fileInput.files && fileInput.files[0]) {
-                    const file = fileInput.files[0];
-                    const cleanName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-                    const { error: upErr } = await db.storage.from('songs').upload(cleanName, file);
-                    if (upErr) throw upErr;
-
-                    const { data: pubData } = db.storage.from('songs').getPublicUrl(cleanName);
-                    audioUrl = pubData.publicUrl;
-                }
-
-                const randomGrad = GRADIENTS[Math.floor(Math.random() * GRADIENTS.length)];
-                const { error: dbErr } = await db.from('tracks').insert([{
-                    title, artist, category, bpm, audio_url: audioUrl, gradient: randomGrad
-                }]);
-                if (dbErr) throw dbErr;
-
-                closeAdminAddModal();
-                e.target.reset();
-                document.getElementById('admin-file-label').textContent = 'Audio fayl yuklash uchun bosing';
-                showToast("Qo'shiq bazaga saqlandi! Hamma foydalanuvchilarga ko'rinadi.", 'success');
-                await loadTracksFromDB();
-            } catch (err) {
-                showToast("Xatolik: " + err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Saytga qo'shiq qo'shish`;
+            const section = document.getElementById(`section-${catId}`);
+            if (section) {
+                const headerOffset = 148;
+                const elementPosition = section.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                window.scrollTo({ top: offsetPosition, behavior: "smooth" });
             }
         }
 
-        async function deleteTrack(id, event) {
-            event.stopPropagation();
-            if (!appState.currentUser || appState.currentUser.role !== 'admin') return;
-            if (!confirm("Bu qo'shiqni o'chirmoqchimisiz?")) return;
+        // Render Menu Sections & Dish Cards
+        function renderMenu() {
+            const container = document.getElementById("menu-sections-container");
+            const emptyState = document.getElementById("empty-search-state");
+            const promoSection = document.getElementById("promo-section");
+            const query = state.searchQuery.trim().toLowerCase();
 
-            if (db && !String(id).startsWith('track-')) {
-                const { error } = await db.from('tracks').delete().eq('id', id);
-                if (error) {
-                    showToast("O'chirishda xato: " + error.message, 'error');
+            if (query) {
+                promoSection.classList.add("hidden");
+                const matches = DISHES.filter(d => 
+                    d.name.toLowerCase().includes(query) || 
+                    d.desc.toLowerCase().includes(query) ||
+                    d.category.toLowerCase().includes(query)
+                );
+
+                if (matches.length === 0) {
+                    container.innerHTML = "";
+                    emptyState.classList.remove("hidden");
+                    lucide.createIcons();
                     return;
                 }
+
+                emptyState.classList.add("hidden");
+                container.innerHTML = `
+                    <section class="space-y-4">
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+                            Qidiruv natijalari (${matches.length})
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+                            ${matches.map(dish => renderDishCardHTML(dish)).join("")}
+                        </div>
+                    </section>
+                `;
+            } else {
+                promoSection.classList.remove("hidden");
+                emptyState.classList.add("hidden");
+
+                container.innerHTML = CATEGORIES.map(cat => {
+                    const items = DISHES.filter(d => d.category === cat.id);
+                    if (items.length === 0) return "";
+                    return `
+                        <section id="section-${cat.id}" data-category-section="${cat.id}" class="space-y-4 scroll-mt-36">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">${cat.label}</h2>
+                                <span class="text-xs font-semibold text-slate-400">${items.length} ta mahsulot</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+                                ${items.map(dish => renderDishCardHTML(dish)).join("")}
+                            </div>
+                        </section>
+                    `;
+                }).join("");
             }
-            appState.tracks = appState.tracks.filter(t => String(t.id) !== String(id));
-            renderTracks();
-            showToast("Qo'shiq o'chirildi.", 'info');
+
+            lucide.createIcons();
+            observeCards();
         }
 
-        // =====================================================================
-        // QO'SHIQLARNI CHIZISH (RENDER TRACKS) & FILTR
-        // =====================================================================
-        function renderTracks() {
-            const grid = document.getElementById('tracks-grid');
-            const emptyState = document.getElementById('empty-state');
-            const search = document.getElementById('search-input').value.toLowerCase().trim();
-            const isAdmin = appState.currentUser && appState.currentUser.role === 'admin';
+        // Render Single Dish Card with Yandex Eats Counter Control
+        function renderDishCardHTML(dish) {
+            // Total quantity of this dish in cart (across any customizations)
+            const totalQtyInCart = state.cart
+                .filter(item => item.dishId === dish.id)
+                .reduce((sum, item) => sum + item.qty, 0);
 
-            let list = appState.tracks.filter(t => {
-                const matchView = appState.currentView === 'home' || appState.savedIds.includes(String(t.id));
-                const matchCat = appState.selectedCategory === 'Barchasi' || t.category === appState.selectedCategory;
-                const matchSearch = !search || t.title.toLowerCase().includes(search) || t.artist.toLowerCase().includes(search);
-                return matchView && matchCat && matchSearch;
-            });
-
-            document.getElementById('tracks-count-label').textContent = `${list.length} ta qo'shiq`;
-
-            if (list.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-            emptyState.classList.add('hidden');
-
-            grid.innerHTML = list.map(track => {
-                const realIdx = appState.tracks.findIndex(x => String(x.id) === String(track.id));
-                const isCurrent = realIdx === appState.currentIndex && appState.isPlaying;
-                const isSaved = appState.savedIds.includes(String(track.id));
-
-                return `
-                    <div onclick="playTrackByIndex(${realIdx})" class="sp-card rounded-2xl p-4 border border-white/5 cursor-pointer group relative flex flex-col justify-between">
-                        <div>
-                            <div class="relative aspect-square rounded-xl bg-gradient-to-br ${track.gradient} mb-3.5 flex items-center justify-center overflow-hidden shadow-lg">
-                                <i class="fa-solid ${track.audioUrl ? 'fa-compact-disc' : 'fa-wave-square'} text-4xl text-white/80 group-hover:scale-110 transition"></i>
-                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur-md text-[10px] font-bold text-white">${track.category}</span>
-                                ${isAdmin ? `<button onclick="deleteTrack('${track.id}', event)" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/60 hover:bg-ymCrimson text-white flex items-center justify-center text-xs transition" title="O'chirish"><i class="fa-solid fa-trash"></i></button>` : ''}
-                                <button class="play-fab ${isCurrent ? 'active-fab' : ''} absolute bottom-3 right-3 w-11 h-11 rounded-full bg-spGreen hover:bg-spGreenHover text-black flex items-center justify-center shadow-xl">
-                                    <i class="fa-solid ${isCurrent ? 'fa-pause' : 'fa-play'} text-base ${isCurrent ? '' : 'ml-0.5'}"></i>
-                                </button>
-                            </div>
-                            <h3 class="font-bold text-sm text-white truncate">${track.title}</h3>
-                            <p class="text-xs text-gray-400 truncate mt-0.5">${track.artist}</p>
+            return `
+                <article class="reveal-card bg-white rounded-3xl p-3.5 border border-slate-200/70 shadow-xs hover:shadow-xl hover:shadow-slate-200/60 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group">
+                    <div onclick="openProductModal('${dish.id}')" class="cursor-pointer">
+                        <div class="relative h-44 sm:h-48 rounded-2xl overflow-hidden bg-surface">
+                            <img 
+                                id="dish-img-${dish.id}"
+                                src="${dish.img}" 
+                                alt="${dish.name}"
+                                onerror="this.src='https://placehold.co/600x400/E6F4EC/008A3E?text=${encodeURIComponent(dish.name)}'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            ${dish.badge ? `
+                                <span class="absolute top-2.5 left-2.5 bg-evos text-white text-[11px] font-extrabold px-2.5 py-1 rounded-xl shadow-xs">
+                                    ${dish.badge}
+                                </span>
+                            ` : ''}
+                            <span class="absolute bottom-2.5 right-2.5 bg-white/90 backdrop-blur-xs text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-lg">
+                                ${dish.weight}
+                            </span>
                         </div>
 
-                        <div class="flex items-center justify-between pt-3 mt-3 border-t border-white/5 text-xs text-gray-400">
-                            <span class="font-mono text-[11px]">${track.bpm} BPM</span>
-                            <div class="flex items-center gap-2">
-                                <button onclick="toggleSaveById('${track.id}', event)" class="p-1.5 hover:text-spGreen transition ${isSaved ? 'text-spGreen' : ''}">
-                                    <i class="fa-${isSaved ? 'solid' : 'regular'} fa-heart"></i>
-                                </button>
-                                <button onclick="downloadTrackById('${track.id}', event)" class="p-1.5 hover:text-white transition">
-                                    <i class="fa-solid fa-download"></i>
-                                </button>
-                            </div>
+                        <div class="pt-3.5 px-1">
+                            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-evos transition-colors line-clamp-1">
+                                ${dish.name}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                                ${dish.desc}
+                            </p>
                         </div>
                     </div>
-                `;
-            }).join('');
-        }
 
-        function switchView(view) {
-            appState.currentView = view;
-            document.getElementById('section-heading').textContent = view === 'saved' ? "Saqlangan qo'shiqlar" : "Mashhur qo'shiqlar va ritmlar";
-            document.getElementById('nav-home').className = view === 'home'
-                ? 'w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-bold bg-spHover text-white transition'
-                : 'w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-300 hover:text-white hover:bg-spHover/60 transition';
-            document.getElementById('nav-saved').className = view === 'saved'
-                ? 'w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-bold bg-spHover text-white transition'
-                : 'w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-300 hover:text-white hover:bg-spHover/60 transition';
-            renderTracks();
-        }
-
-        function filterByCategory(cat) {
-            const planInfo = PLANS[appState.plan];
-            const isAdmin = appState.currentUser && appState.currentUser.role === 'admin';
-            if (cat !== 'Barchasi' && !planInfo.hasCategories && !isAdmin) {
-                showToast("Turkumlar bo'limini ochish uchun PREMIUM+ yoki SUPER MAX tarifini yoqing!", 'warning');
-                openPremiumModal();
-                return;
-            }
-            appState.selectedCategory = cat;
-            document.querySelectorAll('.cat-pill').forEach(btn => {
-                const active = btn.dataset.cat === cat;
-                btn.className = active
-                    ? 'cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white text-black transition'
-                    : 'cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-spHover text-white hover:bg-white/20 transition flex items-center gap-1.5';
-            });
-            renderTracks();
-        }
-
-        // =====================================================================
-        // AUDIO PLEYER VA WEB AUDIO SINTEZATOR
-        // =====================================================================
-        function initAudioEngine() {
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContext();
-                analyser = audioCtx.createAnalyser();
-                analyser.fftSize = 128;
-                masterGain = audioCtx.createGain();
-                masterGain.gain.value = appState.volume;
-                masterGain.connect(analyser);
-                analyser.connect(audioCtx.destination);
-            }
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-        }
-
-        function startSynthLoop(track) {
-            stopSynthLoop();
-            const stepMs = (60 / (track.bpm || 128) / 2) * 1000;
-            synthTimer = setInterval(() => {
-                if (!appState.isPlaying || !audioCtx) return;
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-
-                if (beatStep % 2 === 0) {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(120, now);
-                    osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
-                    gain.gain.setValueAtTime(0.45, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-                } else {
-                    osc.type = 'triangle';
-                    const notes = [1, 1.2, 1.5, 1.33];
-                    osc.frequency.setValueAtTime((track.baseFreq || 55) * 2 * notes[beatStep % 4], now);
-                    gain.gain.setValueAtTime(0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-                }
-                osc.connect(gain);
-                gain.connect(masterGain);
-                osc.start(now);
-                osc.stop(now + 0.17);
-                beatStep++;
-            }, stepMs);
-        }
-
-        function stopSynthLoop() {
-            if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
-        }
-
-        function playTrackByIndex(idx) {
-            if (!appState.tracks.length) return;
-            if (idx === appState.currentIndex && appState.isPlaying) {
-                togglePlay();
-                return;
-            }
-            appState.currentIndex = idx;
-            appState.currentTime = 0;
-            appState.isPlaying = true;
-
-            initAudioEngine();
-            stopSynthLoop();
-            htmlAudio.pause();
-
-            const track = appState.tracks[idx];
-            if (track.audioUrl) {
-                htmlAudio.src = track.audioUrl;
-                htmlAudio.volume = appState.volume;
-                htmlAudio.play().catch(() => startSynthLoop(track));
-            } else {
-                startSynthLoop(track);
-            }
-
-            startProgressTimer();
-            updatePlayerUI();
-            renderTracks();
-        }
-
-        function togglePlay() {
-            if (!appState.tracks.length) return;
-            initAudioEngine();
-            const track = appState.tracks[appState.currentIndex];
-            appState.isPlaying = !appState.isPlaying;
-
-            if (appState.isPlaying) {
-                if (track.audioUrl) {
-                    if (!htmlAudio.src) htmlAudio.src = track.audioUrl;
-                    htmlAudio.play().catch(() => startSynthLoop(track));
-                } else {
-                    startSynthLoop(track);
-                }
-                startProgressTimer();
-            } else {
-                htmlAudio.pause();
-                stopSynthLoop();
-                clearInterval(progressTimer);
-            }
-            updatePlayerUI();
-            renderTracks();
-        }
-
-        function nextTrack() {
-            const next = (appState.currentIndex + 1) % appState.tracks.length;
-            playTrackByIndex(next);
-        }
-
-        function prevTrack() {
-            const prev = (appState.currentIndex - 1 + appState.tracks.length) % appState.tracks.length;
-            playTrackByIndex(prev);
-        }
-
-        function startMeniRitmim() {
-            if (!appState.isPlaying) {
-                const randIdx = Math.floor(Math.random() * appState.tracks.length);
-                playTrackByIndex(randIdx);
-                showToast("Meni ritmim yoqildi! Jonli to'lqin faol.", 'info');
-            } else {
-                togglePlay();
-            }
-        }
-
-        function toggleImmersiveVibe() {
-            appState.immersiveMode = !appState.immersiveMode;
-            const ov = document.getElementById('immersive-vibe-overlay');
-            if (appState.immersiveMode) {
-                ov.classList.remove('hidden');
-                ov.classList.add('flex');
-                if (!appState.isPlaying) startMeniRitmim();
-            } else {
-                ov.classList.add('hidden');
-                ov.classList.remove('flex');
-            }
-        }
-
-        function startProgressTimer() {
-            clearInterval(progressTimer);
-            progressTimer = setInterval(() => {
-                if (!appState.isPlaying) return;
-                const track = appState.tracks[appState.currentIndex];
-                if (track.audioUrl && !isNaN(htmlAudio.duration) && htmlAudio.duration > 0) {
-                    appState.currentTime = htmlAudio.currentTime;
-                    track.duration = Math.floor(htmlAudio.duration);
-                    if (htmlAudio.ended) nextTrack();
-                } else {
-                    appState.currentTime += 1;
-                    if (appState.currentTime >= (track.duration || 150)) nextTrack();
-                }
-                updateTimeUI();
-            }, 1000);
-        }
-
-        function seekTrack(val) {
-            const track = appState.tracks[appState.currentIndex];
-            const dur = (track.audioUrl && htmlAudio.duration) ? htmlAudio.duration : (track.duration || 150);
-            const target = (val / 100) * dur;
-            appState.currentTime = target;
-            if (track.audioUrl && !isNaN(htmlAudio.duration)) htmlAudio.currentTime = target;
-            updateTimeUI();
-        }
-
-        function changeVolume(val) {
-            appState.volume = val / 100;
-            htmlAudio.volume = appState.volume;
-            if (masterGain) masterGain.gain.value = appState.volume;
-        }
-
-        function formatSec(sec) {
-            const s = Math.floor(sec || 0);
-            return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-        }
-
-        function updateTimeUI() {
-            const track = appState.tracks[appState.currentIndex];
-            if (!track) return;
-            const dur = (track.audioUrl && htmlAudio.duration) ? htmlAudio.duration : (track.duration || 150);
-            document.getElementById('time-current').textContent = formatSec(appState.currentTime);
-            document.getElementById('time-total').textContent = formatSec(dur);
-            document.getElementById('seek-slider').value = dur ? (appState.currentTime / dur) * 100 : 0;
-        }
-
-        function updatePlayerUI() {
-            const track = appState.tracks[appState.currentIndex];
-            if (!track) return;
-
-            document.getElementById('player-title').textContent = track.title;
-            document.getElementById('player-artist').textContent = track.artist;
-            document.getElementById('player-cover').className = `w-12 h-12 rounded-lg bg-gradient-to-br ${track.gradient} flex items-center justify-center shrink-0 shadow-md`;
-
-            document.getElementById('vibe-track-title').textContent = track.title;
-            document.getElementById('vibe-track-artist').textContent = track.artist;
-            document.getElementById('vibe-bpm-badge').textContent = `${track.bpm} BPM`;
-            document.getElementById('vibe-mini-cover').className = `w-14 h-14 rounded-xl bg-gradient-to-br ${track.gradient} flex items-center justify-center shrink-0 shadow-lg`;
-
-            document.getElementById('immersive-title').textContent = track.title;
-            document.getElementById('immersive-artist').textContent = track.artist;
-            document.getElementById('immersive-cat').textContent = track.category;
-            document.getElementById('immersive-cover').className = `w-40 h-40 sm:w-52 sm:h-52 mx-auto rounded-3xl bg-gradient-to-br ${track.gradient} flex items-center justify-center shadow-2xl border border-white/20`;
-
-            const playIcon = document.getElementById('player-play-icon');
-            const eq = document.getElementById('player-eq');
-            const heroIcon = document.getElementById('hero-ritm-icon');
-            const heroText = document.getElementById('hero-ritm-text');
-
-            if (appState.isPlaying) {
-                playIcon.className = 'fa-solid fa-pause text-sm';
-                eq.classList.remove('hidden'); eq.classList.add('flex');
-                heroIcon.className = 'fa-solid fa-pause';
-                heroText.textContent = "Ritm ijro etilmoqda";
-            } else {
-                playIcon.className = 'fa-solid fa-play text-sm ml-0.5';
-                eq.classList.add('hidden'); eq.classList.remove('flex');
-                heroIcon.className = 'fa-solid fa-play';
-                heroText.textContent = "Meni ritmimni yoqish";
-            }
-
-            const isSaved = appState.savedIds.includes(String(track.id));
-            document.getElementById('player-like-btn').innerHTML = `<i class="fa-${isSaved ? 'solid text-spGreen' : 'regular'} fa-heart text-base"></i>`;
-            updateTimeUI();
-        }
-
-        // =====================================================================
-        // SAQLASH, YUKLAB OLISH VA TARIFLAR
-        // =====================================================================
-        function toggleSaveById(id, e) {
-            if (e) e.stopPropagation();
-            const sid = String(id);
-            if (appState.savedIds.includes(sid)) {
-                appState.savedIds = appState.savedIds.filter(x => x !== sid);
-                showToast("Saqlanganlardan olib tashlandi.", 'info');
-            } else {
-                appState.savedIds.push(sid);
-                showToast("Saqlanganlarga qo'shildi!", 'success');
-            }
-            saveLocalUserState();
-            updateCounters();
-            updatePlayerUI();
-            renderTracks();
-        }
-
-        function toggleSaveCurrent() {
-            const track = appState.tracks[appState.currentIndex];
-            if (track) toggleSaveById(track.id);
-        }
-
-        function downloadTrackById(id, e) {
-            if (e) e.stopPropagation();
-            const planInfo = PLANS[appState.plan];
-            if (appState.downloadsCount >= planInfo.limit) {
-                showToast(`Yuklash limiti (${planInfo.limit} ta) tugadi! VIP tarif tanlang.`, 'warning');
-                openPremiumModal();
-                return;
-            }
-            const track = appState.tracks.find(t => String(t.id) === String(id));
-            if (!track) return;
-
-            appState.downloadsCount++;
-            saveLocalUserState();
-            updateCounters();
-
-            if (track.audioUrl) {
-                const a = document.createElement('a');
-                a.href = track.audioUrl;
-                a.download = `${track.artist} - ${track.title}.mp3`;
-                a.target = '_blank';
-                a.click();
-            }
-            showToast(`"${track.title}" yuklab olindi! (${appState.downloadsCount}/${planInfo.limit === Infinity ? '∞' : planInfo.limit})`, 'success');
-        }
-
-        function downloadCurrentTrack() {
-            const track = appState.tracks[appState.currentIndex];
-            if (track) downloadTrackById(track.id);
-        }
-
-        function openPremiumModal() {
-            const m = document.getElementById('premium-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-
-        function closePremiumModal() {
-            const m = document.getElementById('premium-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
-
-        function activatePlan(planKey, fromModal = false) {
-            appState.plan = planKey;
-            saveLocalUserState();
-            updateCounters();
-            if (fromModal) closePremiumModal();
-            showToast(`${PLANS[planKey].name} tarifi muvaffaqiyatli faollashtirildi!`, 'success');
-        }
-
-        function updateCounters() {
-            const planInfo = PLANS[appState.plan];
-            const limitText = planInfo.limit === Infinity ? '∞' : planInfo.limit;
-            const stat = `${appState.downloadsCount} / ${limitText}`;
-
-            document.getElementById('sidebar-dl-limit').textContent = stat;
-            document.getElementById('hero-dl-stat').textContent = stat;
-            document.getElementById('sidebar-saved-count').textContent = appState.savedIds.length;
-
-            const badge = document.getElementById('sidebar-plan-badge');
-            badge.textContent = planInfo.name;
-            badge.className = `text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${planInfo.badge}`;
-
-            const pct = planInfo.limit === Infinity ? 100 : Math.min(100, (appState.downloadsCount / planInfo.limit) * 100);
-            document.getElementById('sidebar-dl-bar').style.width = `${pct}%`;
-
-            document.querySelectorAll('.cat-lock-badge').forEach(el => {
-                el.style.display = planInfo.hasCategories ? 'none' : 'inline-block';
-            });
-        }
-
-        // =====================================================================
-        // AUTH FUNKSIYALARI
-        // =====================================================================
-        function openAuthModal(tab = 'login') {
-            switchAuthTab(tab);
-            const m = document.getElementById('auth-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-
-        function closeAuthModal() {
-            const m = document.getElementById('auth-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
-
-        function switchAuthTab(tab) {
-            const loginForm = document.getElementById('login-form');
-            const regForm = document.getElementById('register-form');
-            const tabLogin = document.getElementById('auth-tab-login');
-            const tabReg = document.getElementById('auth-tab-register');
-            const title = document.getElementById('auth-modal-title');
-
-            if (tab === 'login') {
-                loginForm.classList.remove('hidden'); regForm.classList.add('hidden');
-                tabLogin.className = 'py-2 rounded-lg text-xs font-extrabold bg-spHover text-white transition';
-                tabReg.className = 'py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition';
-                title.textContent = 'VIP MUSIC ga kirish';
-            } else {
-                loginForm.classList.add('hidden'); regForm.classList.remove('hidden');
-                tabReg.className = 'py-2 rounded-lg text-xs font-extrabold bg-spHover text-white transition';
-                tabLogin.className = 'py-2 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition';
-                title.textContent = "Ro'yxatdan o'tish";
-            }
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const username = document.getElementById('login-username').value.trim();
-            const password = document.getElementById('login-password').value.trim();
-
-            if (username === ADMIN_ACCOUNT.username && ADMIN_ACCOUNT.passwords.includes(password)) {
-                appState.currentUser = { username: ADMIN_ACCOUNT.username, name: ADMIN_ACCOUNT.name, role: 'admin' };
-                saveLocalUserState(); updateAuthUI(); renderTracks(); closeAuthModal();
-                showToast("Xush kelibsiz, Admin! Endi qo'shiq qo'shish va boshqarish huquqingiz bor.", 'success');
-                return;
-            }
-
-            const found = appState.users.find(u => u.username === username && u.password === password);
-            if (found) {
-                appState.currentUser = { username: found.username, name: found.name, role: 'user' };
-                saveLocalUserState(); updateAuthUI(); renderTracks(); closeAuthModal();
-                showToast(`Xush kelibsiz, ${found.name}!`, 'success');
-            } else {
-                showToast("Login yoki parol noto'g'ri!", 'error');
-            }
-        }
-
-        function handleRegister(e) {
-            e.preventDefault();
-            const name = document.getElementById('reg-name').value.trim();
-            const username = document.getElementById('reg-username').value.trim();
-            const password = document.getElementById('reg-password').value.trim();
-
-            if (username.toLowerCase() === 'admin' || appState.users.some(u => u.username === username)) {
-                showToast("Bu login band! Boshqa login tanlang.", 'error');
-                return;
-            }
-
-            appState.users.push({ name, username, password, role: 'user' });
-            appState.currentUser = { name, username, role: 'user' };
-            saveLocalUserState(); updateAuthUI(); renderTracks(); closeAuthModal();
-            e.target.reset();
-            showToast(`Tabriklaymiz, ${name}! Ro'yxatdan o'tdingiz.`, 'success');
-        }
-
-        function logoutUser() {
-            appState.currentUser = null;
-            saveLocalUserState(); updateAuthUI(); renderTracks();
-            showToast("Tizimdan chiqdingiz.", 'info');
-        }
-
-        function updateAuthUI() {
-            const isAdmin = appState.currentUser && appState.currentUser.role === 'admin';
-            const adminSidebarBox = document.getElementById('admin-sidebar-box');
-            const headerAdminBtn = document.getElementById('header-admin-btn');
-            const headerAuthControls = document.getElementById('header-auth-controls');
-            const sidebarAuthArea = document.getElementById('sidebar-auth-area');
-            const adminIndicator = document.getElementById('admin-role-indicator');
-
-            if (isAdmin) {
-                adminSidebarBox.classList.remove('hidden');
-                headerAdminBtn.classList.remove('hidden'); headerAdminBtn.classList.add('flex');
-                adminIndicator.innerHTML = `<span class="text-ymCrimson font-bold"><i class="fa-solid fa-shield-halved mr-1"></i>Admin rejimi faol</span>`;
-            } else {
-                adminSidebarBox.classList.add('hidden');
-                headerAdminBtn.classList.add('hidden'); headerAdminBtn.classList.remove('flex');
-                adminIndicator.innerHTML = `<i class="fa-solid fa-circle-info text-spGreen mr-1"></i>Qo'shiqlarni faqat <strong class="text-white">Admin</strong> yuklay oladi`;
-            }
-
-            if (appState.currentUser) {
-                const roleBadge = isAdmin
-                    ? `<span class="text-[10px] font-black px-2 py-0.5 rounded bg-ymCrimson text-white">ADMIN</span>`
-                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-spGreen/20 text-spGreen">USER</span>`;
-
-                headerAuthControls.innerHTML = `
-                    <div class="flex items-center gap-2 bg-spHover/90 pl-3 pr-1.5 py-1 rounded-full border border-white/10">
-                        <span class="text-xs font-bold text-white hidden sm:inline">${appState.currentUser.name}</span>
-                        ${roleBadge}
-                        <button onclick="logoutUser()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-ymCrimson text-white flex items-center justify-center transition"><i class="fa-solid fa-right-from-bracket text-xs"></i></button>
-                    </div>`;
-                sidebarAuthArea.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <p class="text-xs font-bold text-white truncate">${appState.currentUser.name}</p>
-                            <p class="text-[11px] text-gray-400 truncate">@${appState.currentUser.username}</p>
+                    <div class="pt-4 px-1 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="font-display text-base sm:text-lg font-extrabold text-slate-900">${formatUZS(dish.price)}</span>
                         </div>
-                        <button onclick="logoutUser()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-ymCrimson text-xs font-bold transition">Chiqish</button>
-                    </div>`;
+
+                        ${totalQtyInCart > 0 ? `
+                            <!-- Yandex Eats Style - 1 + Counter -->
+                            <div class="flex items-center bg-evos text-white rounded-2xl p-1 shadow-sm">
+                                <button onclick="decrementDishFromCard('${dish.id}')" class="w-8 h-8 rounded-xl hover:bg-evos-dark flex items-center justify-center font-extrabold text-base transition-colors">−</button>
+                                <span class="w-7 text-center text-sm font-extrabold">${totalQtyInCart}</span>
+                                <button onclick="quickAddDish('${dish.id}', event)" class="w-8 h-8 rounded-xl hover:bg-evos-dark flex items-center justify-center font-extrabold text-base transition-colors">+</button>
+                            </div>
+                        ` : `
+                            <button 
+                                onclick="quickAddDish('${dish.id}', event)"
+                                class="bg-surface hover:bg-evos text-slate-900 hover:text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl transition-all active:scale-95 flex items-center gap-1.5"
+                            >
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Qo'shish</span>
+                            </button>
+                        `}
+                    </div>
+                </article>
+            `;
+        }
+
+        // Fly-to-cart visual animation
+        function triggerFlyAnimation(dishId) {
+            const sourceImg = document.getElementById(`dish-img-${dishId}`);
+            // Choose visible cart target (desktop sidebar or header cart button)
+            const targetBtn = window.innerWidth >= 1024 
+                ? document.getElementById("desktop-cart-container") 
+                : document.getElementById("header-cart-btn");
+
+            if (!sourceImg || !targetBtn) return;
+
+            const startRect = sourceImg.getBoundingClientRect();
+            const endRect = targetBtn.getBoundingClientRect();
+
+            const clone = document.createElement("img");
+            clone.src = sourceImg.src;
+            clone.className = "flying-img";
+            clone.style.left = `${startRect.left}px`;
+            clone.style.top = `${startRect.top}px`;
+            clone.style.width = `${startRect.width}px`;
+            clone.style.height = `${startRect.height}px`;
+            clone.style.opacity = "0.95";
+
+            document.body.appendChild(clone);
+
+            requestAnimationFrame(() => {
+                clone.style.left = `${endRect.left + endRect.width / 2 - 20}px`;
+                clone.style.top = `${endRect.top + 20}px`;
+                clone.style.width = "40px";
+                clone.style.height = "40px";
+                clone.style.opacity = "0.15";
+                clone.style.transform = "scale(0.4) rotate(15deg)";
+            });
+
+            setTimeout(() => {
+                clone.remove();
+            }, 660);
+        }
+
+        // Quick Add Dish directly from Card
+        function quickAddDish(dishId, event) {
+            if (event) event.stopPropagation();
+            const dish = DISHES.find(d => d.id === dishId);
+            if (!dish) return;
+
+            triggerFlyAnimation(dishId);
+
+            const uid = `${dish.id}-base`;
+            const existing = state.cart.find(item => item.uid === uid);
+            if (existing) {
+                existing.qty += 1;
             } else {
-                headerAuthControls.innerHTML = `
-                    <button onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-full text-xs font-bold text-gray-300 hover:text-white transition">Ro'yxatdan o'tish</button>
-                    <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-full bg-spGreen hover:bg-spGreenHover text-black text-xs font-extrabold transition">Kirish</button>`;
-                sidebarAuthArea.innerHTML = `
-                    <button onclick="openAuthModal('login')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">
-                        <i class="fa-solid fa-user mr-1.5 text-spGreen"></i>Kirish / Registratsiya
-                    </button>`;
-            }
-        }
-
-        function showToast(msg, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            const borders = { success: 'border-spGreen/60', error: 'border-ymCrimson/70', warning: 'border-ymGold/60', info: 'border-ymCyan/50' };
-            const icons = {
-                success: '<i class="fa-solid fa-circle-check text-spGreen text-base"></i>',
-                error: '<i class="fa-solid fa-circle-exclamation text-ymCrimson text-base"></i>',
-                warning: '<i class="fa-solid fa-crown text-ymGold text-base"></i>',
-                info: '<i class="fa-solid fa-wave-square text-ymCyan text-base"></i>'
-            };
-            el.className = `pointer-events-auto bg-spCard/95 backdrop-blur-xl border ${borders[type]} px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform transition-all duration-300 translate-x-full opacity-0`;
-            el.innerHTML = `${icons[type]}<span class="text-xs sm:text-sm font-semibold text-white">${msg}</span>`;
-            container.appendChild(el);
-            requestAnimationFrame(() => el.classList.remove('translate-x-full', 'opacity-0'));
-            setTimeout(() => { el.classList.add('translate-x-full', 'opacity-0'); setTimeout(() => el.remove(), 300); }, 3400);
-        }
-
-        // =====================================================================
-        // ORQA FON JONLI ANIMATSIYA
-        // =====================================================================
-        function initBackgroundVibeAnimation() {
-            const canvas = document.getElementById('bg-vibe-canvas');
-            const ctx = canvas.getContext('2d');
-            let t = 0;
-            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-            resize();
-            window.addEventListener('resize', resize);
-
-            const orbs = [
-                { xRatio: 0.25, yRatio: 0.35, baseR: 220, color: 'rgba(255, 30, 66, 0.32)' },
-                { xRatio: 0.72, yRatio: 0.30, baseR: 250, color: 'rgba(29, 185, 84, 0.26)' },
-                { xRatio: 0.50, yRatio: 0.70, baseR: 270, color: 'rgba(0, 245, 212, 0.22)' },
-                { xRatio: 0.80, yRatio: 0.75, baseR: 200, color: 'rgba(138, 43, 226, 0.28)' }
-            ];
-
-            function renderLoop() {
-                requestAnimationFrame(renderLoop);
-                const w = canvas.width, h = canvas.height;
-                ctx.fillStyle = '#050508';
-                ctx.fillRect(0, 0, w, h);
-
-                let bassEnergy = appState.isPlaying ? (0.45 + Math.sin(t * 4) * 0.25) : 0.15;
-                if (analyser && appState.isPlaying) {
-                    const freqData = new Uint8Array(64);
-                    analyser.getByteFrequencyData(freqData);
-                    let sum = 0;
-                    for (let i = 0; i < 10; i++) sum += freqData[i];
-                    bassEnergy = (sum / 10) / 255;
-                }
-                t += appState.isPlaying ? 0.025 + bassEnergy * 0.03 : 0.008;
-
-                orbs.forEach((orb, idx) => {
-                    const r = orb.baseR * (1 + bassEnergy * (appState.isPlaying ? 0.55 : 0.1));
-                    const cx = w * orb.xRatio + Math.sin(t + idx * 2) * (appState.isPlaying ? 90 : 30);
-                    const cy = h * orb.yRatio + Math.cos(t * 0.8 + idx) * (appState.isPlaying ? 70 : 25);
-                    const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, r);
-                    grad.addColorStop(0, orb.color);
-                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                    ctx.fillStyle = grad;
-                    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+                state.cart.push({
+                    uid,
+                    dishId: dish.id,
+                    name: dish.name,
+                    unitPrice: dish.price,
+                    qty: 1,
+                    img: dish.img,
+                    addonsText: ""
                 });
-
-                const waveColors = ['rgba(255, 30, 66, 0.55)', 'rgba(29, 185, 84, 0.5)', 'rgba(0, 245, 212, 0.45)'];
-                for (let k = 0; k < 3; k++) {
-                    ctx.beginPath();
-                    ctx.lineWidth = appState.isPlaying ? 2.5 : 1.2;
-                    ctx.strokeStyle = waveColors[k];
-                    for (let x = 0; x <= w; x += 8) {
-                        const env = Math.sin((x / w) * Math.PI);
-                        const amp = (appState.isPlaying ? (65 + bassEnergy * 140) : 18) * env;
-                        const y = h * 0.52 + Math.sin(x * 0.008 + t * (1.5 + k * 0.4) + k * 1.4) * amp;
-                        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-                    }
-                    ctx.stroke();
-                }
             }
-            renderLoop();
+
+            updateAllUI();
         }
 
-        window.onload = async function () {
-            loadLocalUserState();
-            updateAuthUI();
-            updateCounters();
-            initBackgroundVibeAnimation();
-            await loadTracksFromDB();
-        };
+        // Decrement Dish directly from Card
+        function decrementDishFromCard(dishId) {
+            // Find last added variant of this dish
+            for (let i = state.cart.length - 1; i >= 0; i--) {
+                if (state.cart[i].dishId === dishId) {
+                    state.cart[i].qty -= 1;
+                    if (state.cart[i].qty <= 0) {
+                        state.cart.splice(i, 1);
+                    }
+                    break;
+                }
+            }
+            updateAllUI();
+        }
+
+        // Product Customization Modal Logic
+        function openProductModal(dishId) {
+            const dish = DISHES.find(d => d.id === dishId);
+            if (!dish) return;
+
+            state.modalDish = dish;
+            state.modalQty = 1;
+            state.modalSelectedAddons = [];
+
+            document.getElementById("modal-dish-img").src = dish.img;
+            document.getElementById("modal-dish-name").textContent = dish.name;
+            document.getElementById("modal-dish-weight").textContent = dish.weight;
+            document.getElementById("modal-dish-desc").textContent = dish.desc;
+
+            const badgeEl = document.getElementById("modal-dish-badge");
+            if (dish.badge) {
+                badgeEl.textContent = dish.badge;
+                badgeEl.classList.remove("hidden");
+            } else {
+                badgeEl.classList.add("hidden");
+            }
+
+            const addonsWrapper = document.getElementById("modal-addons-wrapper");
+            const addonsList = document.getElementById("modal-addons-list");
+
+            if (dish.customizable) {
+                addonsWrapper.classList.remove("hidden");
+                addonsList.innerHTML = ADDONS.map(addon => `
+                    <label class="flex items-center justify-between p-3 rounded-2xl bg-surface hover:bg-slate-200/60 cursor-pointer transition-colors">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" onchange="toggleAddon('${addon.id}')" class="w-4 h-4 accent-[#008A3E] rounded-sm">
+                            <span class="text-sm font-semibold text-slate-800">${addon.name}</span>
+                        </div>
+                        <span class="text-xs font-extrabold text-evos">+${formatUZS(addon.price)}</span>
+                    </label>
+                `).join("");
+            } else {
+                addonsWrapper.classList.add("hidden");
+            }
+
+            updateModalPrice();
+            const modal = document.getElementById("product-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById("product-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function toggleAddon(addonId) {
+            const idx = state.modalSelectedAddons.indexOf(addonId);
+            if (idx > -1) {
+                state.modalSelectedAddons.splice(idx, 1);
+            } else {
+                state.modalSelectedAddons.push(addonId);
+            }
+            updateModalPrice();
+        }
+
+        function changeModalQty(delta) {
+            state.modalQty = Math.max(1, state.modalQty + delta);
+            updateModalPrice();
+        }
+
+        function updateModalPrice() {
+            if (!state.modalDish) return;
+            const addonsSum = state.modalSelectedAddons.reduce((sum, id) => {
+                const found = ADDONS.find(a => a.id === id);
+                return sum + (found ? found.price : 0);
+            }, 0);
+            const total = (state.modalDish.price + addonsSum) * state.modalQty;
+
+            document.getElementById("modal-qty").textContent = state.modalQty;
+            document.getElementById("modal-total-price").textContent = formatUZS(total);
+        }
+
+        function confirmModalAdd() {
+            const dish = state.modalDish;
+            if (!dish) return;
+
+            const sortedAddons = [...state.modalSelectedAddons].sort();
+            const addonsObjects = sortedAddons.map(id => ADDONS.find(a => a.id === id)).filter(Boolean);
+            const addonsSum = addonsObjects.reduce((s, a) => s + a.price, 0);
+            const addonsText = addonsObjects.map(a => a.name).join(", ");
+            const uid = `${dish.id}-${sortedAddons.join("_") || "base"}`;
+
+            const existing = state.cart.find(item => item.uid === uid);
+            if (existing) {
+                existing.qty += state.modalQty;
+            } else {
+                state.cart.push({
+                    uid,
+                    dishId: dish.id,
+                    name: dish.name,
+                    unitPrice: dish.price + addonsSum,
+                    qty: state.modalQty,
+                    img: dish.img,
+                    addonsText
+                });
+            }
+
+            closeProductModal();
+            updateAllUI();
+            showToast(`"${dish.name}" savatchaga qo'shildi`);
+        }
+
+        // Cart Item Quantity Controls
+        function updateCartItemQty(uid, delta) {
+            const idx = state.cart.findIndex(item => item.uid === uid);
+            if (idx === -1) return;
+
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+            updateAllUI();
+        }
+
+        function clearCart() {
+            state.cart = [];
+            state.promoCode = "";
+            state.promoDiscount = 0;
+            updateAllUI();
+        }
+
+        // Promo Code Logic
+        function applyPromoInput(inputId) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const code = input.value.trim().toUpperCase();
+            applyQuickPromo(code);
+        }
+
+        function applyQuickPromo(code) {
+            if (code === "YASHIL" || code === "EVOS2026") {
+                state.promoCode = code;
+                state.promoDiscount = 15000;
+                updateAllUI();
+                showToast(`"${code}" promokodi qo'llandi: -15 000 so'm!`);
+            } else if (code) {
+                showToast("Bunday promokod mavjud emas (Sinab ko'ring: YASHIL)");
+            }
+        }
+
+        function selectPayment(method) {
+            state.paymentMethod = method;
+            renderCartPanels();
+        }
+
+        // Render Shared Cart HTML (Used for Desktop Sticky Cart & Mobile Drawer)
+        function buildCartHTML(isMobile) {
+            const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = state.cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+            const isFreeDelivery = subtotal >= FREE_DELIVERY_THRESHOLD;
+            const deliveryCost = subtotal === 0 ? 0 : (isFreeDelivery ? 0 : DELIVERY_FEE);
+            const discount = subtotal > 0 ? Math.min(state.promoDiscount, subtotal) : 0;
+            const finalTotal = Math.max(0, subtotal - discount + deliveryCost);
+            const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
+            const progressPercent = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+
+            if (state.cart.length === 0) {
+                return `
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="font-display text-lg font-extrabold text-slate-900">Savatcha</h3>
+                        ${isMobile ? `<button onclick="closeMobileCart()" class="p-2 rounded-xl bg-surface text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>` : ''}
+                    </div>
+                    <div class="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3">
+                        <div class="w-20 h-20 rounded-3xl bg-surface text-slate-300 flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-10 h-10"></i>
+                        </div>
+                        <h4 class="font-display text-base font-extrabold text-slate-800">Savatchangiz hozircha bo'sh</h4>
+                        <p class="text-xs text-slate-500 max-w-[220px] leading-relaxed">
+                            Menyudan ishtaha ochar taomlarni tanlang, biz esa 30 daqiqada yetkazamiz!
+                        </p>
+                    </div>
+                `;
+            }
+
+            const promoInputId = isMobile ? "mobile-promo-input" : "desktop-promo-input";
+
+            return `
+                <!-- Cart Header -->
+                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+                    <div>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900">Savatcha</h3>
+                        <span class="text-[11px] font-semibold text-evos flex items-center gap-1">
+                            <i data-lucide="clock" class="w-3 h-3"></i> Yetkazish: 25–35 daqiqa
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="clearCart()" class="text-xs font-semibold text-slate-400 hover:text-red-500 px-2.5 py-1.5 rounded-xl hover:bg-red-50 transition-colors">
+                            Tozalash
+                        </button>
+                        ${isMobile ? `<button onclick="closeMobileCart()" class="p-2 rounded-xl bg-surface text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>` : ''}
+                    </div>
+                </div>
+
+                <!-- Free Delivery Progress Bar -->
+                <div class="px-5 py-3 bg-evos-light/60 border-b border-evos/10 shrink-0">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                        ${isFreeDelivery 
+                            ? `<span class="text-evos flex items-center gap-1.5"><i data-lucide="party-popper" class="w-4 h-4"></i> Bepul yetkazib berish faollashdi!</span>`
+                            : `<span class="text-slate-700">Bepul yetkazishgacha: <strong class="text-evos">${formatUZS(remainingForFree)}</strong></span>`
+                        }
+                        <span class="text-[11px] text-evos font-extrabold">${progressPercent}%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
+                        <div class="h-full bg-evos rounded-full transition-all duration-500" style="width: ${progressPercent}%"></div>
+                    </div>
+                </div>
+
+                <!-- Scrollable Cart Items + Checkout Options -->
+                <div class="flex-1 overflow-y-auto p-5 space-y-4">
+                    <!-- Items -->
+                    <div class="space-y-3">
+                        ${state.cart.map(item => `
+                            <div class="flex items-center gap-3 bg-surface/70 p-2.5 rounded-2xl">
+                                <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/120x120/E6F4EC/008A3E?text=Taom'" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${item.name}</h4>
+                                    ${item.addonsText ? `<p class="text-[11px] text-evos font-medium truncate">+ ${item.addonsText}</p>` : ''}
+                                    <span class="block text-xs font-extrabold text-slate-700 mt-0.5">${formatUZS(item.unitPrice * item.qty)}</span>
+                                </div>
+                                <div class="flex items-center bg-white rounded-xl border border-slate-200/80 p-0.5 shrink-0">
+                                    <button onclick="updateCartItemQty('${item.uid}', -1)" class="w-7 h-7 rounded-lg hover:bg-surface font-bold text-slate-700 text-sm">−</button>
+                                    <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+                                    <button onclick="updateCartItemQty('${item.uid}', 1)" class="w-7 h-7 rounded-lg hover:bg-surface font-bold text-evos text-sm">+</button>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+
+                    <!-- Promocode Input -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <div class="flex gap-2">
+                            <input 
+                                type="text" 
+                                id="${promoInputId}" 
+                                value="${state.promoCode}"
+                                placeholder="Promokod (masalan: YASHIL)" 
+                                class="flex-1 bg-surface px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase placeholder:normal-case placeholder:font-medium outline-none focus:ring-2 focus:ring-evos/20"
+                            >
+                            <button onclick="applyPromoInput('${promoInputId}')" class="bg-slate-900 hover:bg-evos text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">
+                                Qo'llash
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method Selector (Payme, Click, Naqd) -->
+                    <div class="space-y-2 pt-1">
+                        <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">To'lov turi</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            ${["Payme", "Click", "Naqd"].map(method => `
+                                <button 
+                                    type="button"
+                                    onclick="selectPayment('${method}')"
+                                    class="py-2 px-2 rounded-xl text-xs font-extrabold border transition-all ${
+                                        state.paymentMethod === method 
+                                        ? 'border-evos bg-evos-light text-evos' 
+                                        : 'border-slate-200 bg-white text-slate-600 hover:bg-surface'
+                                    }"
+                                >
+                                    ${method}
+                                </button>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <!-- Summary Breakdown -->
+                    <div class="space-y-1.5 text-xs pt-2 border-t border-slate-100">
+                        <div class="flex justify-between text-slate-500">
+                            <span>Taomlar (${totalItems} ta)</span>
+                            <span class="font-bold text-slate-800">${formatUZS(subtotal)}</span>
+                        </div>
+                        ${discount > 0 ? `
+                            <div class="flex justify-between text-evos font-bold">
+                                <span>Promokod chegirmasi (${state.promoCode})</span>
+                                <span>-${formatUZS(discount)}</span>
+                            </div>
+                        ` : ''}
+                        <div class="flex justify-between text-slate-500">
+                            <span>Yetkazib berish</span>
+                            <span class="font-bold ${deliveryCost === 0 ? 'text-evos' : 'text-slate-800'}">
+                                ${deliveryCost === 0 ? 'Bepul' : formatUZS(deliveryCost)}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sticky Checkout Button -->
+                <div class="p-4 bg-white border-t border-slate-100 shrink-0">
+                    <button onclick="checkoutOrder(${finalTotal})" class="w-full bg-evos hover:bg-evos-dark text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg shadow-evos/25 flex items-center justify-between transition-all active:scale-[0.98]">
+                        <span class="text-sm">Buyurtma berish</span>
+                        <span class="text-base">${formatUZS(finalTotal)}</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderCartPanels() {
+            const desktopContainer = document.getElementById("desktop-cart-container");
+            const mobileContainer = document.getElementById("mobile-cart-container");
+
+            if (desktopContainer) desktopContainer.innerHTML = buildCartHTML(false);
+            if (mobileContainer) mobileContainer.innerHTML = buildCartHTML(true);
+
+            // Update Header & Floating Bar Counters
+            const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = state.cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+            const deliveryCost = subtotal === 0 ? 0 : (subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE);
+            const discount = subtotal > 0 ? Math.min(state.promoDiscount, subtotal) : 0;
+            const finalTotal = Math.max(0, subtotal - discount + deliveryCost);
+
+            document.getElementById("header-cart-count").textContent = totalItems;
+            document.getElementById("header-cart-total").textContent = formatUZS(finalTotal);
+
+            const floatBar = document.getElementById("mobile-floating-bar");
+            if (totalItems > 0) {
+                floatBar.classList.remove("hidden");
+                document.getElementById("float-cart-count").textContent = totalItems;
+                document.getElementById("float-cart-total").textContent = formatUZS(finalTotal);
+            } else {
+                floatBar.classList.add("hidden");
+            }
+
+            lucide.createIcons();
+        }
+
+        function updateAllUI() {
+            renderMenu();
+            renderCartPanels();
+        }
+
+        // Search Handlers
+        function handleSearch(val) {
+            state.searchQuery = val;
+            const clearBtn = document.getElementById("clear-search-btn");
+            if (val.trim().length > 0) {
+                clearBtn.classList.remove("hidden");
+            } else {
+                clearBtn.classList.add("hidden");
+            }
+            renderMenu();
+        }
+
+        function clearSearch() {
+            state.searchQuery = "";
+            document.getElementById("search-input").value = "";
+            document.getElementById("clear-search-btn").classList.add("hidden");
+            renderMenu();
+        }
+
+        // Mobile Cart Drawer Controls
+        function openMobileCart() {
+            const overlay = document.getElementById("mobile-cart-overlay");
+            const drawer = document.getElementById("mobile-cart-drawer");
+            overlay.classList.remove("hidden");
+            requestAnimationFrame(() => {
+                drawer.classList.remove("translate-y-full", "sm:translate-x-full");
+            });
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeMobileCart() {
+            const overlay = document.getElementById("mobile-cart-overlay");
+            const drawer = document.getElementById("mobile-cart-drawer");
+            drawer.classList.add("translate-y-full", "sm:translate-x-full");
+            setTimeout(() => {
+                overlay.classList.add("hidden");
+            }, 280);
+            document.body.style.overflow = "";
+        }
+
+        // Address Modal Controls
+        function openAddressModal() {
+            document.getElementById("address-input").value = state.address;
+            const modal = document.getElementById("address-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAddressModal() {
+            const modal = document.getElementById("address-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function selectPresetAddress(addr) {
+            document.getElementById("address-input").value = addr;
+            saveAddress();
+        }
+
+        function saveAddress() {
+            const val = document.getElementById("address-input").value.trim();
+            if (val) {
+                state.address = val;
+                document.getElementById("current-address-text").textContent = val;
+                document.getElementById("mobile-address-text").textContent = val;
+                showToast("Yetkazib berish manzili yangilandi");
+            }
+            closeAddressModal();
+        }
+
+        // Checkout & Live Courier Status Modal
+        function checkoutOrder(finalTotal) {
+            if (state.cart.length === 0) return;
+
+            const summaryEl = document.getElementById("order-receipt-summary");
+            summaryEl.innerHTML = `
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Manzil:</span>
+                    <span class="font-bold text-slate-800 text-right">${state.address}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">To'lov turi:</span>
+                    <span class="font-bold text-slate-800">${state.paymentMethod}</span>
+                </div>
+                <div class="flex justify-between text-sm pt-1">
+                    <span class="font-bold text-slate-700">To'langan summa:</span>
+                    <span class="font-extrabold text-evos">${formatUZS(finalTotal)}</span>
+                </div>
+            `;
+
+            closeMobileCart();
+            clearCart();
+
+            const statusModal = document.getElementById("order-status-modal");
+            statusModal.classList.remove("hidden");
+            statusModal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeOrderStatusModal() {
+            const statusModal = document.getElementById("order-status-modal");
+            statusModal.classList.add("hidden");
+            statusModal.classList.remove("flex");
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-text").textContent = msg;
+            toast.classList.remove("opacity-0", "-translate-y-4");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("opacity-0", "-translate-y-4");
+            }, 2500);
+        }
+
+        // IntersectionObserver for Card Reveal Animations & Active Category Highlight
+        function observeCards() {
+            const cards = document.querySelectorAll(".reveal-card");
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, idx) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add("is-visible");
+                        }, (idx % 3) * 60);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            cards.forEach(card => observer.observe(card));
+        }
+
+        // Scroll Spy for Category Tabs
+        window.addEventListener("scroll", () => {
+            if (state.searchQuery) return;
+            const sections = document.querySelectorAll("[data-category-section]");
+            let current = state.activeCategory;
+
+            sections.forEach(sec => {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top <= 190 && rect.bottom >= 190) {
+                    current = sec.getAttribute("data-category-section");
+                }
+            });
+
+            if (current !== state.activeCategory) {
+                state.activeCategory = current;
+                renderCategoryTabs();
+                // Auto-scroll active tab into horizontal view
+                const activeTabBtn = document.querySelector(`[data-cat-tab="${current}"]`);
+                if (activeTabBtn) {
+                    activeTabBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                }
+            }
+        }, { passive: true });
+
+        // Initialize App
+        window.addEventListener("DOMContentLoaded", () => {
+            renderCategoryTabs();
+            renderMenu();
+            renderCartPanels();
+            lucide.createIcons();
+        });
     </script>
 </body>
-</html>
+                                    </html>
