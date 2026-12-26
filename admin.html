@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEZKOR CHINA — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #070709; color: #fdfcf4; }
+    .glass { background: rgba(20, 20, 26, 0.92); border: 1px solid rgba(255,255,255,0.09); }
+    .accent { background: #ff5623; color: #fff; }
+    .accent:hover { background: #e84b1b; }
+    input, select, textarea { background: #0f0f14; border: 1px solid rgba(255,255,255,0.14); color: #fdfcf4; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #ff5623; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden px-4 py-3 rounded-xl text-sm font-medium shadow-2xl"></div>
+
+  <!-- LOGIN -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-8 w-full max-w-md">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl accent flex items-center justify-center font-extrabold">TC</div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">TEZKOR CHINA</h1>
+          <p class="text-xs text-zinc-400">Himoyalangan Admin Boshqaruvi</p>
+        </div>
+      </div>
+      <p class="text-xs text-zinc-400 mb-5 bg-white/5 border border-white/10 rounded-xl p-3">
+        Kirish ma'lumotlari server muhitidan (<code>ADMIN_LOGIN</code> / <code>ADMIN_PASSWORD</code>) tekshiriladi. Frontend kodida parol saqlanmaydi.
+      </p>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1.5">Login</label>
+          <input id="loginInput" type="text" required autocomplete="username" class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Admin login" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1.5">Parol</label>
+          <input id="passwordInput" type="password" required autocomplete="current-password" class="w-full px-4 py-3 rounded-xl text-sm" placeholder="••••••••" />
+        </div>
+        <div id="loginError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl p-3"></div>
+        <button type="submit" class="w-full py-3 rounded-xl accent font-semibold text-sm transition">Kirish</button>
+      </form>
+      <a href="/" class="block text-center text-xs text-zinc-400 hover:text-white mt-5">← Marketga qaytish</a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashView" class="hidden min-h-screen">
+    <header class="sticky top-0 z-30 glass border-b border-white/10 px-4 md:px-8 py-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl accent flex items-center justify-center font-extrabold text-sm">TC</div>
+          <div>
+            <div class="font-bold text-base">TEZKOR CHINA /admin</div>
+            <div class="text-[11px] text-zinc-400">Supabase + Vercel jonli boshqaruv</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button data-tab="orders" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#ff5623] text-white">Buyurtmalar</button>
+          <button data-tab="products" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-zinc-300">Tovarlar</button>
+          <button data-tab="cargos" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-zinc-300">Kargolar</button>
+          <a href="/" class="px-3.5 py-2 rounded-xl text-xs bg-white/5 text-zinc-300 hover:text-white">Market</a>
+          <button id="logoutBtn" class="px-3.5 py-2 rounded-xl text-xs bg-red-500/15 text-red-300 hover:bg-red-500/25">Chiqish</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="glass rounded-2xl p-5"><div class="text-xs text-zinc-400">Jami buyurtmalar</div><div id="statOrders" class="text-2xl font-bold mt-1">0</div></div>
+        <div class="glass rounded-2xl p-5"><div class="text-xs text-zinc-400">Faol tovarlar</div><div id="statProducts" class="text-2xl font-bold mt-1">0</div></div>
+        <div class="glass rounded-2xl p-5"><div class="text-xs text-zinc-400">Kargo tariflari</div><div id="statCargos" class="text-2xl font-bold mt-1">0</div></div>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <section id="tab-orders" class="space-y-4">
+        <h2 class="text-lg font-bold">Buyurtmalar va kunlik izohlar</h2>
+        <div id="ordersList" class="space-y-4"></div>
+      </section>
+
+      <!-- PRODUCTS TAB -->
+      <section id="tab-products" class="hidden space-y-5">
+        <div class="glass rounded-2xl p-5">
+          <h2 class="text-lg font-bold mb-4">Yangi tovar qo'shish / tahrirlash</h2>
+          <form id="productForm" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input type="hidden" id="pId" />
+            <input id="pTitle" required placeholder="Tovar nomi" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="pCategory" required placeholder="Kategoriya (masalan: Elektronika)" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="pImage" required placeholder="Rasm URL (https://...)" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="pBasePrice" type="number" required placeholder="Tovar narxi (so'm)" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="pWeight" type="number" step="0.05" required placeholder="Og'irlik (kg)" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="pExtraFee" type="number" placeholder="Qo'shimcha kargo haqi (so'm)" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <select id="pDays" class="px-3.5 py-2.5 rounded-xl text-sm">
+              <option value="3">3 kun</option>
+              <option value="4">4 kun</option>
+              <option value="5" selected>5 kun</option>
+              <option value="15">15 kun</option>
+            </select>
+            <input id="pDesc" placeholder="Qisqa tavsif" class="px-3.5 py-2.5 rounded-xl text-sm md:col-span-2" />
+            <div class="flex gap-2 md:col-span-3">
+              <button type="submit" class="px-5 py-2.5 rounded-xl accent text-sm font-semibold">Saqlash</button>
+              <button type="button" id="pResetBtn" class="px-5 py-2.5 rounded-xl bg-white/10 text-sm">Bekor qilish</button>
+            </div>
+          </form>
+        </div>
+        <div id="productsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- CARGOS TAB -->
+      <section id="tab-cargos" class="hidden space-y-5">
+        <div class="glass rounded-2xl p-5">
+          <h2 class="text-lg font-bold mb-4">Kargo tarifi qo'shish</h2>
+          <form id="cargoForm" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <input id="cCode" required placeholder="Kodi (masalan: ipost)" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="cName" required placeholder="Nomi (iPost Express)" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="cPrice" type="number" required placeholder="1 kg narxi (so'm)" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="cDesc" placeholder="Izoh" class="px-3.5 py-2.5 rounded-xl text-sm" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl accent text-sm font-semibold md:w-fit">Kargo qo'shish</button>
+          </form>
+        </div>
+        <div id="cargosList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STATUSES = ['Xitoyda', 'Chegarada', 'Kuryerda', 'Yetkazildi'];
+    let state = { products: [], cargos: [], orders: [] };
+    const money = (n) => Number(n || 0).toLocaleString('uz-UZ') + " so'm";
+
+    function toast(msg, ok = true) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed top-4 right-4 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-2xl ${ok ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`;
+      setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'So\'rov xatoligi');
+      return data;
+    }
+
+    async function checkAuth() {
+      try {
+        const res = await api('/api/admin/auth');
+        if (res.authenticated) {
+          document.getElementById('loginView').classList.add('hidden');
+          document.getElementById('dashView').classList.remove('hidden');
+          await loadAll();
+        }
+      } catch (e) {
+        toast(e.message, false);
+      }
+    }
+
+    async function loadAll() {
+      const data = await api('/api/admin/data');
+      state = data;
+      document.getElementById('statOrders').textContent = state.orders.length;
+      document.getElementById('statProducts').textContent = state.products.length;
+      document.getElementById('statCargos').textContent = state.cargos.length;
+      renderOrders();
+      renderProducts();
+      renderCargos();
+    }
+
+    function renderOrders() {
+      const box = document.getElementById('ordersList');
+      if (!state.orders.length) {
+        box.innerHTML = '<div class="glass rounded-2xl p-6 text-sm text-zinc-400">Hozircha buyurtmalar yo\'q.</div>';
+        return;
+      }
+      box.innerHTML = state.orders.map((o) => `
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap justify-between gap-2">
+            <div>
+              <div class="font-bold text-[#ff5623]">${o.tracking_code} • ${o.customer_name}</div>
+              <div class="text-xs text-zinc-400">${o.customer_phone} • ${o.customer_address} ${o.telegram_username ? '• ' + o.telegram_username : ''}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-sm">${money(o.grand_total)}</div>
+              <div class="text-xs text-zinc-400">${o.cargo_name} • ${o.estimated_days} kun</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center pt-2 border-t border-white/10">
+            <select id="st-${o.id}" class="px-3 py-2 rounded-xl text-xs">
+              ${STATUSES.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <input id="note-${o.id}" placeholder="Bugungi izoh (masalan: Chegaradan o'tdi)" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl text-xs" />
+            <button data-order-save="${o.id}" class="px-4 py-2 rounded-xl accent text-xs font-semibold">Yangilash</button>
+          </div>
+          ${o.logs && o.logs.length ? `<div class="space-y-1 pt-2">${o.logs.map(l => `<div class="text-xs text-zinc-300 bg-white/5 rounded-lg px-3 py-1.5"><span class="text-[#ff5623] font-semibold">${l.status}:</span> ${l.note}</div>`).join('')}</div>` : ''}
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-order-save]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.orderSave;
+          const status = document.getElementById('st-' + id).value;
+          const note = document.getElementById('note-' + id).value;
+          try {
+            await api('/api/admin/data', { method: 'POST', body: JSON.stringify({ entity: 'order', action: 'status', payload: { id, status, note } }) });
+            toast('Buyurtma yangilandi');
+            await loadAll();
+          } catch (e) { toast(e.message, false); }
+        });
+      });
+    }
+
+    function renderProducts() {
+      const box = document.getElementById('productsList');
+      box.innerHTML = state.products.map(p => `
+        <div class="glass rounded-2xl overflow-hidden flex flex-col">
+          <img src="${p.image_url}" alt="${p.title}" class="h-40 w-full object-cover bg-zinc-900" />
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-[11px] text-[#ff5623] font-semibold">${p.category} • ${p.delivery_days} kun</div>
+              <div class="font-bold text-sm mt-0.5">${p.title}</div>
+              <div class="text-xs text-zinc-400 mt-1">Tovar: ${money(p.base_price)} • ${p.weight_kg} kg</div>
+            </div>
+            <div class="flex gap-2">
+              <button data-edit="${p.id}" class="flex-1 py-2 rounded-xl bg-white/10 text-xs font-semibold">Tahrirlash</button>
+              <button data-del="${p.id}" class="px-3 py-2 rounded-xl bg-red-500/20 text-red-300 text-xs">O'chirish</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = state.products.find(x => x.id === btn.dataset.edit);
+          if (!p) return;
+          document.getElementById('pId').value = p.id;
+          document.getElementById('pTitle').value = p.title;
+          document.getElementById('pCategory').value = p.category;
+          document.getElementById('pImage').value = p.image_url;
+          document.getElementById('pBasePrice').value = p.base_price;
+          document.getElementById('pWeight').value = p.weight_kg;
+          document.getElementById('pExtraFee').value = p.extra_cargo_fee || 0;
+          document.getElementById('pDays').value = p.delivery_days;
+          document.getElementById('pDesc').value = p.description || '';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      box.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await api('/api/admin/data', { method: 'POST', body: JSON.stringify({ entity: 'product', action: 'delete', payload: { id: btn.dataset.del } }) });
+            toast('Tovar o\'chirildi');
+            await loadAll();
+          } catch (e) { toast(e.message, false); }
+        });
+      });
+    }
+
+    function renderCargos() {
+      const box = document.getElementById('cargosList');
+      box.innerHTML = state.cargos.map(c => `
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <div class="font-bold">${c.name} <span class="text-xs text-zinc-400">(${c.code})</span></div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="cn-${c.id}" value="${c.name}" class="px-3 py-2 rounded-xl text-xs" />
+            <input id="cp-${c.id}" type="number" value="${c.price_per_kg}" class="px-3 py-2 rounded-xl text-xs" />
+          </div>
+          <input id="cd-${c.id}" value="${c.description || ''}" class="w-full px-3 py-2 rounded-xl text-xs" />
+          <button data-cargo-save="${c.id}" class="px-4 py-2 rounded-xl accent text-xs font-semibold">Tarifni saqlash</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-cargo-save]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.cargoSave;
+          try {
+            await api('/api/admin/data', { method: 'POST', body: JSON.stringify({
+              entity: 'cargo', action: 'update',
+              payload: {
+                id,
+                name: document.getElementById('cn-' + id).value,
+                price_per_kg: document.getElementById('cp-' + id).value,
+                description: document.getElementById('cd-' + id).value
+              }
+            }) });
+            toast('Kargo tarifi saqlandi');
+            await loadAll();
+          } catch (e) { toast(e.message, false); }
+        });
+      });
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      errEl.classList.add('hidden');
+      try {
+        await api('/api/admin/auth', {
+          method: 'POST',
+          body: JSON.stringify({ login: document.getElementById('loginInput').value, password: document.getElementById('passwordInput').value })
+        });
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('dashView').classList.remove('hidden');
+        await loadAll();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await fetch('/api/admin/auth', { method: 'DELETE' });
+      location.reload();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-zinc-300');
+        btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#ff5623] text-white';
+        ['orders', 'products', 'cargos'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== btn.dataset.tab));
+      });
+    });
+
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('pId').value;
+      const payload = {
+        id: id || undefined,
+        title: document.getElementById('pTitle').value,
+        category: document.getElementById('pCategory').value,
+        image_url: document.getElementById('pImage').value,
+        base_price: document.getElementById('pBasePrice').value,
+        weight_kg: document.getElementById('pWeight').value,
+        extra_cargo_fee: document.getElementById('pExtraFee').value || 0,
+        delivery_days: document.getElementById('pDays').value,
+        description: document.getElementById('pDesc').value
+      };
+      try {
+        await api('/api/admin/data', { method: 'POST', body: JSON.stringify({ entity: 'product', action: id ? 'update' : 'create', payload }) });
+        toast(id ? 'Tovar yangilandi' : 'Tovar qo\'shildi');
+        e.target.reset();
+        document.getElementById('pId').value = '';
+        await loadAll();
+      } catch (err) { toast(err.message, false); }
+    });
+
+    document.getElementById('pResetBtn').addEventListener('click', () => {
+      document.getElementById('productForm').reset();
+      document.getElementById('pId').value = '';
+    });
+
+    document.getElementById('cargoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/api/admin/data', { method: 'POST', body: JSON.stringify({
+          entity: 'cargo', action: 'create',
+          payload: {
+            code: document.getElementById('cCode').value,
+            name: document.getElementById('cName').value,
+            price_per_kg: document.getElementById('cPrice').value,
+            description: document.getElementById('cDesc').value
+          }
+        }) });
+        toast('Kargo qo\'shildi');
+        e.target.reset();
+        await loadAll();
+      } catch (err) { toast(err.message, false); }
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>

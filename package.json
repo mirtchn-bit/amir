@@ -1,0 +1,13 @@
+{
+  "name": "tezkor-china-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TEZKOR CHINA — Uzum/Yandex uslubidagi buyurtma asosida Xitoy tovarlari onlayn market platformasi (Vercel + Supabase)",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}
